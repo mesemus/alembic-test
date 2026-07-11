@@ -1,0 +1,350 @@
+
+This command expects that a repository called "tt" is generated in the current directory.
+To generate it, run:
+    invenio-cli init -c v13.0
+
+It will then:
+    1. If there is a Pipfile.backup, restore it to Pipfile
+    2. Remove the lock file and virtualenv and lock again
+    3. List the installed packages
+    4. On PyPI, find out which versions were available before
+       the installation date
+    5. Add these versions to the Pipfile and lock again
+    6. Run invenio-cli install
+    7. Drop and re-create docker compose
+    8. Run invenio db init
+    9a. If install-via-alembic, run alembic upgrade heads
+    9b.     otherwise invenio db create
+    10. If update-before-migration, restore the backup of the pipfile,
+        remove & relock & reinstall the pipfile environment, run invenio-cli install
+        and run alembic upgrade heads
+    11. Dump the database via pgdump to /Users/m/temp/test-migration/output/invenio-2025-10-01-alembic-not-upgraded/dump.sql
+
+Restoring backup Pipfile...
+Saving backup Pipfile...
+Relocking Pipfile...
+Removing existing Pipfile.lock...
+Removed existing virtualenv.
+Creating a virtualenv for this project
+Pipfile: /Users/m/temp/test-migration/tt/Pipfile
+Using /opt/homebrew/bin/python3.12 3.12.13 to create virtualenv...
+created virtual environment CPython3.12.13.final.0-64-arm64 in 110ms
+  creator CPython3Posix(dest=/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ, clear=False, 
+no_vcs_ignore=False, global=False)
+  seeder FromAppData(download=False, pip=bundle, via=copy, 
+app_data_dir=/Users/m/Library/Caches/virtualenv)
+    added seed packages: pip==26.1.2
+  activators 
+BashActivator,CShellActivator,FishActivator,NushellActivator,PowerShellActivator,PythonActivator,XonshAct
+ivator
+
+✔ Successfully created virtual environment!
+Virtualenv location: /Users/m/.local/share/virtualenvs/tt-dmYlHnGJ
+Locking  dependencies...
+Building requirements...
+Resolving dependencies...
+✔ Success!
+Warning: WARNING:pipenv.patched.pip._vendor.cachecontrol.controller:Cache entry deserialization failed, entry ignored
+WARNING:pipenv.patched.pip._vendor.cachecontrol.controller:Cache entry deserialization failed, entry ignored
+WARNING:pipenv.patched.pip._vendor.cachecontrol.controller:Cache entry deserialization failed, entry ignored
+Locking  dependencies...
+Building requirements...
+Resolving dependencies...
+✔ Success!
+Warning: WARNING:pipenv.patched.pip._vendor.cachecontrol.controller:Cache entry deserialization failed, entry ignored
+Updated Pipfile.lock (9d64def35f7dfffa5f9ed13dc87a290467d8a8e9fb64692d0e8a914951dccfcd)!
+To activate this project's virtualenv, run pipenv shell.
+Alternatively, run a command inside the virtualenv with pipenv run.
+Installing dependencies from Pipfile.lock (dccfcd)...
+All dependencies are now up-to-date!
+Loading dependencies from Pipfile.lock...
+  0%|          | 0/280 [00:00<?, ?it/s]alembic                       :   0%|          | 0/280 [00:00<?, ?it/s]amqp                          :   0%|          | 0/280 [00:00<?, ?it/s]aniso8601                     :   0%|          | 0/280 [00:00<?, ?it/s]appdirs                       :   0%|          | 0/280 [00:00<?, ?it/s]arrow                         :   0%|          | 0/280 [00:00<?, ?it/s]asttokens                     :   0%|          | 0/280 [00:00<?, ?it/s]attrs                         :   0%|          | 0/280 [00:00<?, ?it/s]babel                         :   0%|          | 0/280 [00:00<?, ?it/s]babel-edtf                    :   0%|          | 0/280 [00:00<?, ?it/s]backports.zstd                :   0%|          | 0/280 [00:00<?, ?it/s]base32-lib                    :   0%|          | 0/280 [00:00<?, ?it/s]beautifulsoup4                :   0%|          | 0/280 [00:00<?, ?it/s]bibtexparser                  :   0%|          | 0/280 [00:00<?, ?it/s]billiard                      :   0%|          | 0/280 [00:00<?, ?it/s]bleach                        :   0%|          | 0/280 [00:00<?, ?it/s]blinker                       :   0%|          | 0/280 [00:00<?, ?it/s]cachelib                      :   0%|          | 0/280 [00:00<?, ?it/s]cairocffi                     :   0%|          | 0/280 [00:00<?, ?it/s]cairosvg                      :   0%|          | 0/280 [00:00<?, ?it/s]celery                        :   0%|          | 0/280 [00:00<?, ?it/s]certifi                       :   0%|          | 0/280 [00:00<?, ?it/s]cffi                          :   0%|          | 0/280 [00:00<?, ?it/s]charset-normalizer            :   0%|          | 0/280 [00:00<?, ?it/s]citeproc-py                   :   0%|          | 0/280 [00:00<?, ?it/s]citeproc-py-styles            :   0%|          | 0/280 [00:00<?, ?it/s]click                         :   0%|          | 0/280 [00:00<?, ?it/s]click-default-group           :   0%|          | 0/280 [00:00<?, ?it/s]click-didyoumean              :   0%|          | 0/280 [00:00<?, ?it/s]click-plugins                 :   0%|          | 0/280 [00:00<?, ?it/s]click-repl                    :   0%|          | 0/280 [00:00<?, ?it/s]commonmark                    :   0%|          | 0/280 [00:00<?, ?it/s]commonmeta-py                 :   0%|          | 0/280 [00:00<?, ?it/s]counter-robots                :   0%|          | 0/280 [00:00<?, ?it/s]cryptography                  :   0%|          | 0/280 [00:00<?, ?it/s]cssselect2                    :   0%|          | 0/280 [00:00<?, ?it/s]datacite                      :   0%|          | 0/280 [00:00<?, ?it/s]dateparser                    :   0%|          | 0/280 [00:00<?, ?it/s]dcxml                         :   0%|          | 0/280 [00:00<?, ?it/s]decorator                     :   0%|          | 0/280 [00:00<?, ?it/s]defusedxml                    :   0%|          | 0/280 [00:00<?, ?it/s]deprecated                    :   0%|          | 0/280 [00:00<?, ?it/s]dictdiffer                    :   0%|          | 0/280 [00:00<?, ?it/s]dnspython                     :   0%|          | 0/280 [00:00<?, ?it/s]dojson                        :   0%|          | 0/280 [00:00<?, ?it/s]edtf                          :   0%|          | 0/280 [00:00<?, ?it/s]elementpath                   :   0%|          | 0/280 [00:00<?, ?it/s]email-validator               :   0%|          | 0/280 [00:00<?, ?it/s]events                        :   0%|          | 0/280 [00:00<?, ?it/s]executing                     :   0%|          | 0/280 [00:00<?, ?it/s]faker                         :   0%|          | 0/280 [00:00<?, ?it/s]fastjsonschema                :   0%|          | 0/280 [00:00<?, ?it/s]flask                         :   0%|          | 0/280 [00:00<?, ?it/s]flask-alembic                 :   0%|          | 0/280 [00:00<?, ?it/s]flask-babel                   :   0%|          | 0/280 [00:00<?, ?it/s]flask-caching                 :   0%|          | 0/280 [00:00<?, ?it/s]flask-celeryext               :   0%|          | 0/280 [00:00<?, ?it/s]flask-collect-invenio         :   0%|          | 0/280 [00:00<?, ?it/s]flask-cors                    :   0%|          | 0/280 [00:00<?, ?it/s]flask-iiif                    :   0%|          | 0/280 [00:00<?, ?it/s]flask-kvsession-invenio       :   0%|          | 0/280 [00:00<?, ?it/s]flask-limiter                 :   0%|          | 0/280 [00:00<?, ?it/s]flask-login                   :   0%|          | 0/280 [00:00<?, ?it/s]flask-mail                    :   0%|          | 0/280 [00:00<?, ?it/s]flask-menu                    :   0%|          | 0/280 [00:00<?, ?it/s]flask-oauthlib-invenio        :   0%|          | 0/280 [00:00<?, ?it/s]flask-principal               :   0%|          | 0/280 [00:00<?, ?it/s]flask-resources               :   0%|          | 0/280 [00:00<?, ?it/s]flask-restful                 :   0%|          | 0/280 [00:00<?, ?it/s]flask-security-invenio        :   0%|          | 0/280 [00:00<?, ?it/s]flask-shell-ipython           :   0%|          | 0/280 [00:00<?, ?it/s]flask-sqlalchemy              :   0%|          | 0/280 [00:00<?, ?it/s]flask-talisman                :   0%|          | 0/280 [00:00<?, ?it/s]flask-webpackext              :   0%|          | 0/280 [00:00<?, ?it/s]flask-wtf                     :   0%|          | 0/280 [00:00<?, ?it/s]fs                            :   0%|          | 0/280 [00:00<?, ?it/s]ftfy                          :   0%|          | 0/280 [00:00<?, ?it/s]furl                          :   0%|          | 0/280 [00:00<?, ?it/s]future                        :   0%|          | 0/280 [00:00<?, ?it/s]geojson                       :   0%|          | 0/280 [00:00<?, ?it/s]github3.py                    :   0%|          | 0/280 [00:00<?, ?it/s]greenlet                      :   0%|          | 0/280 [00:00<?, ?it/s]humanize                      :   0%|          | 0/280 [00:00<?, ?it/s]idna                          :   0%|          | 0/280 [00:00<?, ?it/s]idutils                       :   0%|          | 0/280 [00:00<?, ?it/s]importlib-metadata            :   0%|          | 0/280 [00:00<?, ?it/s]importlib-resources           :   0%|          | 0/280 [00:00<?, ?it/s]infinity                      :   0%|          | 0/280 [00:00<?, ?it/s]intervals                     :   0%|          | 0/280 [00:00<?, ?it/s]invenio-access                :   0%|          | 0/280 [00:00<?, ?it/s]invenio-accounts              :   0%|          | 0/280 [00:00<?, ?it/s]invenio-administration        :   0%|          | 0/280 [00:00<?, ?it/s]invenio-app                   :   0%|          | 0/280 [00:00<?, ?it/s]invenio-app-rdm               :   0%|          | 0/280 [00:00<?, ?it/s]invenio-assets                :   0%|          | 0/280 [00:00<?, ?it/s]invenio-audit-logs            :   0%|          | 0/280 [00:00<?, ?it/s]invenio-banners               :   0%|          | 0/280 [00:00<?, ?it/s]invenio-base                  :   0%|          | 0/280 [00:00<?, ?it/s]invenio-cache                 :   0%|          | 0/280 [00:00<?, ?it/s]invenio-celery                :   0%|          | 0/280 [00:00<?, ?it/s]invenio-checks                :   0%|          | 0/280 [00:00<?, ?it/s]invenio-collections           :   0%|          | 0/280 [00:00<?, ?it/s]invenio-communities           :   0%|          | 0/280 [00:00<?, ?it/s]invenio-config                :   0%|          | 0/280 [00:00<?, ?it/s]invenio-db                    :   0%|          | 0/280 [00:00<?, ?it/s]invenio-drafts-resources      :   0%|          | 0/280 [00:00<?, ?it/s]invenio-files-rest            :   0%|          | 0/280 [00:00<?, ?it/s]invenio-formatter             :   0%|          | 0/280 [00:00<?, ?it/s]invenio-github                :   0%|          | 0/280 [00:00<?, ?it/s]invenio-i18n                  :   0%|          | 0/280 [00:00<?, ?it/s]invenio-indexer               :   0%|          | 0/280 [00:00<?, ?it/s]invenio-jobs                  :   0%|          | 0/280 [00:00<?, ?it/s]invenio-jsonschemas           :   0%|          | 0/280 [00:00<?, ?it/s]invenio-logging               :   0%|          | 0/280 [00:00<?, ?it/s]invenio-mail                  :   0%|          | 0/280 [00:00<?, ?it/s]invenio-notifications         :   0%|          | 0/280 [00:00<?, ?it/s]invenio-oaiserver             :   0%|          | 0/280 [00:00<?, ?it/s]invenio-oauth2server          :   0%|          | 0/280 [00:00<?, ?it/s]invenio-oauthclient           :   0%|          | 0/280 [00:00<?, ?it/s]invenio-pages                 :   0%|          | 0/280 [00:00<?, ?it/s]invenio-pidstore              :   0%|          | 0/280 [00:00<?, ?it/s]invenio-previewer             :   0%|          | 0/280 [00:00<?, ?it/s]invenio-queues                :   0%|          | 0/280 [00:00<?, ?it/s]invenio-rdm-records           :   0%|          | 0/280 [00:00<?, ?it/s]invenio-records               :   0%|          | 0/280 [00:00<?, ?it/s]invenio-records-files         :   0%|          | 0/280 [00:00<?, ?it/s]invenio-records-permissions   :   0%|          | 0/280 [00:00<?, ?it/s]invenio-records-resources     :   0%|          | 0/280 [00:00<?, ?it/s]invenio-records-rest          :   0%|          | 0/280 [00:00<?, ?it/s]invenio-records-ui            :   0%|          | 0/280 [00:00<?, ?it/s]invenio-requests              :   0%|          | 0/280 [00:00<?, ?it/s]invenio-rest                  :   0%|          | 0/280 [00:00<?, ?it/s]invenio-search                :   0%|          | 0/280 [00:00<?, ?it/s]invenio-search-ui             :   0%|          | 0/280 [00:00<?, ?it/s]invenio-sitemap               :   0%|          | 0/280 [00:00<?, ?it/s]invenio-stats                 :   0%|          | 0/280 [00:00<?, ?it/s]invenio-theme                 :   0%|          | 0/280 [00:00<?, ?it/s]invenio-userprofiles          :   0%|          | 0/280 [00:00<?, ?it/s]invenio-users-resources       :   0%|          | 0/280 [00:00<?, ?it/s]invenio-vocabularies          :   0%|          | 0/280 [00:00<?, ?it/s]invenio-webhooks              :   0%|          | 0/280 [00:00<?, ?it/s]ipython                       :   0%|          | 0/280 [00:00<?, ?it/s]ipython-pygments-lexers       :   0%|          | 0/280 [00:00<?, ?it/s]isbnlib                       :   0%|          | 0/280 [00:00<?, ?it/s]isbnlib2                      :   0%|          | 0/280 [00:00<?, ?it/s]itsdangerous                  :   0%|          | 0/280 [00:00<?, ?it/s]jedi                          :   0%|          | 0/280 [00:00<?, ?it/s]jinja2                        :   0%|          | 0/280 [00:00<?, ?it/s]jsmin                         :   0%|          | 0/280 [00:00<?, ?it/s]jsonpatch                     :   0%|          | 0/280 [00:00<?, ?it/s]jsonpointer                   :   0%|          | 0/280 [00:00<?, ?it/s]jsonref                       :   0%|          | 0/280 [00:00<?, ?it/s]jsonresolver                  :   0%|          | 0/280 [00:00<?, ?it/s]jsonschema                    :   0%|          | 0/280 [00:00<?, ?it/s]jsonschema-specifications     :   0%|          | 0/280 [00:00<?, ?it/s]jupyter-client                :   0%|          | 0/280 [00:00<?, ?it/s]jupyter-core                  :   0%|          | 0/280 [00:00<?, ?it/s]jupyterlab-pygments           :   0%|          | 0/280 [00:00<?, ?it/s]kombu                         :   0%|          | 0/280 [00:00<?, ?it/s]limits                        :   0%|          | 0/280 [00:00<?, ?it/s]luqum                         :   0%|          | 0/280 [00:00<?, ?it/s]lxml                          :   0%|          | 0/280 [00:00<?, ?it/s]lxml-html-clean               :   0%|          | 0/280 [00:00<?, ?it/s]mako                          :   0%|          | 0/280 [00:00<?, ?it/s]markupsafe                    :   0%|          | 0/280 [00:00<?, ?it/s]marshmallow                   :   0%|          | 0/280 [00:00<?, ?it/s]marshmallow-oneofschema       :   0%|          | 0/280 [00:00<?, ?it/s]marshmallow-utils             :   0%|          | 0/280 [00:00<?, ?it/s]matplotlib-inline             :   0%|          | 0/280 [00:00<?, ?it/s]maxminddb                     :   0%|          | 0/280 [00:00<?, ?it/s]maxminddb-geolite2            :   0%|          | 0/280 [00:00<?, ?it/s]mistune                       :   0%|          | 0/280 [00:00<?, ?it/s]msgpack                       :   0%|          | 0/280 [00:00<?, ?it/s]nameparser                    :   0%|          | 0/280 [00:00<?, ?it/s]nbclient                      :   0%|          | 0/280 [00:00<?, ?it/s]nbconvert                     :   0%|          | 0/280 [00:00<?, ?it/s]nbformat                      :   0%|          | 0/280 [00:00<?, ?it/s]nh3                           :   0%|          | 0/280 [00:00<?, ?it/s]oauthlib                      :   0%|          | 0/280 [00:00<?, ?it/s]opensearch-dsl                :   0%|          | 0/280 [00:00<?, ?it/s]opensearch-py                 :   0%|          | 0/280 [00:00<?, ?it/s]ordered-set                   :   0%|          | 0/280 [00:00<?, ?it/s]orderedmultidict              :   0%|          | 0/280 [00:00<?, ?it/s]orjson                        :   0%|          | 0/280 [00:00<?, ?it/s]orjsonl                       :   0%|          | 0/280 [00:00<?, ?it/s]packaging                     :   0%|          | 0/280 [00:00<?, ?it/s]pandocfilters                 :   0%|          | 0/280 [00:00<?, ?it/s]parso                         :   0%|          | 0/280 [00:00<?, ?it/s]passlib                       :   0%|          | 0/280 [00:00<?, ?it/s]pexpect                       :   0%|          | 0/280 [00:00<?, ?it/s]pikepdf                       :   0%|          | 0/280 [00:00<?, ?it/s]pillow                        :   0%|          | 0/280 [00:00<?, ?it/s]platformdirs                  :   0%|          | 0/280 [00:00<?, ?it/s]pluggy                        :   0%|          | 0/280 [00:00<?, ?it/s]ply                           :   0%|          | 0/280 [00:00<?, ?it/s]polib                         :   0%|          | 0/280 [00:00<?, ?it/s]prompt-toolkit                :   0%|          | 0/280 [00:00<?, ?it/s]psutil                        :   0%|          | 0/280 [00:00<?, ?it/s]psycopg2-binary               :   0%|          | 0/280 [00:00<?, ?it/s]ptyprocess                    :   0%|          | 0/280 [00:00<?, ?it/s]pure-eval                     :   0%|          | 0/280 [00:00<?, ?it/s]pycountry                     :   0%|          | 0/280 [00:00<?, ?it/s]pycparser                     :   0%|          | 0/280 [00:00<?, ?it/s]pydash                        :   0%|          | 0/280 [00:00<?, ?it/s]pygments                      :   0%|          | 0/280 [00:00<?, ?it/s]pyjwt                         :   0%|          | 0/280 [00:00<?, ?it/s]pymysql                       :   0%|          | 0/280 [00:00<?, ?it/s]pynpm                         :   0%|          | 0/280 [00:00<?, ?it/s]pyparsing                     :   0%|          | 0/280 [00:00<?, ?it/s]python-dateutil               :   0%|          | 0/280 [00:00<?, ?it/s]python-geoip                  :   0%|          | 0/280 [00:00<?, ?it/s]python-slugify                :   0%|          | 0/280 [00:00<?, ?it/s]pytz                          :   0%|          | 0/280 [00:00<?, ?it/s]pywebpack                     :   0%|          | 0/280 [00:00<?, ?it/s]pyyaml                        :   0%|          | 0/280 [00:00<?, ?it/s]pyzmq                         :   0%|          | 0/280 [00:00<?, ?it/s]rdflib                        :   0%|          | 0/280 [00:00<?, ?it/s]redis                         :   0%|          | 0/280 [00:00<?, ?it/s]referencing                   :   0%|          | 0/280 [00:00<?, ?it/s]regex                         :   0%|          | 0/280 [00:00<?, ?it/s]requests                      :   0%|          | 0/280 [00:00<?, ?it/s]requests-oauthlib             :   0%|          | 0/280 [00:00<?, ?it/s]requests-toolbelt             :   0%|          | 0/280 [00:00<?, ?it/s]rich                          :   0%|          | 0/280 [00:00<?, ?it/s]rich-click                    :   0%|          | 0/280 [00:00<?, ?it/s]rpds-py                       :   0%|          | 0/280 [00:00<?, ?it/s]setuptools                    :   0%|          | 0/280 [00:00<?, ?it/s]simplejson                    :   0%|          | 0/280 [00:00<?, ?it/s]simplekv                      :   0%|          | 0/280 [00:00<?, ?it/s]six                           :   0%|          | 0/280 [00:00<?, ?it/s]soupsieve                     :   0%|          | 0/280 [00:00<?, ?it/s]sparqlwrapper                 :   0%|          | 0/280 [00:00<?, ?it/s]speaklater                    :   0%|          | 0/280 [00:00<?, ?it/s]sqlalchemy                    :   0%|          | 0/280 [00:00<?, ?it/s]sqlalchemy-continuum          :   0%|          | 0/280 [00:00<?, ?it/s]sqlalchemy-utils              :   0%|          | 0/280 [00:00<?, ?it/s]stack-data                    :   0%|          | 0/280 [00:00<?, ?it/s]text-unidecode                :   0%|          | 0/280 [00:00<?, ?it/s]tinycss2                      :   0%|          | 0/280 [00:00<?, ?it/s]tornado                       :   0%|          | 0/280 [00:00<?, ?it/s]traitlets                     :   0%|          | 0/280 [00:00<?, ?it/s]types-beautifulsoup4          :   0%|          | 0/280 [00:00<?, ?it/s]types-dateparser              :   0%|          | 0/280 [00:00<?, ?it/s]types-html5lib                :   0%|          | 0/280 [00:00<?, ?it/s]types-pyyaml                  :   0%|          | 0/280 [00:00<?, ?it/s]types-webencodings            :   0%|          | 0/280 [00:00<?, ?it/s]types-xmltodict               :   0%|          | 0/280 [00:00<?, ?it/s]typing-extensions             :   0%|          | 0/280 [00:00<?, ?it/s]tzdata                        :   0%|          | 0/280 [00:00<?, ?it/s]tzlocal                       :   0%|          | 0/280 [00:00<?, ?it/s]ua-parser                     :   0%|          | 0/280 [00:00<?, ?it/s]ua-parser-builtins            :   0%|          | 0/280 [00:00<?, ?it/s]uritemplate                   :   0%|          | 0/280 [00:00<?, ?it/s]uritools                      :   0%|          | 0/280 [00:00<?, ?it/s]urllib3                       :   0%|          | 0/280 [00:00<?, ?it/s]uwsgi                         :   0%|          | 0/280 [00:00<?, ?it/s]uwsgi-tools                   :   0%|          | 0/280 [00:00<?, ?it/s]uwsgitop                      :   0%|          | 0/280 [00:00<?, ?it/s]validators                    :   0%|          | 0/280 [00:00<?, ?it/s]vine                          :   0%|          | 0/280 [00:00<?, ?it/s]wand                          :   0%|          | 0/280 [00:00<?, ?it/s]watchdog                      :   0%|          | 0/280 [00:00<?, ?it/s]wcwidth                       :   0%|          | 0/280 [00:00<?, ?it/s]webargs                       :   0%|          | 0/280 [00:00<?, ?it/s]webencodings                  :   0%|          | 0/280 [00:00<?, ?it/s]werkzeug                      :   0%|          | 0/280 [00:00<?, ?it/s]wrapt                         :   0%|          | 0/280 [00:00<?, ?it/s]wtforms                       :   0%|          | 0/280 [00:00<?, ?it/s]wtforms-alchemy               :   0%|          | 0/280 [00:00<?, ?it/s]wtforms-components            :   0%|          | 0/280 [00:00<?, ?it/s]xmlschema                     :   0%|          | 0/280 [00:00<?, ?it/s]xmltodict                     :   0%|          | 0/280 [00:00<?, ?it/s]xopen                         :   0%|          | 0/280 [00:00<?, ?it/s]zipp                          :   0%|          | 0/280 [00:00<?, ?it/s]zipstream-ng                  :   0%|          | 0/280 [00:00<?, ?it/s]zxcvbn                        :   0%|          | 0/280 [00:00<?, ?it/s]build                         :   0%|          | 0/280 [00:00<?, ?it/s]check-manifest                :   0%|          | 0/280 [00:00<?, ?it/s]packaging                     :   0%|          | 0/280 [00:00<?, ?it/s]pyproject-hooks               :   0%|          | 0/280 [00:00<?, ?it/s]setuptools                    :   0%|          | 0/280 [00:00<?, ?it/s]setuptools                    : 100%|██████████| 280/280 [00:00<00:00, 20890.57it/s]
+Writing resolved versions to Pipfile...
+Relocking Pipfile...
+Removing existing Pipfile.lock...
+Removed existing virtualenv.
+Creating a virtualenv for this project
+Pipfile: /Users/m/temp/test-migration/tt/Pipfile
+Using /opt/homebrew/bin/python3.12 3.12.13 to create virtualenv...
+created virtual environment CPython3.12.13.final.0-64-arm64 in 107ms
+  creator CPython3Posix(dest=/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ, clear=False, 
+no_vcs_ignore=False, global=False)
+  seeder FromAppData(download=False, pip=bundle, via=copy, 
+app_data_dir=/Users/m/Library/Caches/virtualenv)
+    added seed packages: pip==26.1.2
+  activators 
+BashActivator,CShellActivator,FishActivator,NushellActivator,PowerShellActivator,PythonActivator,XonshAct
+ivator
+
+✔ Successfully created virtual environment!
+Virtualenv location: /Users/m/.local/share/virtualenvs/tt-dmYlHnGJ
+Locking  dependencies...
+Building requirements...
+Resolving dependencies...
+✔ Success!
+Locking  dependencies...
+Building requirements...
+Resolving dependencies...
+✔ Success!
+Updated Pipfile.lock (f7df56b507a86cfa9e2c4cb1ae08091e8b3fd7309fd7569c754c65a7dcb8f36f)!
+To activate this project's virtualenv, run pipenv shell.
+Alternatively, run a command inside the virtualenv with pipenv run.
+Installing dependencies from Pipfile.lock (b8f36f)...
+All dependencies are now up-to-date!
+Running invenio-cli install python...
+Installing python dependencies... Please be patient, this operation might take some time...
+Python dependencies installed successfully.
+Running invenio-cli install symlink...
+Updating instance path...
+Instance path updated successfully.
+Symlinking 'invenio.cfg'...
+Symlinked /Users/m/temp/test-migration/tt/invenio.cfg successfully.
+Symlinking 'templates'...
+Symlinked /Users/m/temp/test-migration/tt/templates successfully.
+Symlinking 'app_data'...
+Symlinked /Users/m/temp/test-migration/tt/app_data successfully.
+Project files and folders symlinked successfully.
+Dropping and re-creating docker compose services...
+ Container tt-mq-1 Stopping 
+ Container tt-db-1 Stopping 
+ Container tt-search-1 Stopping 
+ Container tt-opensearch-dashboards-1 Stopping 
+ Container tt-pgadmin-1 Stopping 
+ Container tt-cache-1 Stopping 
+ Container tt-cache-1 Stopped 
+ Container tt-cache-1 Removing 
+ Container tt-cache-1 Removed 
+ Container tt-db-1 Stopped 
+ Container tt-db-1 Removing 
+ Container tt-search-1 Stopped 
+ Container tt-search-1 Removing 
+ Container tt-db-1 Removed 
+ Container tt-search-1 Removed 
+ Container tt-opensearch-dashboards-1 Stopped 
+ Container tt-opensearch-dashboards-1 Removing 
+ Container tt-opensearch-dashboards-1 Removed 
+ Container tt-pgadmin-1 Stopped 
+ Container tt-pgadmin-1 Removing 
+ Container tt-pgadmin-1 Removed 
+ Container tt-mq-1 Stopped 
+ Container tt-mq-1 Removing 
+ Container tt-mq-1 Removed 
+ Network tt_default Removing 
+ Network tt_default Removed 
+ Network tt_default Creating 
+ Network tt_default Created 
+ Container tt-cache-1 Creating 
+ Container tt-db-1 Creating 
+ Container tt-opensearch-dashboards-1 Creating 
+ Container tt-search-1 Creating 
+ Container tt-pgadmin-1 Creating 
+ Container tt-mq-1 Creating 
+ Container tt-search-1 Created 
+ Container tt-opensearch-dashboards-1 Created 
+ Container tt-pgadmin-1 Created 
+ Container tt-mq-1 Created 
+ Container tt-cache-1 Created 
+ Container tt-db-1 Created 
+ Container tt-db-1 Starting 
+ Container tt-opensearch-dashboards-1 Starting 
+ Container tt-cache-1 Starting 
+ Container tt-mq-1 Starting 
+ Container tt-search-1 Starting 
+ Container tt-pgadmin-1 Starting 
+ Container tt-cache-1 Started 
+ Container tt-opensearch-dashboards-1 Started 
+ Container tt-search-1 Started 
+ Container tt-db-1 Started 
+ Container tt-pgadmin-1 Started 
+ Container tt-mq-1 Started 
+Running invenio db init...
+/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/fs/__init__.py:4: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)  # type: ignore
+Creating database postgresql+psycopg2://tt:***@localhost/tt
+Running alembic upgrade heads...
+/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/fs/__init__.py:4: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)  # type: ignore
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 96e796392533, Create database migrations.
+INFO  [alembic.runtime.migration] Running upgrade 96e796392533 -> dbdbc1b19cf2, Create transaction table.
+INFO  [alembic.runtime.migration] Running upgrade  -> f615cee99600, Create pidstore branch.
+INFO  [alembic.runtime.migration] Running upgrade f615cee99600 -> 999c62899c20, Create pidstore tables.
+INFO  [alembic.runtime.migration] Running upgrade  -> 843bc79c426f, Create accounts branch.
+INFO  [alembic.runtime.migration] Running upgrade 843bc79c426f -> 9848d0149abd, Create accounts tables.
+INFO  [alembic.runtime.migration] Running upgrade  -> 52ce868f33c3, Create files_rest branch.
+INFO  [alembic.runtime.migration] Running upgrade 52ce868f33c3 -> 2e97565eba72, Create files REST tables.
+INFO  [alembic.runtime.migration] Running upgrade  -> 1095cdf9f350, Create records branch.
+INFO  [alembic.runtime.migration] Running upgrade 1095cdf9f350 -> 862037093962, Create records tables.
+INFO  [alembic.runtime.migration] Running upgrade dbdbc1b19cf2 -> aa546f2a8d2f, Create oauth2server branch.
+INFO  [alembic.runtime.migration] Running upgrade aa546f2a8d2f -> 12a88921ada2, Create oauth2server tables.
+INFO  [alembic.runtime.migration] Running upgrade  -> 98e0a418340d, Create invenio_pages branch.
+INFO  [alembic.runtime.migration] Running upgrade  -> 5cd30a3503c9, Create Requests branch.
+INFO  [alembic.runtime.migration] Running upgrade 5cd30a3503c9 -> a14fa442680f, Create tables.
+INFO  [alembic.runtime.migration] Running upgrade  -> 67ba0de65fbb, Create access branch.
+INFO  [alembic.runtime.migration] Running upgrade 67ba0de65fbb -> 2f63be7b7572, Create access tables.
+INFO  [alembic.runtime.migration] Running upgrade dbdbc1b19cf2 -> 35c1075e6360, Force naming convention.
+INFO  [alembic.runtime.migration] Running upgrade 2f63be7b7572 -> 2069a982633b, Add on delete cascade constraint.
+INFO  [alembic.runtime.migration] Running upgrade 2069a982633b -> dbe499bfda43, Prevent NULL in ActionUsers for stability reasons.
+INFO  [alembic.runtime.migration] Running upgrade dbe499bfda43 -> 04480be1593e, Add ActionSystemRoles.
+INFO  [alembic.runtime.migration] Running upgrade 04480be1593e -> 842a62b56e60, Change FK AccountsRole to string (downgrade recipe).
+INFO  [alembic.runtime.migration] Running upgrade 12a88921ada2 -> 469925575192, Create webhooks branch.
+INFO  [alembic.runtime.migration] Running upgrade 469925575192 -> a095bd179f5c, Create webhooks tables.
+INFO  [alembic.runtime.migration] Running upgrade 12a88921ada2 -> 4e57407b8e4a, Add on delete cascade.
+INFO  [alembic.runtime.migration] Running upgrade 2e97565eba72 -> f741aa746a7d, Alter files_files.last_check column to nullable.
+INFO  [alembic.runtime.migration] Running upgrade f741aa746a7d -> 8ae99b034410, Create files_objecttags table.
+INFO  [alembic.runtime.migration] Running upgrade  -> 8ff82dfb0be8, Create vocabularies branch.
+INFO  [alembic.runtime.migration] Running upgrade 8ff82dfb0be8 -> 4f365fced43f, Create vocabularies tables.
+INFO  [alembic.runtime.migration] Running upgrade 4f365fced43f -> 6312f33645c1, Create affiliations table.
+INFO  [alembic.runtime.migration] Running upgrade 6312f33645c1 -> 4a9a4fd235f8, Create vocabulary schemes.
+INFO  [alembic.runtime.migration] Running upgrade 4a9a4fd235f8 -> 17c703ce1eb7, Create names table.
+INFO  [alembic.runtime.migration] Running upgrade 17c703ce1eb7 -> 676dd587542d, Create funders vocabulary table.
+INFO  [alembic.runtime.migration] Running upgrade 676dd587542d -> e1146238edd3, Create awards table.
+INFO  [alembic.runtime.migration] Running upgrade e1146238edd3 -> 55a700f897b6, Add "pid" column to names and affiliations tables.
+INFO  [alembic.runtime.migration] Running upgrade 55a700f897b6 -> 3ba812d80559, Add internal name ID.
+INFO  [alembic.runtime.migration] Running upgrade 3ba812d80559 -> af2457652217, Drop unique constraint from internal id.
+INFO  [alembic.runtime.migration] Running upgrade  -> 759d47cbdba7, Create oaiserver branch.
+INFO  [alembic.runtime.migration] Running upgrade 759d47cbdba7 -> e655021de0de, Create oiaserver tables.
+INFO  [alembic.runtime.migration] Running upgrade e655021de0de -> 5d25c1981985, Add system_created field.
+INFO  [alembic.runtime.migration] Running upgrade  -> 5a5428312b2b, Create github branch.
+INFO  [alembic.runtime.migration] Running upgrade 5a5428312b2b -> b0eaee37b545, Create github tables.
+INFO  [alembic.runtime.migration] Running upgrade  -> e40d93d99040, Create invenio-banners branch.
+INFO  [alembic.runtime.migration] Running upgrade e40d93d99040 -> 5e02314da32e, Create invenio-banners db table.
+INFO  [alembic.runtime.migration] Running upgrade 9848d0149abd -> e12419831262, Add new columns on SessionActivity.
+INFO  [alembic.runtime.migration] Running upgrade e12419831262 -> 999dcbd19ace, Add versioning information to models.
+INFO  [alembic.runtime.migration] Running upgrade 999dcbd19ace -> dfbdf43a3e96, Separate login info from user table.
+INFO  [alembic.runtime.migration] Running upgrade dfbdf43a3e96 -> 62efc52773d4, Create UserIdentity table.
+INFO  [alembic.runtime.migration] Running upgrade  -> b822ba22c688, Create RDM-Records branch.
+INFO  [alembic.runtime.migration] Running upgrade b822ba22c688 -> 4a15e8671f4d, Create RDM-Records tables.
+INFO  [alembic.runtime.migration] Running upgrade dbdbc1b19cf2 -> 44ab9963e8cf, Create oauthclient branch.
+INFO  [alembic.runtime.migration] Running upgrade 44ab9963e8cf -> 97bbc733896c, Create oauthclient tables.
+INFO  [alembic.runtime.migration] Running upgrade 97bbc733896c -> bff1f190b9bd, Add Timestamp to oauthclient tables.
+INFO  [alembic.runtime.migration] Running upgrade bff1f190b9bd -> aaa265b0afa6, Move UserIdentity to accounts.
+INFO  [alembic.runtime.migration] Running upgrade 62efc52773d4 -> eb9743315a9d, Add user profile and preferences as JSON fields to the User table.
+INFO  [alembic.runtime.migration] Running upgrade  -> 90642d415317, Create communities branch.
+INFO  [alembic.runtime.migration] Running upgrade 90642d415317 -> de9c14cbb0b2, Create communities tables.
+INFO  [alembic.runtime.migration] Running upgrade 862037093962 -> 07fb52561c5c, Alter column from json to jsonb.
+INFO  [alembic.runtime.migration] Running upgrade 07fb52561c5c -> 428b919be0ea, Alter column from json to jsonb.
+INFO  [alembic.runtime.migration] Running upgrade  -> 71634726ec7e, Create userprofiles branch.
+INFO  [alembic.runtime.migration] Running upgrade 71634726ec7e -> c25ef2c50ffa, Create userprofiles tables.
+INFO  [alembic.runtime.migration] Running upgrade c25ef2c50ffa -> 41157f1933d6, Remove table.
+INFO  [alembic.runtime.migration] Running upgrade eb9743315a9d -> f2522cdd5fcd, Change AccountsRole primary key to string.
+INFO  [alembic.runtime.migration] Running upgrade f2522cdd5fcd, 842a62b56e60 -> f9843093f686, Change FK AccountsRole to string (upgrade recipe).
+INFO  [alembic.runtime.migration] Running upgrade de9c14cbb0b2 -> f701a32e6fbe, Create communities members table.
+INFO  [alembic.runtime.migration] Running upgrade f701a32e6fbe -> fbe746957cfc, Create member tables.
+Traceback (most recent call last):
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.DatatypeMismatch: foreign key constraint "fk_communities_members_group_id_accounts_role" cannot be implemented
+DETAIL:  Key columns "group_id" and "id" are of incompatible types: integer and character varying.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/bin/invenio", line 6, in <module>
+    sys.exit(cli())
+             ^^^^^
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/click/core.py", line 1462, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/click/core.py", line 1383, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/click/core.py", line 1850, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/click/core.py", line 1850, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/click/core.py", line 1246, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/click/core.py", line 814, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/click/decorators.py", line 46, in new_func
+    return f(get_current_context().obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/flask_alembic/cli.py", line 103, in upgrade
+    alembic.upgrade(target)
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/flask_alembic/extension.py", line 576, in upgrade
+    self.run_migrations(do_upgrade)
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/flask_alembic/extension.py", line 443, in run_migrations
+    context.run_migrations(**kwargs)
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/alembic/runtime/migration.py", line 627, in run_migrations
+    step.migration_fn(**kw)
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/invenio_communities/alembic/fbe746957cfc_create_member_tables.py", line 67, in upgrade
+    op.create_foreign_key(
+  File "<string>", line 8, in create_foreign_key
+  File "<string>", line 3, in create_foreign_key
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/alembic/operations/ops.py", line 692, in create_foreign_key
+    return operations.invoke(op)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/alembic/operations/base.py", line 441, in invoke
+    return fn(self, operation)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/alembic/operations/toimpl.py", line 202, in create_constraint
+    operations.impl.add_constraint(
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/alembic/ddl/impl.py", line 404, in add_constraint
+    self._exec(schema.AddConstraint(const))
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/alembic/ddl/impl.py", line 246, in _exec
+    return conn.execute(construct, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/sqlalchemy/sql/ddl.py", line 187, in _execute_on_connection
+    return connection._execute_ddl(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1530, in _execute_ddl
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2355, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.DatatypeMismatch) foreign key constraint "fk_communities_members_group_id_accounts_role" cannot be implemented
+DETAIL:  Key columns "group_id" and "id" are of incompatible types: integer and character varying.
+
+[SQL: ALTER TABLE communities_members ADD CONSTRAINT fk_communities_members_group_id_accounts_role FOREIGN KEY(group_id) REFERENCES accounts_role (id) ON DELETE RESTRICT]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+Traceback (most recent call last):
+  File "/Users/m/temp/test-migration/.venv/bin/alembic-test", line 10, in <module>
+    sys.exit(cli())
+             ~~~^^
+  File "/Users/m/temp/test-migration/.venv/lib/python3.14/site-packages/click/core.py", line 1569, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/m/temp/test-migration/.venv/lib/python3.14/site-packages/click/core.py", line 1490, in main
+    rv = self.invoke(ctx)
+  File "/Users/m/temp/test-migration/.venv/lib/python3.14/site-packages/click/core.py", line 1970, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/m/temp/test-migration/.venv/lib/python3.14/site-packages/click/core.py", line 1353, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m/temp/test-migration/.venv/lib/python3.14/site-packages/click/core.py", line 907, in invoke
+    return callback(*args, **kwargs)
+  File "/Users/m/temp/test-migration/src/alembic_test/__init__.py", line 103, in single
+    init_database(install_via_alembic)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m/temp/test-migration/src/alembic_test/__init__.py", line 340, in init_database
+    run_outside_venv(["pipenv", "run", "invenio", "alembic", "upgrade", "heads"], check=True)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m/temp/test-migration/src/alembic_test/__init__.py", line 136, in run_outside_venv
+    return subprocess.run(*args, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/m/.local/share/uv/python/cpython-3.14.4-macos-aarch64-none/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['pipenv', 'run', 'invenio', 'alembic', 'upgrade', 'heads']' returned non-zero exit status 1.

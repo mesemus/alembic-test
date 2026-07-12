@@ -97,11 +97,12 @@ Note: transaction is a problem, more details below
 ### Server default in invenio-jobs
 
 There is a pending https://github.com/inveniosoftware/invenio-jobs/pull/140/changes which needs to be applied otherwise
-the v14 has sources inconsistent with the alembic migrations.
+the v14 has sources inconsistent with the alembic migrations. There is also https://github.com/inveniosoftware/invenio-db/pull/216
+which enables server-side default validation in all tests that use test_alembic_context.
 
 ### user_id missing on transaction table
 
-Invenio-app-rdm for a long time contains this setting:
+Invenio-app-rdm has contained this setting for a long time:
 
 ```python
 # Disable logging user information in SQLAlchemy-Continuum. This setting is not

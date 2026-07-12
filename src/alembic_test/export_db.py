@@ -10,6 +10,7 @@ from time import sleep
 
 import click
 
+from .db_signature import create_db_signature
 from .shared import (
     Dependency,
     apply_versions_before_date,
@@ -99,6 +100,10 @@ def single_export(installation_date_str: str | None, install_via_alembic: bool, 
 
     print_step("9. Check alembic consistency between sources and database")
     alembic_diff_count = check_alembic_consistency(output_dir)
+
+    print_step("10. Dump the database structure signature")
+    db_signature = create_db_signature(host="localhost", port=5432, user="tt", password="tt", database="tt")
+    (output_dir / "db_structure_v13.json").write_text(json.dumps(db_signature, indent=2, sort_keys=True))
 
     (output_dir / "export_info.json").write_text(json.dumps({
         "installation_date": installation_date.isoformat(),

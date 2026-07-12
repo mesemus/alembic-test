@@ -1,10 +1,12 @@
 import csv
+import json
 from pathlib import Path
 import shlex
 import subprocess
 from time import sleep
 
 import click
+from src.alembic_test.db_signature import create_db_signature
 from src.alembic_test.shared import (
     check_for_outstanding_alembic_migrations,
     import_database,
@@ -39,6 +41,10 @@ def single_import(export_dir: Path) -> None:
     # does not work at the moment - there is problem with jobs
     # and user id in version table
     check_for_outstanding_alembic_migrations()
+
+    print_step("6. Dump the database structure signature")
+    db_signature = create_db_signature(host="localhost", port=5432, user="t14", password="t14", database="t14")
+    (export_dir / "db_structure_v14.json").write_text(json.dumps(db_signature, indent=2, sort_keys=True))
 
 
 def load_import_matrix_results(stats_path: Path) -> dict[str, int]:

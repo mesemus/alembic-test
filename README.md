@@ -51,6 +51,46 @@ pipenv run invenio alembic upgrade heads
 
 This ensures that invenio can be installed via alembic/upgraded to the latest v13 release.
 
+### Inconsistent stagte between database, alembic files and python model
+
+The following table shows the number of alembic diffs between the database and the python model
+for different installation scenarios. Star means that a stamp had to be applied as no alembic_version
+was generated during the initialization.
+
+| Date | Original/Create | Original/Alembic | Upgraded/Create | Upgraded/Alembic |
+|------|------------------|-------------------|------------------|-------------------|
+| 2025-08-01 | 1* | 40 | 0* | 39 |
+| 2025-09-01 | 1* | 40 | 0* | 39 |
+| 2025-10-01 | 1* | 40 | 0* | 39 |
+| 2025-11-01 | 1* | 39 | 1* | 39 |
+| 2025-12-01 | 1* | 39 | 1* | 39 |
+| 2026-01-01 | 1* | 39 | 1* | 39 |
+| 2026-02-01 | 1* | 39 | 1* | 39 |
+| 2026-03-01 | 1* | 39 | 1* | 39 |
+| 2026-04-01 | 1 | 39 | 1 | 39 |
+| 2026-05-01 | 1 | 39 | 1 | 39 |
+| 2026-06-01 | 1 | 39 | 1 | 39 |
+
+#### Alembic-initiated instance differences
+
+|  Affected tables | Type of difference |
+|---|---|
+| `checks_config`, `checks_run` | Column type changed (plain string → choice/enum type) — 2 |
+| `collections_collection`, `collections_collection_tree` | Column nullability changed (2); foreign key redefined with different delete behavior (1 remove + 1 add) |
+| `communities_files` | Unique index restructured — old id+key index dropped, replaced by a separate record_id index and a new record_id+key unique index (3) |
+| `rdm_drafts_files`, `rdm_drafts_media_files`, `rdm_records_files`, `rdm_records_media_files` + their `*_version` tables | Same index restructuring as communities_files, repeated per table (15); several version-table columns changed nullability (10) |
+| `oaiserver_set` | Column default value changed — 1 |
+| `rdm_records_secret_links` | Column default value changed — 2 |
+| `transaction` | Column removed (`user_id`), along with its foreign key and index — 3 |
+
+Note: transaction is a problem, more details below
+
+#### db create-initiated instance differences
+
+| Affected tables | Type of difference |
+|---|---|
+| `files_object` | Partial unique index missing `ix_uq_partial_files_object_is_head` on bucket_id+key |
+
 
 ## Problems & Solutions - Imports
 
@@ -70,7 +110,15 @@ Invenio-app-rdm for a long time contains this setting:
 DB_VERSIONING_USER_MODEL = None
 ```
 
-which disables 
+Now let's see how it is handled:
+
+1. In [invenio-db](https://github.com/inveniosoftware/invenio-db/blob/master/invenio_db/ext.py#L228), if the `DB_VERSIONING_USER_MODEL` setting is not in the app.config, we try to find out if invenio-accounts package is installed and if so, it's `User` model is used as the `DB_VERSIONING_USER_MODEL`. If the `DB_VERSIONING_USER_MODEL` setting is present in the app.config, we use it as-is. This means, that on the db-level, the user **is not logged** for invenio-app-rdm.
+
+2. In [invenio-accounts](https://github.com/inveniosoftware/invenio-accounts/blob/master/invenio_accounts/alembic/9848d0149abd_create_accounts_tables.py#L82) previously there was a piece of code to always add a `user_id` column to the `transaction` table when creating accounts tables.
+
+To fix it against the handling in invenio-db, I've added a condition that `DB_VERSIONING_USER_MODEL` must not be in the `app.config` or it must be set to a class - and only then user_id column is added to the `transaction`.
+
+Now, the problem is that if a repository has been generated prior this change (v13 and before), the `transaction` table already has a `user_id` column, so the db has additional field and is inconsistent with the actual model.
 
 ```
 - ('remove_index', Index('ix_transaction_user_id', Column('user_id', INTEGER(), table=<transaction>)))

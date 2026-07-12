@@ -1,0 +1,7 @@
+{
+  "installation_date": "2026-02-01",
+  "install_via_alembic": true,
+  "update_before_migration": false,
+  "stamp_applied": false,
+  "alembic_diff_count": 39
+}

@@ -98,21 +98,21 @@ def single_export(installation_date_str: str | None, install_via_alembic: bool, 
     dump_database(output_file_name)
 
     print_step("9. Check alembic consistency between sources and database")
-    has_alembic_diff = check_alembic_consistency(output_dir)
+    alembic_diff_count = check_alembic_consistency(output_dir)
 
     (output_dir / "export_info.json").write_text(json.dumps({
         "installation_date": installation_date.isoformat(),
         "install_via_alembic": install_via_alembic,
         "update_before_migration": update_before_migration,
         "stamp_applied": stamp_applied,
-        "has_alembic_diff": has_alembic_diff,
+        "alembic_diff_count": alembic_diff_count,
     }, indent=2))
 
 
 @dataclass
 class ExportResult:
     exit_code: int
-    has_alembic_diff: bool = False
+    alembic_diff_count: int = 0
     alembic_missing: bool = False
 
     @property
@@ -127,7 +127,7 @@ def load_matrix_results(stats_path: Path) -> dict[str, ExportResult]:
         for row in csv.DictReader(stats_file):
             results[row["export_dir"]] = ExportResult(
                 exit_code=int(row["exit_code"]),
-                has_alembic_diff=row.get("alembic diff") == "True",
+                alembic_diff_count=int(row.get("alembic diff") or 0),
                 alembic_missing=row.get("alembic missing") == "True",
             )
     return results
@@ -138,7 +138,7 @@ def write_matrix_results(stats_path: Path, results: dict[str, ExportResult]) -> 
         writer = csv.writer(stats_file)
         writer.writerow(["export_dir", "exit_code", "alembic diff", "alembic missing"])
         for export_dir, result in sorted(results.items()):
-            writer.writerow([export_dir, result.exit_code, result.has_alembic_diff, result.alembic_missing])
+            writer.writerow([export_dir, result.exit_code, result.alembic_diff_count, result.alembic_missing])
     tmp_path.replace(stats_path)
 
 MAX_EXPORT_ATTEMPTS = 3
@@ -169,7 +169,7 @@ def run_single_export(
             info = json.loads(info_path.read_text()) if info_path.exists() else {}
             return ExportResult(
                 exit_code=0,
-                has_alembic_diff=info.get("has_alembic_diff", False),
+                alembic_diff_count=info.get("alembic_diff_count", 0),
                 alembic_missing=info.get("stamp_applied", False),
             )
 

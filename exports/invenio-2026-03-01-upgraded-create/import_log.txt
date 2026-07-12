@@ -1,0 +1,1026 @@
+Importing from /Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create
+
+=============================================================================
+  1-2. Remove any running containers (tt or t14) and run the compose in t14
+=============================================================================
+
+Dropping and re-creating docker compose services...
+Tearing down conflicting docker compose services in t14...
+ Container t14-db-1 Stopping 
+ Container t14-pgadmin-1 Stopping 
+ Container t14-search-1 Stopping 
+ Container t14-opensearch-dashboards-1 Stopping 
+ Container t14-flower-1 Stopping 
+ Container t14-cache-1 Stopping 
+ Container t14-cache-1 Stopped 
+ Container t14-cache-1 Removing 
+ Container t14-flower-1 Stopped 
+ Container t14-flower-1 Removing 
+ Container t14-cache-1 Removed 
+ Container t14-flower-1 Removed 
+ Container t14-mq-1 Stopping 
+ Container t14-search-1 Stopped 
+ Container t14-search-1 Removing 
+ Container t14-search-1 Removed 
+ Container t14-db-1 Stopped 
+ Container t14-db-1 Removing 
+ Container t14-db-1 Removed 
+ Container t14-opensearch-dashboards-1 Stopped 
+ Container t14-opensearch-dashboards-1 Removing 
+ Container t14-opensearch-dashboards-1 Removed 
+ Container t14-pgadmin-1 Stopped 
+ Container t14-pgadmin-1 Removing 
+ Container t14-pgadmin-1 Removed 
+ Container t14-mq-1 Stopped 
+ Container t14-mq-1 Removing 
+ Container t14-mq-1 Removed 
+ Volume t14_search_data Removing 
+ Volume t14_db_data Removing 
+ Volume t14_mq_data Removing 
+ Network t14_default Removing 
+ Volume t14_search_data Removed 
+ Volume t14_db_data Removed 
+ Volume t14_mq_data Removed 
+ Network t14_default Removed 
+ Network t14_default Creating 
+ Network t14_default Created 
+ Volume t14_db_data Creating 
+ Volume t14_db_data Created 
+ Volume t14_mq_data Creating 
+ Volume t14_mq_data Created 
+ Volume t14_search_data Creating 
+ Volume t14_search_data Created 
+ Container t14-mq-1 Creating 
+ Container t14-search-1 Creating 
+ Container t14-cache-1 Creating 
+ Container t14-opensearch-dashboards-1 Creating 
+ Container t14-pgadmin-1 Creating 
+ Container t14-db-1 Creating 
+ Container t14-opensearch-dashboards-1 Created 
+ Container t14-search-1 Created 
+ Container t14-pgadmin-1 Created 
+ Container t14-mq-1 Created 
+ Container t14-flower-1 Creating 
+ Container t14-cache-1 Created 
+ Container t14-db-1 Created 
+ Container t14-flower-1 Created 
+ Container t14-db-1 Starting 
+ Container t14-cache-1 Starting 
+ Container t14-mq-1 Starting 
+ Container t14-pgadmin-1 Starting 
+ Container t14-search-1 Starting 
+ Container t14-opensearch-dashboards-1 Starting 
+ Container t14-cache-1 Started 
+ Container t14-db-1 Started 
+ Container t14-pgadmin-1 Started 
+ Container t14-opensearch-dashboards-1 Started 
+ Container t14-mq-1 Started 
+ Container t14-flower-1 Starting 
+ Container t14-search-1 Started 
+ Container t14-flower-1 Started 
+
+==================================================================================================================
+  3. Import the database from /Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create using psql
+==================================================================================================================
+
+Importing database from /Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql...
+SET
+SET
+SET
+SET
+SET
+SET
+ set_config 
+------------
+ 
+(1 row)
+
+SET
+SET
+SET
+SET
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:29: ERROR:  role "tt" does not exist
+SET
+SET
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:48: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:63: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:85: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:100: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:122: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:137: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:156: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:171: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:193: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:208: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:241: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:256: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:280: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:305: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:320: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:343: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:363: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:378: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:390: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:406: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:417: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:435: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:451: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:470: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:485: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:510: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:532: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:553: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:568: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:592: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:607: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:636: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:651: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:666: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:691: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:714: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:732: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:752: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:765: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:786: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:802: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:817: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:843: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:858: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:876: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:889: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:905: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:925: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:942: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:961: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:984: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1001: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1019: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1034: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1061: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1081: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1096: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1119: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1134: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1157: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1176: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1191: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1220: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1234: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1249: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1273: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1292: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1307: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1325: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1339: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1360: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1378: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1396: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1417: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1430: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1445: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1464: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1482: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1503: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1521: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1542: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1562: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1585: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1603: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1620: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1637: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1651: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1663: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1678: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1696: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1713: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1730: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1741: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1755: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1777: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1790: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1804: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1819: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1833: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1845: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-03-01-upgraded-create/dump_v13.sql:1865: ERROR:  role "tt" does not exist
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 18
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+REVOKE
+GRANT
+
+============================================================
+  4. Run the pre-migration script
+============================================================
+
+Running pre-migration script...
+[2026-07-12 12:49:25,839] DEBUG in ext: Flask-DebugToolbar extension not installed.
+Flask-DebugToolbar extension not installed.
+[2026-07-12 12:49:26,039] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
+Loading config for entry point invenio_app_rdm.config
+[2026-07-12 12:49:26,124] DEBUG in ext: Flask-DebugToolbar extension not installed.
+Flask-DebugToolbar extension not installed.
+Flask-DebugToolbar extension not installed.
+Package invenio-access found, adding its migration head f9843093f686
+Package invenio-webhooks not found, removing table webhooks_events
+Package invenio-webhooks not found, skipping head a095bd179f5c
+Package invenio-github not found, removing table github_releases
+Package invenio-github not found, removing table github_repositories
+Package invenio-github not found, removing head b0eaee37b545
+
+    v13 -> v14 database cleanup completed successfully.
+
+    Please run:
+
+        invenio alembic upgrade heads
+
+    to finish the database structure migration process. Then continue with the data migration script.
+    
+
+============================================================
+  5. Run the migrations
+============================================================
+
+Running alembic upgrade heads in t14...
+[2026-07-12 12:49:27,852] DEBUG in ext: Flask-DebugToolbar extension not installed.
+Flask-DebugToolbar extension not installed.
+[2026-07-12 12:49:28,051] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
+Loading config for entry point invenio_app_rdm.config
+[2026-07-12 12:49:28,140] DEBUG in ext: Flask-DebugToolbar extension not installed.
+Flask-DebugToolbar extension not installed.
+Flask-DebugToolbar extension not installed.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 1f896f6990b8 -> 1753948224, Add subtasks columns to jobs_run.
+INFO  [alembic.runtime.migration] Running upgrade 425b691f768b -> d2f434c0ac92, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade d2f434c0ac92 -> 3c1b8d0e7f52, Drop community FK and rename community_id to namespace_id in collection tree.
+INFO  [alembic.runtime.migration] Running upgrade 3c1b8d0e7f52 -> 1777139066, Make columns non-nullable.
+INFO  [alembic.runtime.migration] Running upgrade 1742549302 -> c39b06b59667, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade c39b06b59667 -> 1773672705, Allow empty community id.
+INFO  [alembic.runtime.migration] Running upgrade 1773672705 -> 1777225247, Severity and run status choice types migration.
+INFO  [alembic.runtime.migration] Running upgrade 5e02314da32e -> 3bfaeb3d8eff, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 4e57407b8e4a -> 3d7f57a61d67, Change expires_at type to utc aware datetime.
+INFO  [alembic.runtime.migration] Running upgrade 1ba76da94103 -> 4a5d5b4d4c2f, Create bucket id index.
+INFO  [alembic.runtime.migration] Running upgrade a14fa442680f -> 1759321170, Add index to `request_events.request_id` FK column.
+INFO  [alembic.runtime.migration] Running upgrade 1759321170 -> 1763728177, Create request files table.
+INFO  [alembic.runtime.migration] Running upgrade 1763728177 -> 74b23178bfbe, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 74b23178bfbe -> 3ca07f2ee12b, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 999c62899c20 -> 734dbec0f3f8, Create pidstore tables.
+INFO  [alembic.runtime.migration] Running upgrade af2457652217 -> d00af88aac94, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 72b37bb4119c -> c3feb26c7041, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade c3feb26c7041 -> dfbc96c5211f, Add group notification preference to community members.
+INFO  [alembic.runtime.migration] Running upgrade dfbc96c5211f -> 1777209602, Removed index by file id, added indices by community and community + file key.
+Traceback (most recent call last):
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedObject: index "uidx_communities_files_id_key" does not exist
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/m/temp/test-migration/t14/.venv/bin/invenio", line 10, in <module>
+    sys.exit(cli())
+             ~~~^^
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/click/core.py", line 1569, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/click/core.py", line 1490, in main
+    rv = self.invoke(ctx)
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/click/core.py", line 1970, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/click/core.py", line 1970, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/click/core.py", line 1353, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/click/core.py", line 907, in invoke
+    return callback(*args, **kwargs)
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/click/decorators.py", line 46, in new_func
+    return f(get_current_context().obj, *args, **kwargs)
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/flask_alembic/cli.py", line 103, in upgrade
+    alembic.upgrade(target)
+    ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/flask_alembic/extension.py", line 576, in upgrade
+    self.run_migrations(do_upgrade)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/invenio_db/ext.py", line 80, in run_migrations
+    super().run_migrations(fn, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/flask_alembic/extension.py", line 443, in run_migrations
+    context.run_migrations(**kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/alembic/runtime/migration.py", line 626, in run_migrations
+    step.migration_fn(**kw)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/invenio_communities/alembic/1777209602_removed_index_by_file_id_added_indices_.py", line 23, in upgrade
+    op.drop_index(op.f("uidx_communities_files_id_key"), table_name="communities_files")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 8, in drop_index
+  File "<string>", line 3, in drop_index
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/alembic/operations/ops.py", line 1141, in drop_index
+    return operations.invoke(op)
+           ~~~~~~~~~~~~~~~~~^^^^
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/alembic/operations/base.py", line 452, in invoke
+    return fn(self, operation)
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/alembic/operations/toimpl.py", line 126, in drop_index
+    operations.impl.drop_index(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        operation.to_index(operations.migration_context),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **kw,
+        ^^^^^
+    )
+    ^
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/alembic/ddl/impl.py", line 483, in drop_index
+    self._exec(schema.DropIndex(index, **kw))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/alembic/ddl/impl.py", line 256, in _exec
+    return conn.execute(construct, params)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1421, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/sql/ddl.py", line 188, in _execute_on_connection
+    return connection._execute_ddl(
+           ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1532, in _execute_ddl
+    ret = self._execute_context(
+        dialect,
+    ...<4 lines>...
+        compiled,
+    )
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1848, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1988, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 2365, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedObject) index "uidx_communities_files_id_key" does not exist
+
+[SQL: 
+DROP INDEX uidx_communities_files_id_key]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+Traceback (most recent call last):
+  File "/Users/m/temp/test-migration/.venv/bin/alembic-test", line 10, in <module>
+    sys.exit(cli())
+             ~~~^^
+  File "/Users/m/temp/test-migration/.venv/lib/python3.14/site-packages/click/core.py", line 1569, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/m/temp/test-migration/.venv/lib/python3.14/site-packages/click/core.py", line 1490, in main
+    rv = self.invoke(ctx)
+  File "/Users/m/temp/test-migration/.venv/lib/python3.14/site-packages/click/core.py", line 1970, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/m/temp/test-migration/.venv/lib/python3.14/site-packages/click/core.py", line 1970, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/m/temp/test-migration/.venv/lib/python3.14/site-packages/click/core.py", line 1353, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m/temp/test-migration/.venv/lib/python3.14/site-packages/click/core.py", line 907, in invoke
+    return callback(*args, **kwargs)
+  File "/Users/m/temp/test-migration/src/alembic_test/import_db.py", line 34, in single_import
+    run_upgrade_heads_in_t14()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/m/temp/test-migration/src/alembic_test/shared.py", line 386, in run_upgrade_heads_in_t14
+    subprocess.run(
+    ~~~~~~~~~~~~~~^
+        [str(t14_repository_dir / ".venv" / "bin" / "invenio"), "alembic", "upgrade", "heads"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        check=True,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "/Users/m/.local/share/uv/python/cpython-3.14.4-macos-aarch64-none/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/Users/m/temp/test-migration/t14/.venv/bin/invenio', 'alembic', 'upgrade', 'heads']' returned non-zero exit status 1.

@@ -1,0 +1,436 @@
+This command expects that a repository called "tt" is generated in the current directory.
+To generate it, run:
+    invenio-cli init -c v13.0
+
+============================================================
+  1. Restore backup Pipfile
+============================================================
+
+Restoring backup Pipfile...
+Saving backup Pipfile...
+
+============================================================
+  2. List the installed packages
+============================================================
+
+Restoring initial dependencies...
+
+==========================================================================
+  3. Find out which versions were available before the installation date
+==========================================================================
+
+Restoring dependencies before date...
+
+================================================================
+  4. Add these versions to the Pipfile, lock and install again
+================================================================
+
+Writing resolved versions to Pipfile...
+Relocking Pipfile...
+Removing existing Pipfile.lock...
+Removed existing virtualenv.
+Creating a virtualenv for this project
+Pipfile: /Users/m/temp/test-migration/tt/Pipfile
+Using /opt/homebrew/bin/python3.12 3.12.13 to create virtualenv...
+created virtual environment CPython3.12.13.final.0-64-arm64 in 109ms
+  creator CPython3Posix(dest=/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ, clear=False, 
+no_vcs_ignore=False, global=False)
+  seeder FromAppData(download=False, pip=bundle, via=copy, 
+app_data_dir=/Users/m/Library/Caches/virtualenv)
+    added seed packages: pip==26.1.2
+  activators 
+BashActivator,CShellActivator,FishActivator,NushellActivator,PowerShellActivator,PythonAc
+tivator,XonshActivator
+
+✔ Successfully created virtual environment!
+Virtualenv location: /Users/m/.local/share/virtualenvs/tt-dmYlHnGJ
+Locking  dependencies...
+Building requirements...
+Resolving dependencies...
+✔ Success!
+Locking  dependencies...
+Building requirements...
+Resolving dependencies...
+✔ Success!
+Updated Pipfile.lock (d4e6caa893bfffc343a3f3395a988139ec73a15b3ad2b028be53063c8d500c4a)!
+To activate this project's virtualenv, run pipenv shell.
+Alternatively, run a command inside the virtualenv with pipenv run.
+Installing dependencies from Pipfile.lock (500c4a)...
+All dependencies are now up-to-date!
+Running invenio-cli install python...
+Installing python dependencies... Please be patient, this operation might take some time...
+Python dependencies installed successfully.
+Running invenio-cli install symlink...
+Updating instance path...
+Instance path updated successfully.
+Symlinking 'invenio.cfg'...
+Symlinked /Users/m/temp/test-migration/tt/invenio.cfg successfully.
+Symlinking 'templates'...
+Symlinked /Users/m/temp/test-migration/tt/templates successfully.
+Symlinking 'app_data'...
+Symlinked /Users/m/temp/test-migration/tt/app_data successfully.
+Project files and folders symlinked successfully.
+
+============================================================
+  5. Drop and re-create docker compose
+============================================================
+
+Dropping and re-creating docker compose services...
+ Container tt-search-1 Stopping 
+ Container tt-pgadmin-1 Stopping 
+ Container tt-cache-1 Stopping 
+ Container tt-db-1 Stopping 
+ Container tt-opensearch-dashboards-1 Stopping 
+ Container tt-mq-1 Stopping 
+ Container tt-search-1 Stopped 
+ Container tt-search-1 Removing 
+ Container tt-cache-1 Stopped 
+ Container tt-cache-1 Removing 
+ Container tt-search-1 Removed 
+ Container tt-db-1 Stopped 
+ Container tt-db-1 Removing 
+ Container tt-cache-1 Removed 
+ Container tt-db-1 Removed 
+ Container tt-opensearch-dashboards-1 Stopped 
+ Container tt-opensearch-dashboards-1 Removing 
+ Container tt-opensearch-dashboards-1 Removed 
+ Container tt-pgadmin-1 Stopped 
+ Container tt-pgadmin-1 Removing 
+ Container tt-pgadmin-1 Removed 
+ Container tt-mq-1 Stopped 
+ Container tt-mq-1 Removing 
+ Container tt-mq-1 Removed 
+ Network tt_default Removing 
+ Network tt_default Removed 
+Tearing down conflicting docker compose services in t14...
+ Network tt_default Creating 
+ Network tt_default Created 
+ Container tt-mq-1 Creating 
+ Container tt-search-1 Creating 
+ Container tt-db-1 Creating 
+ Container tt-opensearch-dashboards-1 Creating 
+ Container tt-cache-1 Creating 
+ Container tt-pgadmin-1 Creating 
+ Container tt-search-1 Created 
+ Container tt-opensearch-dashboards-1 Created 
+ Container tt-pgadmin-1 Created 
+ Container tt-mq-1 Created 
+ Container tt-cache-1 Created 
+ Container tt-db-1 Created 
+ Container tt-mq-1 Starting 
+ Container tt-search-1 Starting 
+ Container tt-db-1 Starting 
+ Container tt-pgadmin-1 Starting 
+ Container tt-opensearch-dashboards-1 Starting 
+ Container tt-cache-1 Starting 
+ Container tt-db-1 Started 
+ Container tt-pgadmin-1 Started 
+ Container tt-search-1 Started 
+ Container tt-cache-1 Started 
+ Container tt-mq-1 Started 
+ Container tt-opensearch-dashboards-1 Started 
+
+============================================================
+  6. Initialize the v13 database
+============================================================
+
+Running invenio db init...
+/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/fs/__init__.py:4: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)  # type: ignore
+Creating database postgresql+psycopg2://tt:***@localhost/tt
+/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/fs/__init__.py:4: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)  # type: ignore
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 96e796392533, Create database migrations.
+INFO  [alembic.runtime.migration] Running upgrade 96e796392533 -> dbdbc1b19cf2, Create transaction table.
+INFO  [alembic.runtime.migration] Running upgrade  -> 52ce868f33c3, Create files_rest branch.
+INFO  [alembic.runtime.migration] Running upgrade 52ce868f33c3 -> 2e97565eba72, Create files REST tables.
+INFO  [alembic.runtime.migration] Running upgrade 2e97565eba72 -> f741aa746a7d, Alter files_files.last_check column to nullable.
+INFO  [alembic.runtime.migration] Running upgrade f741aa746a7d -> 8ae99b034410, Create files_objecttags table.
+INFO  [alembic.runtime.migration] Running upgrade  -> 843bc79c426f, Create accounts branch.
+INFO  [alembic.runtime.migration] Running upgrade 843bc79c426f -> 9848d0149abd, Create accounts tables.
+INFO  [alembic.runtime.migration] Running upgrade  -> 5cd30a3503c9, Create Requests branch.
+INFO  [alembic.runtime.migration] Running upgrade 5cd30a3503c9 -> a14fa442680f, Create tables.
+INFO  [alembic.runtime.migration] Running upgrade  -> 67ba0de65fbb, Create access branch.
+INFO  [alembic.runtime.migration] Running upgrade 67ba0de65fbb -> 2f63be7b7572, Create access tables.
+INFO  [alembic.runtime.migration] Running upgrade  -> 90642d415317, Create communities branch.
+INFO  [alembic.runtime.migration] Running upgrade 90642d415317 -> de9c14cbb0b2, Create communities tables.
+INFO  [alembic.runtime.migration] Running upgrade de9c14cbb0b2 -> f701a32e6fbe, Create communities members table.
+INFO  [alembic.runtime.migration] Running upgrade f701a32e6fbe -> fbe746957cfc, Create member tables.
+Running alembic upgrade heads...
+/Users/m/.local/share/virtualenvs/tt-dmYlHnGJ/lib/python3.12/site-packages/fs/__init__.py:4: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)  # type: ignore
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade dbdbc1b19cf2 -> 35c1075e6360, Force naming convention.
+INFO  [alembic.runtime.migration] Running upgrade 2f63be7b7572 -> 2069a982633b, Add on delete cascade constraint.
+INFO  [alembic.runtime.migration] Running upgrade 2069a982633b -> dbe499bfda43, Prevent NULL in ActionUsers for stability reasons.
+INFO  [alembic.runtime.migration] Running upgrade dbe499bfda43 -> 04480be1593e, Add ActionSystemRoles.
+INFO  [alembic.runtime.migration] Running upgrade 04480be1593e -> 842a62b56e60, Change FK AccountsRole to string (downgrade recipe).
+INFO  [alembic.runtime.migration] Running upgrade  -> b822ba22c688, Create RDM-Records branch.
+INFO  [alembic.runtime.migration] Running upgrade b822ba22c688 -> 4a15e8671f4d, Create RDM-Records tables.
+INFO  [alembic.runtime.migration] Running upgrade 9848d0149abd -> e12419831262, Add new columns on SessionActivity.
+INFO  [alembic.runtime.migration] Running upgrade e12419831262 -> 999dcbd19ace, Add versioning information to models.
+INFO  [alembic.runtime.migration] Running upgrade 999dcbd19ace -> dfbdf43a3e96, Separate login info from user table.
+INFO  [alembic.runtime.migration] Running upgrade dfbdf43a3e96 -> 62efc52773d4, Create UserIdentity table.
+INFO  [alembic.runtime.migration] Running upgrade 62efc52773d4 -> eb9743315a9d, Add user profile and preferences as JSON fields to the User table.
+INFO  [alembic.runtime.migration] Running upgrade fbe746957cfc -> 5b478fe7ef7f, Create featured communities table.
+INFO  [alembic.runtime.migration] Running upgrade 5b478fe7ef7f -> a3f5a8635cbb, Remove version table.
+INFO  [alembic.runtime.migration] Running upgrade a3f5a8635cbb -> 37b21951084c, Update role_id type (downgrade recipe).
+INFO  [alembic.runtime.migration] Running upgrade  -> f615cee99600, Create pidstore branch.
+INFO  [alembic.runtime.migration] Running upgrade f615cee99600 -> 999c62899c20, Create pidstore tables.
+INFO  [alembic.runtime.migration] Running upgrade  -> 1095cdf9f350, Create records branch.
+INFO  [alembic.runtime.migration] Running upgrade 1095cdf9f350 -> 862037093962, Create records tables.
+INFO  [alembic.runtime.migration] Running upgrade 4a15e8671f4d -> 88d1463de5c0, Create parent record table.
+INFO  [alembic.runtime.migration] Running upgrade 4a15e8671f4d -> 0cf260eb8e97, Create table for secret links.
+INFO  [alembic.runtime.migration] Running upgrade 0cf260eb8e97 -> 8ed1a438601c, Migrate secret links permission levels.
+INFO  [alembic.runtime.migration] Running upgrade 8ed1a438601c, 88d1463de5c0 -> 9e0ac518b9df, Create records/communities M2M table.
+INFO  [alembic.runtime.migration] Running upgrade 9e0ac518b9df -> a6bfa06b1a6d, Add origin and description to secret links.
+INFO  [alembic.runtime.migration] Running upgrade a6bfa06b1a6d -> cfcb8cb78708, Create access request tokens table.
+INFO  [alembic.runtime.migration] Running upgrade eb9743315a9d -> f2522cdd5fcd, Change AccountsRole primary key to string.
+INFO  [alembic.runtime.migration] Running upgrade f2522cdd5fcd, 842a62b56e60 -> f9843093f686, Change FK AccountsRole to string (upgrade recipe).
+INFO  [alembic.runtime.migration] Running upgrade cfcb8cb78708 -> ff860d48fb4b, Create media files table.
+INFO  [alembic.runtime.migration] Running upgrade ff860d48fb4b -> 2186256e8d9b, Add deletion status to RDMRecords.
+INFO  [alembic.runtime.migration] Running upgrade 2186256e8d9b -> a2a6819f14f1, Create files and media files versioning table.
+INFO  [alembic.runtime.migration] Running upgrade a2a6819f14f1 -> ffd725001655, Add field to record consent to share personal data for access request.
+INFO  [alembic.runtime.migration] Running upgrade ffd725001655 -> faf0cefa79a0, Create record and user quota tables.
+INFO  [alembic.runtime.migration] Running upgrade faf0cefa79a0 -> ff9bec971d30, Add indexes.
+INFO  [alembic.runtime.migration] Running upgrade  -> 1748509182, Create collections branch.
+INFO  [alembic.runtime.migration] Running upgrade 1748509182 -> 425b691f768b, Create collections tables.
+INFO  [alembic.runtime.migration] Running upgrade 425b691f768b -> 1746626978, Drop ``RDMRecordQuota.user_id`` unique constraint.
+INFO  [alembic.runtime.migration] Running upgrade 88d1463de5c0 -> a3957490361d, Remove PIDRelations tables.
+INFO  [alembic.runtime.migration] Running upgrade  -> 1742548610, Create checks branch.
+INFO  [alembic.runtime.migration] Running upgrade 1742548610 -> 1742549302, Create base tables.
+INFO  [alembic.runtime.migration] Running upgrade  -> 71634726ec7e, Create userprofiles branch.
+INFO  [alembic.runtime.migration] Running upgrade 71634726ec7e -> c25ef2c50ffa, Create userprofiles tables.
+INFO  [alembic.runtime.migration] Running upgrade c25ef2c50ffa -> 41157f1933d6, Remove table.
+INFO  [alembic.runtime.migration] Running upgrade dbdbc1b19cf2 -> 44ab9963e8cf, Create oauthclient branch.
+INFO  [alembic.runtime.migration] Running upgrade 44ab9963e8cf -> 97bbc733896c, Create oauthclient tables.
+INFO  [alembic.runtime.migration] Running upgrade 97bbc733896c -> bff1f190b9bd, Add Timestamp to oauthclient tables.
+INFO  [alembic.runtime.migration] Running upgrade bff1f190b9bd -> aaa265b0afa6, Move UserIdentity to accounts.
+INFO  [alembic.runtime.migration] Running upgrade dbdbc1b19cf2 -> aa546f2a8d2f, Create oauth2server branch.
+INFO  [alembic.runtime.migration] Running upgrade aa546f2a8d2f -> 12a88921ada2, Create oauth2server tables.
+INFO  [alembic.runtime.migration] Running upgrade 862037093962 -> 07fb52561c5c, Alter column from json to jsonb.
+INFO  [alembic.runtime.migration] Running upgrade 07fb52561c5c -> 428b919be0ea, Alter column from json to jsonb.
+INFO  [alembic.runtime.migration] Running upgrade  -> 98e0a418340d, Create invenio_pages branch.
+INFO  [alembic.runtime.migration] Running upgrade 12a88921ada2 -> 469925575192, Create webhooks branch.
+INFO  [alembic.runtime.migration] Running upgrade 469925575192 -> a095bd179f5c, Create webhooks tables.
+INFO  [alembic.runtime.migration] Running upgrade 12a88921ada2 -> 4e57407b8e4a, Add on delete cascade.
+INFO  [alembic.runtime.migration] Running upgrade 8ae99b034410 -> a29271fd78f8, Create files object partial unique index.
+INFO  [alembic.runtime.migration] Running upgrade a29271fd78f8 -> e172c837b036, Add indexes.
+INFO  [alembic.runtime.migration] Running upgrade f9843093f686 -> 037afe10e9ff, Add user moderation fields.
+INFO  [alembic.runtime.migration] Running upgrade 037afe10e9ff -> 6ec5ce377ca3, Create tables for domain list feature.
+INFO  [alembic.runtime.migration] Running upgrade f9843093f686, 37b21951084c -> 02cd82910727, Update role_id type.
+INFO  [alembic.runtime.migration] Running upgrade 02cd82910727 -> 5c68d45c80f0, Add deletion status to communities.
+INFO  [alembic.runtime.migration] Running upgrade 5c68d45c80f0 -> 72b37bb4119c, Create indeces for bucket_id.
+INFO  [alembic.runtime.migration] Running upgrade  -> 8ff82dfb0be8, Create vocabularies branch.
+INFO  [alembic.runtime.migration] Running upgrade 8ff82dfb0be8 -> 4f365fced43f, Create vocabularies tables.
+INFO  [alembic.runtime.migration] Running upgrade 4f365fced43f -> 6312f33645c1, Create affiliations table.
+INFO  [alembic.runtime.migration] Running upgrade 6312f33645c1 -> 4a9a4fd235f8, Create vocabulary schemes.
+INFO  [alembic.runtime.migration] Running upgrade 4a9a4fd235f8 -> 17c703ce1eb7, Create names table.
+INFO  [alembic.runtime.migration] Running upgrade 17c703ce1eb7 -> 676dd587542d, Create funders vocabulary table.
+INFO  [alembic.runtime.migration] Running upgrade 676dd587542d -> e1146238edd3, Create awards table.
+INFO  [alembic.runtime.migration] Running upgrade e1146238edd3 -> 55a700f897b6, Add "pid" column to names and affiliations tables.
+INFO  [alembic.runtime.migration] Running upgrade 55a700f897b6 -> 3ba812d80559, Add internal name ID.
+INFO  [alembic.runtime.migration] Running upgrade 3ba812d80559 -> af2457652217, Drop unique constraint from internal id.
+INFO  [alembic.runtime.migration] Running upgrade  -> 1743073617, Create Audit logs branch.
+INFO  [alembic.runtime.migration] Running upgrade 1743073617 -> 1743073720, Create Audit Logs table.
+INFO  [alembic.runtime.migration] Running upgrade  -> 759d47cbdba7, Create oaiserver branch.
+INFO  [alembic.runtime.migration] Running upgrade 759d47cbdba7 -> e655021de0de, Create oiaserver tables.
+INFO  [alembic.runtime.migration] Running upgrade e655021de0de -> 5d25c1981985, Add system_created field.
+INFO  [alembic.runtime.migration] Running upgrade  -> 371f4cbcb73d, Create invenio-jobs branch.
+INFO  [alembic.runtime.migration] Running upgrade 371f4cbcb73d -> 356496a01197, Create invenio-jobs tables.
+INFO  [alembic.runtime.migration] Running upgrade 356496a01197 -> 1f896f6990b8, Update jobs module table names.
+INFO  [alembic.runtime.migration] Running upgrade  -> 5a5428312b2b, Create github branch.
+INFO  [alembic.runtime.migration] Running upgrade 5a5428312b2b -> b0eaee37b545, Create github tables.
+INFO  [alembic.runtime.migration] Running upgrade  -> e40d93d99040, Create invenio-banners branch.
+INFO  [alembic.runtime.migration] Running upgrade e40d93d99040 -> 5e02314da32e, Create invenio-banners db table.
+INFO  [alembic.runtime.migration] Running upgrade 98e0a418340d -> 145402e8523a, Create pages table.
+INFO  [alembic.runtime.migration] Running upgrade 145402e8523a -> b0f93ca4a147, Add has_custom_view to pages.
+INFO  [alembic.runtime.migration] Running upgrade b0f93ca4a147 -> 9fae3c5404d9, Add has_custom_view to pages.
+INFO  [alembic.runtime.migration] Running upgrade 9fae3c5404d9 -> 1737449793, Add language and new uq.
+INFO  [alembic.runtime.migration] Running upgrade dbdbc1b19cf2 -> 2da9a03b0833, Create records_files branch.
+INFO  [alembic.runtime.migration] Running upgrade 2da9a03b0833 -> 1ba76da94103, Create records files tables.
+Dumping database to /Users/m/temp/test-migration/exports/invenio-2025-11-01-original-alembic/dump_v13_initial.sql...
+Dumping alembic_version table to /Users/m/temp/test-migration/exports/invenio-2025-11-01-original-alembic/alembic_v13_initial.txt...
+Dumping alembic_version table to /Users/m/temp/test-migration/exports/invenio-2025-11-01-original-alembic/alembic_v13_after_update.txt...
+
+=================================================================================================================
+  8. Dump the database to /Users/m/temp/test-migration/exports/invenio-2025-11-01-original-alembic/dump_v13.sql
+=================================================================================================================
+
+Dumping database to /Users/m/temp/test-migration/exports/invenio-2025-11-01-original-alembic/dump_v13.sql...
+
+=============================================================
+  9. Check alembic consistency between sources and database
+=============================================================
+
+Checking alembic consistency between sources and database...
+39 outstanding alembic migration(s) found (not failing the export):
+ALEMBIC_DIFF_COUNT:39
+- [('modify_type',
+    None,
+    'checks_config',
+    'severity',
+    {'existing_comment': None, 'existing_nullable': False, 'existing_server_default': False},
+    VARCHAR(length=1),
+    ChoiceType(length=1))]
+- [('modify_type',
+    None,
+    'checks_run',
+    'status',
+    {'existing_comment': None, 'existing_nullable': False, 'existing_server_default': False},
+    VARCHAR(length=1),
+    ChoiceType(length=1))]
+- [('modify_nullable',
+    None,
+    'collections_collection',
+    'depth',
+    {'existing_comment': None, 'existing_server_default': False, 'existing_type': INTEGER()},
+    True,
+    False)]
+- [('modify_nullable',
+    None,
+    'collections_collection',
+    'num_records',
+    {'existing_comment': None, 'existing_server_default': False, 'existing_type': INTEGER()},
+    True,
+    False)]
+- ('remove_fk',
+   ForeignKeyConstraint(<sqlalchemy.sql.base.ReadOnlyColumnCollection object at 0x115899210>, None, name='fk_collections_collection_tree_community_id_communities_1eb3', ondelete='SET NULL', table=Table('collections_collection_tree', MetaData(), Column('community_id', NullType(), ForeignKey('communities_metadata.id'), table=<collections_collection_tree>), schema=None)))
+- ('add_fk',
+   ForeignKeyConstraint(<sqlalchemy.sql.base.ReadOnlyColumnCollection object at 0x115898540>, None, name='fk_collections_collection_tree_community_id_communities_metadata', ondelete='RESTRICT', table=Table('collections_collection_tree', MetaData(), Column('community_id', NullType(), ForeignKey('communities_metadata.id'), table=<collections_collection_tree>), schema=None)))
+- ('remove_index',
+   Index('uidx_communities_files_id_key', Column('id', UUID(), table=<communities_files>, primary_key=True, nullable=False), Column('key', TEXT(), table=<communities_files>, nullable=False), unique=True))
+- ('add_index',
+   Index('ix_communities_files_record_id', Column('record_id', UUIDType(), table=<communities_files>, nullable=False)))
+- ('add_index',
+   Index('uidx_communities_files_record_id_key', Column('record_id', UUIDType(), table=<communities_files>, nullable=False), Column('key', Text(), table=<communities_files>, nullable=False), unique=True))
+- [('modify_default',
+    None,
+    'oaiserver_set',
+    'system_created',
+    {'existing_comment': None, 'existing_nullable': False, 'existing_type': BOOLEAN()},
+    DefaultClause(<sqlalchemy.sql.elements.TextClause object at 0x11571ae40>, for_update=False),
+    None)]
+- ('remove_index',
+   Index('uidx_rdm_drafts_files_id_key', Column('id', UUID(), table=<rdm_drafts_files>, primary_key=True, nullable=False), Column('key', TEXT(), table=<rdm_drafts_files>, nullable=False), unique=True))
+- ('add_index',
+   Index('ix_rdm_drafts_files_record_id', Column('record_id', UUIDType(), table=<rdm_drafts_files>, nullable=False)))
+- ('add_index',
+   Index('uidx_rdm_drafts_files_record_id_key', Column('record_id', UUIDType(), table=<rdm_drafts_files>, nullable=False), Column('key', Text(), table=<rdm_drafts_files>, nullable=False), unique=True))
+- ('remove_index',
+   Index('uidx_rdm_drafts_media_files_id_key', Column('id', UUID(), table=<rdm_drafts_media_files>, primary_key=True, nullable=False), Column('key', TEXT(), table=<rdm_drafts_media_files>, nullable=False), unique=True))
+- ('add_index',
+   Index('ix_rdm_drafts_media_files_record_id', Column('record_id', UUIDType(), table=<rdm_drafts_media_files>, nullable=False)))
+- ('add_index',
+   Index('uidx_rdm_drafts_media_files_record_id_key', Column('record_id', UUIDType(), table=<rdm_drafts_media_files>, nullable=False), Column('key', Text(), table=<rdm_drafts_media_files>, nullable=False), unique=True))
+- ('remove_index',
+   Index('uidx_rdm_records_files_id_key', Column('id', UUID(), table=<rdm_records_files>, primary_key=True, nullable=False), Column('key', TEXT(), table=<rdm_records_files>, nullable=False), unique=True))
+- ('add_index',
+   Index('ix_rdm_records_files_record_id', Column('record_id', UUIDType(), table=<rdm_records_files>, nullable=False)))
+- ('add_index',
+   Index('uidx_rdm_records_files_record_id_key', Column('record_id', UUIDType(), table=<rdm_records_files>, nullable=False), Column('key', Text(), table=<rdm_records_files>, nullable=False), unique=True))
+- [('modify_nullable',
+    None,
+    'rdm_records_files_version',
+    'version_id',
+    {'existing_comment': None, 'existing_server_default': False, 'existing_type': INTEGER()},
+    False,
+    True)]
+- [('modify_nullable',
+    None,
+    'rdm_records_files_version',
+    'created',
+    {'existing_comment': None, 'existing_server_default': False, 'existing_type': TIMESTAMP()},
+    False,
+    True)]
+- [('modify_nullable',
+    None,
+    'rdm_records_files_version',
+    'updated',
+    {'existing_comment': None, 'existing_server_default': False, 'existing_type': TIMESTAMP()},
+    False,
+    True)]
+- [('modify_nullable',
+    None,
+    'rdm_records_files_version',
+    'key',
+    {'existing_comment': None, 'existing_server_default': False, 'existing_type': TEXT()},
+    False,
+    True)]
+- [('modify_nullable',
+    None,
+    'rdm_records_files_version',
+    'record_id',
+    {'existing_comment': None, 'existing_server_default': False, 'existing_type': UUID()},
+    False,
+    True)]
+- ('add_index',
+   Index('ix_rdm_records_files_version_record_id', Column('record_id', UUIDType(), table=<rdm_records_files_version>)))
+- ('remove_index',
+   Index('uidx_rdm_records_media_files_id_key', Column('id', UUID(), table=<rdm_records_media_files>, primary_key=True, nullable=False), Column('key', TEXT(), table=<rdm_records_media_files>, nullable=False), unique=True))
+- ('add_index',
+   Index('ix_rdm_records_media_files_record_id', Column('record_id', UUIDType(), table=<rdm_records_media_files>, nullable=False)))
+- ('add_index',
+   Index('uidx_rdm_records_media_files_record_id_key', Column('record_id', UUIDType(), table=<rdm_records_media_files>, nullable=False), Column('key', Text(), table=<rdm_records_media_files>, nullable=False), unique=True))
+- [('modify_nullable',
+    None,
+    'rdm_records_media_files_version',
+    'version_id',
+    {'existing_comment': None, 'existing_server_default': False, 'existing_type': INTEGER()},
+    False,
+    True)]
+- [('modify_nullable',
+    None,
+    'rdm_records_media_files_version',
+    'created',
+    {'existing_comment': None, 'existing_server_default': False, 'existing_type': TIMESTAMP()},
+    False,
+    True)]
+- [('modify_nullable',
+    None,
+    'rdm_records_media_files_version',
+    'updated',
+    {'existing_comment': None, 'existing_server_default': False, 'existing_type': TIMESTAMP()},
+    False,
+    True)]
+- [('modify_nullable',
+    None,
+    'rdm_records_media_files_version',
+    'key',
+    {'existing_comment': None, 'existing_server_default': False, 'existing_type': TEXT()},
+    False,
+    True)]
+- [('modify_nullable',
+    None,
+    'rdm_records_media_files_version',
+    'record_id',
+    {'existing_comment': None, 'existing_server_default': False, 'existing_type': UUID()},
+    False,
+    True)]
+- ('add_index',
+   Index('ix_rdm_records_media_files_version_record_id', Column('record_id', UUIDType(), table=<rdm_records_media_files_version>)))
+- [('modify_default',
+    None,
+    'rdm_records_secret_links',
+    'origin',
+    {'existing_comment': None, 'existing_nullable': False, 'existing_type': VARCHAR(length=255)},
+    DefaultClause(<sqlalchemy.sql.elements.TextClause object at 0x115654c50>, for_update=False),
+    None)]
+- [('modify_default',
+    None,
+    'rdm_records_secret_links',
+    'description',
+    {'existing_comment': None, 'existing_nullable': False, 'existing_type': TEXT()},
+    DefaultClause(<sqlalchemy.sql.elements.TextClause object at 0x1156558b0>, for_update=False),
+    None)]
+- ('remove_index', Index('ix_transaction_user_id', Column('user_id', INTEGER(), table=<transaction>)))
+- ('remove_fk',
+   ForeignKeyConstraint(<sqlalchemy.sql.base.ReadOnlyColumnCollection object at 0x115898090>, None, name='fk_transaction_user_id_accounts_user', table=Table('transaction', MetaData(), Column('user_id', NullType(), ForeignKey('accounts_user.id'), table=<transaction>), schema=None)))
+- ('remove_column',
+   None,
+   'transaction',
+   Column('user_id', INTEGER(), ForeignKey('accounts_user.id'), ForeignKey('accounts_user.id'), table=<transaction>))
+

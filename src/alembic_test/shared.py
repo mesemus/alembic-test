@@ -4,6 +4,7 @@ import datetime
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 from typing import Literal
@@ -393,17 +394,19 @@ ALEMBIC_DIFF_SCRIPT = (
     "from pprint import pformat\n"
     "from flask import current_app\n"
     "diff = current_app.extensions['alembic'].compare_metadata()\n"
-    "if diff:\n"
-    "    print('ALEMBIC_DIFF_START')\n"
-    "    for entry in diff:\n"
-    "        print('-', pformat(entry, width=100).replace(chr(10), chr(10) + '  '))\n"
-    "    print('ALEMBIC_DIFF_END')\n"
-    "else:\n"
-    "    print('ALEMBIC_DIFF_EMPTY')\n"
+    "print(f'ALEMBIC_DIFF_COUNT:{len(diff)}')\n"
+    "for entry in diff:\n"
+    "    print('-', pformat(entry, width=100).replace(chr(10), chr(10) + '  '))\n"
 )
 
+def parse_alembic_diff_count(stdout: str) -> int:
+    match = re.search(r"^ALEMBIC_DIFF_COUNT:(\d+)$", stdout, re.MULTILINE)
+    if not match:
+        raise click.ClickException(f"Could not determine alembic diff count from output:\n{stdout}")
+    return int(match.group(1))
+
 def report_alembic_diff(result: subprocess.CompletedProcess, error_message: str) -> None:
-    if "ALEMBIC_DIFF_EMPTY" not in result.stdout:
+    if parse_alembic_diff_count(result.stdout) > 0:
         click.secho("Outstanding alembic migrations found:", fg="red")
         click.secho(result.stdout, fg="red")
         raise click.ClickException(error_message)
@@ -427,8 +430,8 @@ def check_for_outstanding_alembic_migrations() -> None:
 
     report_alembic_diff(result, "Outstanding alembic migrations found after import.")
 
-def check_alembic_consistency(output_dir: Path) -> bool:
-    """Checks alembic metadata consistency. Returns whether a diff was found."""
+def check_alembic_consistency(output_dir: Path) -> int:
+    """Checks alembic metadata consistency. Returns the number of differences found."""
     click.secho("Checking alembic consistency between sources and database...", fg="green")
 
     with tempfile.NamedTemporaryFile("w", suffix=".py", delete=True) as f:
@@ -443,12 +446,14 @@ def check_alembic_consistency(output_dir: Path) -> bool:
             check=True,
         )
 
-    has_diff = "ALEMBIC_DIFF_EMPTY" not in result.stdout
-    if has_diff:
-        click.secho("Outstanding alembic migrations found (not failing the export):", fg="yellow")
+    diff_count = parse_alembic_diff_count(result.stdout)
+    if diff_count > 0:
+        click.secho(
+            f"{diff_count} outstanding alembic migration(s) found (not failing the export):", fg="yellow"
+        )
         click.secho(result.stdout, fg="yellow")
         (output_dir / "alembic_diff.txt").write_text(result.stdout)
-    return has_diff
+    return diff_count
 
 def month_range(start: datetime.date, end: datetime.date):
     current = start

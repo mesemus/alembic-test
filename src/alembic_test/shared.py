@@ -296,19 +296,23 @@ def run_alembic_upgrade_heads() -> None:
     click.secho("Running alembic upgrade heads...", fg="green")
     run_outside_venv(["pipenv", "run", "invenio", "alembic", "upgrade", "heads"], check=True)
 
-def init_database(install_via_alembic: bool) -> None:
+def init_database(install_via_alembic: bool) -> bool:
+    """Initializes the database. Returns whether alembic_version was missing and had to be stamped."""
     click.secho("Running invenio db init...", fg="green")
     run_outside_venv(["pipenv", "run", "invenio", "db", "init"], check=True)
 
     if install_via_alembic:
         run_alembic_upgrade_heads()
-    else:
-        click.secho("Running invenio db create...", fg="green")
-        run_outside_venv(["pipenv", "run", "invenio", "db", "create"], check=True)
+        return False
 
-        if not alembic_version_table_exists():
-            click.secho("No alembic_version table found, running invenio alembic stamp...", fg="green")
-            run_outside_venv(["pipenv", "run", "invenio", "alembic", "stamp"], check=True)
+    click.secho("Running invenio db create...", fg="green")
+    run_outside_venv(["pipenv", "run", "invenio", "db", "create"], check=True)
+
+    stamp_applied = not alembic_version_table_exists()
+    if stamp_applied:
+        click.secho("No alembic_version table found, running invenio alembic stamp...", fg="green")
+        run_outside_venv(["pipenv", "run", "invenio", "alembic", "stamp"], check=True)
+    return stamp_applied
 
 def run_update_before_migration() -> None:
     click.secho("Restoring backup Pipfile before migration...", fg="green")
@@ -423,7 +427,8 @@ def check_for_outstanding_alembic_migrations() -> None:
 
     report_alembic_diff(result, "Outstanding alembic migrations found after import.")
 
-def check_alembic_consistency(output_dir: Path) -> None:
+def check_alembic_consistency(output_dir: Path) -> bool:
+    """Checks alembic metadata consistency. Returns whether a diff was found."""
     click.secho("Checking alembic consistency between sources and database...", fg="green")
 
     with tempfile.NamedTemporaryFile("w", suffix=".py", delete=True) as f:
@@ -438,10 +443,12 @@ def check_alembic_consistency(output_dir: Path) -> None:
             check=True,
         )
 
-    if "ALEMBIC_DIFF_EMPTY" not in result.stdout:
+    has_diff = "ALEMBIC_DIFF_EMPTY" not in result.stdout
+    if has_diff:
         click.secho("Outstanding alembic migrations found (not failing the export):", fg="yellow")
         click.secho(result.stdout, fg="yellow")
         (output_dir / "alembic_diff.txt").write_text(result.stdout)
+    return has_diff
 
 def month_range(start: datetime.date, end: datetime.date):
     current = start

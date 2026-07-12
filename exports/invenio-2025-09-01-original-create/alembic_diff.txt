@@ -1,4 +1,0 @@
-ALEMBIC_DIFF_START
-- ('remove_index',
-   Index('ix_uq_partial_files_object_is_head', Column('bucket_id', UUID(), table=<files_object>, nullable=False), Column('key', TEXT(), table=<files_object>, nullable=False), unique=True))
-ALEMBIC_DIFF_END

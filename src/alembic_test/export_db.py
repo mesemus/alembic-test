@@ -1,5 +1,7 @@
 import csv
 import datetime
+from dataclasses import dataclass
+import json
 from pathlib import Path
 import shlex
 import shutil
@@ -83,7 +85,7 @@ def single_export(installation_date_str: str | None, install_via_alembic: bool, 
     sleep(15)
 
     print_step("6. Initialize the v13 database")
-    init_database(install_via_alembic)
+    stamp_applied = init_database(install_via_alembic)
     dump_database(output_dir / "dump_v13_initial.sql")
     dump_alembic_version_table(output_dir / "alembic_v13_initial.txt")
 
@@ -96,25 +98,47 @@ def single_export(installation_date_str: str | None, install_via_alembic: bool, 
     dump_database(output_file_name)
 
     print_step("9. Check alembic consistency between sources and database")
-    check_alembic_consistency(output_dir)
+    has_alembic_diff = check_alembic_consistency(output_dir)
+
+    (output_dir / "export_info.json").write_text(json.dumps({
+        "installation_date": installation_date.isoformat(),
+        "install_via_alembic": install_via_alembic,
+        "update_before_migration": update_before_migration,
+        "stamp_applied": stamp_applied,
+        "has_alembic_diff": has_alembic_diff,
+    }, indent=2))
 
 
-def load_matrix_results(stats_path: Path) -> dict[str, tuple[int, bool]]:
-    results: dict[str, tuple[int, bool]] = {}
+@dataclass
+class ExportResult:
+    exit_code: int
+    has_alembic_diff: bool = False
+    alembic_missing: bool = False
+
+    @property
+    def succeeded(self) -> bool:
+        return self.exit_code == 0
+
+def load_matrix_results(stats_path: Path) -> dict[str, ExportResult]:
+    results: dict[str, ExportResult] = {}
     if not stats_path.exists():
         return results
     with stats_path.open("r", newline="") as stats_file:
         for row in csv.DictReader(stats_file):
-            results[row["export_dir"]] = (int(row["exit_code"]), row.get("warning") == "True")
+            results[row["export_dir"]] = ExportResult(
+                exit_code=int(row["exit_code"]),
+                has_alembic_diff=row.get("alembic diff") == "True",
+                alembic_missing=row.get("alembic missing") == "True",
+            )
     return results
 
-def write_matrix_results(stats_path: Path, results: dict[str, tuple[int, bool]]) -> None:
+def write_matrix_results(stats_path: Path, results: dict[str, ExportResult]) -> None:
     tmp_path = stats_path.with_suffix(".csv.tmp")
     with tmp_path.open("w", newline="") as stats_file:
         writer = csv.writer(stats_file)
-        writer.writerow(["export_dir", "exit_code", "warning"])
-        for export_dir, (exit_code, warning) in sorted(results.items()):
-            writer.writerow([export_dir, exit_code, warning])
+        writer.writerow(["export_dir", "exit_code", "alembic diff", "alembic missing"])
+        for export_dir, result in sorted(results.items()):
+            writer.writerow([export_dir, result.exit_code, result.has_alembic_diff, result.alembic_missing])
     tmp_path.replace(stats_path)
 
 MAX_EXPORT_ATTEMPTS = 3
@@ -124,7 +148,7 @@ def run_single_export(
     installation_date: datetime.date,
     install_via_alembic: bool,
     update_before_migration: bool,
-) -> tuple[int, bool]:
+) -> ExportResult:
     for attempt in range(1, MAX_EXPORT_ATTEMPTS + 1):
         output_dir = get_output_dir(output_root, installation_date, install_via_alembic, update_before_migration)
         log_path = output_dir / "export_log.txt"
@@ -141,7 +165,13 @@ def run_single_export(
         result = subprocess.run(["bash", "-c", shell_command])
 
         if result.returncode == 0:
-            return 0, (output_dir / "alembic_diff.txt").exists()
+            info_path = output_dir / "export_info.json"
+            info = json.loads(info_path.read_text()) if info_path.exists() else {}
+            return ExportResult(
+                exit_code=0,
+                has_alembic_diff=info.get("has_alembic_diff", False),
+                alembic_missing=info.get("stamp_applied", False),
+            )
 
         click.secho(f"Attempt {attempt}/{MAX_EXPORT_ATTEMPTS} for {output_dir.name} failed.", fg="red")
         failure_dir = output_root / f"{output_dir.name}-failure-{attempt}"
@@ -149,7 +179,7 @@ def run_single_export(
             shutil.rmtree(failure_dir)
         output_dir.rename(failure_dir)
 
-    return result.returncode, False
+    return ExportResult(exit_code=result.returncode)
 
 @click.command("matrix")
 @click.option("--one", is_flag=True, default=False, help="Stop after producing a single result.")
@@ -163,7 +193,8 @@ def matrix_export(one: bool) -> None:
         for install_via_alembic in (True, False):
             for update_before_migration in (True, False):
                 key = get_output_dir(output_root, installation_date, install_via_alembic, update_before_migration).name
-                if results.get(key, (None, None))[0] == 0:
+                existing = results.get(key)
+                if existing is not None and existing.succeeded:
                     click.secho(f"Skipping {key}, already succeeded.", fg="yellow")
                     continue
 

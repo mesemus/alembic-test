@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "t14-db",
+      "Group": "Servers",
+      "Host": "t14-db-1",
+      "Port": 5432,
+      "MaintenanceDB": "postgres",
+      "Username": "t14",
+      "SSLMode": "prefer"
+    }
+  }
+}

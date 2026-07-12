@@ -1,0 +1,92 @@
+import csv
+from pathlib import Path
+import shlex
+import subprocess
+from time import sleep
+
+import click
+from src.alembic_test.shared import (
+    check_for_outstanding_alembic_migrations,
+    import_database,
+    print_step,
+    recreate_docker_compose,
+    run_data_migration_script,
+    run_pre_migration_script,
+    run_upgrade_heads_in_t14,
+)
+
+@click.command("single")
+@click.argument("export-dir", required=True, type=click.Path(exists=True, file_okay=False, path_type=Path))
+def single_import(export_dir: Path) -> None:
+    click.secho(f"Importing from {export_dir}")
+
+    print_step("1-2. Remove any running containers (tt or t14) and run the compose in t14")
+    recreate_docker_compose("14")
+    sleep(15)
+
+    print_step(f"3. Import the database from {export_dir} using psql")
+    import_database(export_dir)
+
+    print_step("4. Run the pre-migration script")
+    run_pre_migration_script()
+
+    print_step("5. Run the migrations")
+    run_upgrade_heads_in_t14()
+    #
+    # needs indices etc. so commented out for now
+    # run_data_migration_script()
+
+    # does not work at the moment - there is problem with jobs
+    # and user id in version table
+    check_for_outstanding_alembic_migrations()
+
+
+def load_import_matrix_results(stats_path: Path) -> dict[str, int]:
+    results: dict[str, int] = {}
+    if not stats_path.exists():
+        return results
+    with stats_path.open("r", newline="") as stats_file:
+        for row in csv.DictReader(stats_file):
+            results[row["export_dir"]] = int(row["exit_code"])
+    return results
+
+def write_import_matrix_results(stats_path: Path, results: dict[str, int]) -> None:
+    tmp_path = stats_path.with_suffix(".csv.tmp")
+    with tmp_path.open("w", newline="") as stats_file:
+        writer = csv.writer(stats_file)
+        writer.writerow(["export_dir", "exit_code"])
+        for export_dir, exit_code in sorted(results.items()):
+            writer.writerow([export_dir, exit_code])
+    tmp_path.replace(stats_path)
+
+@click.command("matrix")
+@click.option("--one", is_flag=True, default=False, help="Stop after producing a single result.")
+def matrix_import(one: bool) -> None:
+    exports_root = Path.cwd() / "exports"
+    stats_path = exports_root / "import_stats.csv"
+    results = load_import_matrix_results(stats_path)
+
+    export_dirs = sorted(
+        p for p in exports_root.iterdir()
+        if p.is_dir() and p.name.startswith("invenio") and "-failure-" not in p.name
+    )
+
+    for export_dir in export_dirs:
+        key = export_dir.name
+        if results.get(key) == 0:
+            click.secho(f"Skipping {key}, already succeeded.", fg="yellow")
+            continue
+
+        log_path = export_dir / "import_log.txt"
+
+        cmd = ["alembic-test", "import", "single", str(export_dir)]
+        click.secho(f"Running {shlex.join(cmd)} (log: {log_path})...", fg="green")
+
+        shell_command = f"set -o pipefail; {shlex.join(cmd)} 2>&1 | tee {shlex.quote(str(log_path))}"
+        result = subprocess.run(["bash", "-c", shell_command])
+
+        results[key] = result.returncode
+        write_import_matrix_results(stats_path, results)
+
+        if one:
+            return

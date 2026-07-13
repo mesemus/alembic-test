@@ -50,6 +50,8 @@ We need to document this issue and provide a workaround. A possible solution
 is to instruct users to run a stamp. An extra care should be taken then - 
 users should check that the database and models are consistent. 
 
+**Priority A:** It is already fixed in v13 (Werner's fix was released in invenio-db 2.5.0), so newly installed v13 repositories should not have this issue. We need to document it for already generated v13 repositories.
+
 ### Invalid alembic order on v13 install & upgrade
 
 During the export phase, there is a problem with Alembic being applied in an incorrect order: foreign keys point to a column whose type is being changed, which causes the constraint to be violated and the migration to fail.
@@ -107,6 +109,8 @@ Note: for `transaction`, there are more details below.
 
 There is a pending https://github.com/inveniosoftware/invenio-jobs/pull/140/changes that needs to be applied; otherwise, v14 has sources that are inconsistent with the Alembic migrations. There is also https://github.com/inveniosoftware/invenio-db/pull/216, which enables server-side default validation in all tests that use `test_alembic_context`.
 
+**Priority A:** needs to be addressed in the v14 release
+
 ### user_id missing on `transaction` table
 
 Invenio-app-rdm has contained this setting for a long time:
@@ -138,6 +142,7 @@ The problem now is that if a repository was generated before this change (v13 an
    Column('user_id', INTEGER(), ForeignKey('accounts_user.id'), ForeignKey('accounts_user.id'), table=<transaction>))
 ```
 
+See below for the priority.
 
 ### `uidx_communities_files_id_key` - index does not exist, `ix_communities_files_record_id`, `uidx_communities_files_record_id_key` - index exists
 
@@ -146,12 +151,16 @@ If a v13 is installed from the sources, the index is missing and the v14 migrati
 
 Christoph's change in https://github.com/inveniosoftware/invenio-communities/pull/1399/changes resolves this issue.
 
+**Priority A:** needs to be addressed in the v14 release
+
 ### `uidx_rdm_drafts_files_id_key` - index does not exist
 
 The index has been silently dropped without generating a migration. In v14 a migration has been added.
 If a v13 is installed from the sources, the index is missing and the v14 migration will fail.
 
 Christoph's change in https://github.com/inveniosoftware/invenio-rdm-records/pull/2387/changes does the trick.
+
+**Priority A:** needs to be addressed in the v14 release
 
 ### Different model and alembic after the migration
 
@@ -180,6 +189,8 @@ https://github.com/inveniosoftware/invenio-oaiserver/commit/d2faa0d780a6cbcdf1e9
 
 **Suggestion:** add the server default to the pre-migration script - it is default so should be safe.
 
+**Priority B:** we could create a "fixup" manual migration in invenio-jobs, should be done soon
+
 #### `transaction`
 
 If the repository was started with a migration-based export (`original-alembic`), 
@@ -199,6 +210,9 @@ ALEMBIC_DIFF_COUNT:3
 **Suggestion:** remove the `user_id` column inside the pre-migration script, if the values in the column are all nulls. 
 If not, emit a warning.
 
+**Priority A:** do it in the pre-migration script to clean things up. This is too awkward to do it in synthetic migration step (where to put it so that it is called in the right order)
+
+
 ### Differences between repositories created in a different way
 
 
@@ -210,17 +224,24 @@ All 44 export directories have a `db_structure_v14.json` present, but it is **no
 
 **Suggestion:** Modify the alembic migration script to drop `accounts_role_id_seq` if it exists. Add a fix to the pre-migration script to drop the sequence as well.
 
+**Priority B:** we could create a "fixup" manual migration in invenio-accounts
+
 #### `ck_communities_members_user_or_group`
 
 The check constraint `ck_communities_members_user_or_group` exists only in `create`. It's declared on `MemberModel.__table_args__` in [models.py](https://github.com/inveniosoftware/invenio-communities/blob/master/invenio_communities/members/records/models.py#L139-L143), but the migration that creates the table, [fbe746957cfc_create_member_tables.py](https://github.com/inveniosoftware/invenio-communities/blob/master/invenio_communities/alembic/fbe746957cfc_create_member_tables.py), never adds it — the alembic upgrade path is simply missing a constraint that model-based creation includes.
 
 **Suggestion:** Add a new alembic migration to v14 that adds the `ck_communities_members_user_or_group` constraint if it does not already exist. Check if constraints are correctly tested in alembic test context - seems that this constraint is not tested in the test suite.
 
+**Priority B:** we could create a "fixup" manual migration in invenio-communities. 
+
 #### Bad constraint/index naming in jobs
 
 Constraint/index naming differs: `pk_jobs_job`/`pk_jobs_run`/`fk_jobs_run_started_by_id_accounts_user` (create) vs. `pk_job`/`pk_run`/`fk_run_started_by_id_accounts_user` (alembic). The tables were originally named `job`/`run`, with the `started_by` FK named `fk_run_started_by_id_accounts_user`, in [356496a01197_create_invenio_jobs_tables.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/alembic/356496a01197_create_invenio_jobs_tables.py). They were later renamed to `jobs_job`/`jobs_run` by [1f896f6990b8_update_jobs_module_table_names.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/alembic/1f896f6990b8_update_jobs_module_table_names.py), but that migration only recreates the constraints it explicitly touches (`fk_run_job_id_job` → `fk_jobs_run_job_id_jobs_job`) and leaves the primary keys and the `started_by` FK under their pre-rename names. `db create` instead builds straight from [models.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/models.py) (`Job`, `__tablename__ = "jobs_job"` at [line 50](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/models.py#L50); `Run`, `__tablename__ = "jobs_run"` at [line 135](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/models.py#L135)), producing PK/FK names consistent with the current table names.
 
 **Suggestion:** add `ALTER TABLE RENAME INDEX`/`ALTER TABLE RENAME CONSTRAINT` both to the [1f896f6990b8_update_jobs_module_table_names.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/alembic/1f896f6990b8_update_jobs_module_table_names.py) and to the pre-migration script.
+
+**Priority B:** we could create a "fixup" manual migration in invenio-communities. 
+
 
 ## After import differences script
 

@@ -199,7 +199,12 @@ ALEMBIC_DIFF_COUNT:3
 **Suggestion:** remove the `user_id` column inside the pre-migration script, if the values in the column are all nulls. 
 If not, emit a warning.
 
-### `accounts_role_id_seq`
+### Differences between repositories created in a different way
+
+
+All 44 export directories have a `db_structure_v14.json` present, but it is **not** identical across all of them. Here are the differences with suggestions for fixing them:
+
+#### `accounts_role_id_seq`
 
 `accounts_role_id_seq` sequence exists only in the **alembic** variant. [f2522cdd5fcd_change_accountsrole_primary_key_to_string.py](https://github.com/inveniosoftware/invenio-accounts/blob/master/invenio_accounts/alembic/f2522cdd5fcd_change_accountsrole_primary_key_to_string.py) changes `accounts_role.id` from Integer to String and clears its `server_default`, but never drops the now-orphaned sequence — so instances that ran this migration keep `accounts_role_id_seq` around. A fresh `db create` build from the current model ([models.py](https://github.com/inveniosoftware/invenio-accounts/blob/master/invenio_accounts/models.py#L79), `Role.id = db.Column(db.String(80), ...)`) never creates the sequence in the first place, since the column has always been a plain string there.
 

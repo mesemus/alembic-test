@@ -178,7 +178,7 @@ Migrations for a long time had server_default, the model did not. It was
 fixed 2 month ago in 
 https://github.com/inveniosoftware/invenio-oaiserver/commit/d2faa0d780a6cbcdf1e9fea4375e75176a68863e
 
-**Solution:** add the server default to the pre-migration script - it is default so should be safe.
+**Suggestion:** add the server default to the pre-migration script - it is default so should be safe.
 
 #### `transaction`
 
@@ -196,8 +196,14 @@ ALEMBIC_DIFF_COUNT:3
    Column('user_id', INTEGER(), ForeignKey('accounts_user.id'), ForeignKey('accounts_user.id'), table=<transaction>))
 ```
 
-**Solution:** remove the `user_id` column inside the pre-migration script, if the values in the column are all nulls. 
+**Suggestion:** remove the `user_id` column inside the pre-migration script, if the values in the column are all nulls. 
 If not, emit a warning.
+
+### `accounts_role_id_seq`
+
+`accounts_role_id_seq` sequence exists only in the **alembic** variant. [f2522cdd5fcd_change_accountsrole_primary_key_to_string.py](https://github.com/inveniosoftware/invenio-accounts/blob/master/invenio_accounts/alembic/f2522cdd5fcd_change_accountsrole_primary_key_to_string.py) changes `accounts_role.id` from Integer to String and clears its `server_default`, but never drops the now-orphaned sequence — so instances that ran this migration keep `accounts_role_id_seq` around. A fresh `db create` build from the current model ([models.py](https://github.com/inveniosoftware/invenio-accounts/blob/master/invenio_accounts/models.py#L79), `Role.id = db.Column(db.String(80), ...)`) never creates the sequence in the first place, since the column has always been a plain string there.
+
+**Suggestion:** Modify the alembic migration script to drop `accounts_role_id_seq` if it exists. Add a fix to the pre-migration script to drop the sequence as well.
 
 ## After import differences (to explore)
 
@@ -223,7 +229,6 @@ Within each group the structure is perfectly stable across every installation da
 
 But the two install methods produce genuinely different schemas. Notable differences (create vs. alembic), with links to the relevant Invenio source on GitHub:
 
-- `accounts_role_id_seq` sequence exists only in the **alembic** variant. [f2522cdd5fcd_change_accountsrole_primary_key_to_string.py](https://github.com/inveniosoftware/invenio-accounts/blob/master/invenio_accounts/alembic/f2522cdd5fcd_change_accountsrole_primary_key_to_string.py) changes `accounts_role.id` from Integer to String and clears its `server_default`, but never drops the now-orphaned sequence — so instances that ran this migration keep `accounts_role_id_seq` around. A fresh `db create` build from the current model ([models.py](https://github.com/inveniosoftware/invenio-accounts/blob/master/invenio_accounts/models.py#L79), `Role.id = db.Column(db.String(80), ...)`) never creates the sequence in the first place, since the column has always been a plain string there.
 - The check constraint `ck_communities_members_user_or_group` exists only in `create`. It's declared on `MemberModel.__table_args__` in [models.py](https://github.com/inveniosoftware/invenio-communities/blob/master/invenio_communities/members/records/models.py#L139-L143), but the migration that creates the table, [fbe746957cfc_create_member_tables.py](https://github.com/inveniosoftware/invenio-communities/blob/master/invenio_communities/alembic/fbe746957cfc_create_member_tables.py), never adds it — the alembic upgrade path is simply missing a constraint that model-based creation includes.
 - Constraint/index naming differs: `pk_jobs_job`/`pk_jobs_run`/`fk_jobs_run_started_by_id_accounts_user` (create) vs. `pk_job`/`pk_run`/`fk_run_started_by_id_accounts_user` (alembic). The tables were originally named `job`/`run`, with the `started_by` FK named `fk_run_started_by_id_accounts_user`, in [356496a01197_create_invenio_jobs_tables.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/alembic/356496a01197_create_invenio_jobs_tables.py). They were later renamed to `jobs_job`/`jobs_run` by [1f896f6990b8_update_jobs_module_table_names.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/alembic/1f896f6990b8_update_jobs_module_table_names.py), but that migration only recreates the constraints it explicitly touches (`fk_run_job_id_job` → `fk_jobs_run_job_id_jobs_job`) and leaves the primary keys and the `started_by` FK under their pre-rename names. `db create` instead builds straight from [models.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/models.py) (`Job`, `__tablename__ = "jobs_job"` at [line 50](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/models.py#L50); `Run`, `__tablename__ = "jobs_run"` at [line 135](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/models.py#L135)), producing PK/FK names consistent with the current table names.
 

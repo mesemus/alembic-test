@@ -36,22 +36,6 @@ This scenario is the same as Scenario 3, but the repository is then upgraded in 
 
 To import data to v14, an installed rc2 of RDM14 is used. The database is then emptied, `psql` is used to import the exported data, the pre-migration script is run, and `invenio alembic upgrade heads` is subsequently run to upgrade the database schema to the latest version. No data migrations are run because the database is empty. A final check then compares the Alembic state in the database with the codebase. If there are outstanding migrations, they are reported as warnings and written to `alembic_import_diff.txt` rather than causing the import to fail.
 
-The following table shows whether import into v14 succeeded for each v13 installation scenario:
-
-| Date | Original/Create | Original/Alembic | Upgraded/Create | Upgraded/Alembic |
-|------|------------------|-------------------|------------------|-------------------|
-| 2025-08-01 | ok | ok | ok | ok |
-| 2025-09-01 | ok | ok | ok | ok |
-| 2025-10-01 | ok | ok | ok | ok |
-| 2025-11-01 | ok | ok | ok | ok |
-| 2025-12-01 | ok | ok | ok | ok |
-| 2026-01-01 | ok | ok | ok | ok |
-| 2026-02-01 | ok | ok | ok | ok |
-| 2026-03-01 | ok | ok | ok | ok |
-| 2026-04-01 | ok | ok | ok | ok |
-| 2026-05-01 | ok | ok | ok | ok |
-| 2026-06-01 | ok | ok | ok | ok |
-
 ## Problems & Solutions - Exports
 
 ### `alembic_version` not generated after v13 install
@@ -168,6 +152,22 @@ If a v13 is installed from the sources, the index is missing and the v14 migrati
 Christoph's change in https://github.com/inveniosoftware/invenio-rdm-records/pull/2387/changes does the trick.
 
 ### Different model and alembic after the migration
+
+The following table shows the number of Alembic diffs after import into v14 for different v13 installation scenarios:
+
+| Date | Original/Create | Original/Alembic | Upgraded/Create | Upgraded/Alembic |
+|------|------------------|-------------------|------------------|-------------------|
+| 2025-08-01 | 4 | 0 | 4 | 0 |
+| 2025-09-01 | 4 | 0 | 4 | 0 |
+| 2025-10-01 | 4 | 0 | 4 | 0 |
+| 2025-11-01 | 4 | 0 | 4 | 0 |
+| 2025-12-01 | 4 | 0 | 4 | 0 |
+| 2026-01-01 | 4 | 0 | 4 | 0 |
+| 2026-02-01 | 4 | 0 | 4 | 0 |
+| 2026-03-01 | 4 | 0 | 4 | 0 |
+| 2026-04-01 | 4 | 0 | 4 | 0 |
+| 2026-05-01 | 4 | 0 | 4 | 0 |
+| 2026-06-01 | 4 | 0 | 4 | 0 |
 
 When starting from the create-based exports (`original-create` and `upgraded-create`), the model and Alembic state are different after the upgrade:
 

@@ -12,6 +12,7 @@ from src.alembic_test.db_signature import create_db_signature
 from src.alembic_test.shared import (
     check_for_outstanding_alembic_migrations,
     dump_alembic_version_table,
+    dump_database,
     import_database,
     parse_alembic_diff_count,
     print_step,
@@ -56,6 +57,9 @@ def single_import(export_dir: Path) -> None:
     db_signature = create_db_signature(host="localhost", port=5432, user="t14", password="t14", database="t14")
     (export_dir / "db_structure_v14.json").write_text(json.dumps(db_signature, indent=2, sort_keys=True))
 
+    print_step(f"9. Dump the database to {export_dir / 'dump_v14.sql'}")
+    dump_database(export_dir / "dump_v14.sql", user="t14", password="t14", database="t14")
+
 
 @dataclass
 class ImportResult:
@@ -96,6 +100,7 @@ def required_import_artifacts_present(export_dir: Path) -> bool:
             "alembic_import_diff.txt",
             "alembic_v14_after_update.txt",
             "db_structure_v14.json",
+            "dump_v14.sql",
         )
     )
 

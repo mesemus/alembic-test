@@ -322,13 +322,15 @@ def run_update_before_migration() -> None:
     run_invenio_cli_install()
     run_alembic_upgrade_heads()
 
-def dump_database(output_file_name: Path) -> None:
+def dump_database(
+    output_file_name: Path, *, user: str = "tt", password: str = "tt", database: str = "tt"
+) -> None:
     click.secho(f"Dumping database to {output_file_name}...", fg="green")
     env = dict(os.environ)
-    env["PGPASSWORD"] = "tt"
+    env["PGPASSWORD"] = password
     with output_file_name.open("w") as f:
         subprocess.run(
-            ["pg_dump", "-h", "localhost", "-p", "5432", "-U", "tt", "-d", "tt"],
+            ["pg_dump", "-h", "localhost", "-p", "5432", "-U", user, "-d", database],
             env=env,
             stdout=f,
             check=True,

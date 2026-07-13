@@ -210,6 +210,12 @@ All 44 export directories have a `db_structure_v14.json` present, but it is **no
 
 **Suggestion:** Modify the alembic migration script to drop `accounts_role_id_seq` if it exists. Add a fix to the pre-migration script to drop the sequence as well.
 
+#### `ck_communities_members_user_or_group`
+
+The check constraint `ck_communities_members_user_or_group` exists only in `create`. It's declared on `MemberModel.__table_args__` in [models.py](https://github.com/inveniosoftware/invenio-communities/blob/master/invenio_communities/members/records/models.py#L139-L143), but the migration that creates the table, [fbe746957cfc_create_member_tables.py](https://github.com/inveniosoftware/invenio-communities/blob/master/invenio_communities/alembic/fbe746957cfc_create_member_tables.py), never adds it — the alembic upgrade path is simply missing a constraint that model-based creation includes.
+
+**Suggestion:** Add a new alembic migration to v14 that adds the `ck_communities_members_user_or_group` constraint if it does not already exist. Check if constraints are correctly tested in alembic test context - seems that this constraint is not tested in the test suite.
+
 ## After import differences (to explore)
 
 ```bash
@@ -234,7 +240,46 @@ Within each group the structure is perfectly stable across every installation da
 
 But the two install methods produce genuinely different schemas. Notable differences (create vs. alembic), with links to the relevant Invenio source on GitHub:
 
-- The check constraint `ck_communities_members_user_or_group` exists only in `create`. It's declared on `MemberModel.__table_args__` in [models.py](https://github.com/inveniosoftware/invenio-communities/blob/master/invenio_communities/members/records/models.py#L139-L143), but the migration that creates the table, [fbe746957cfc_create_member_tables.py](https://github.com/inveniosoftware/invenio-communities/blob/master/invenio_communities/alembic/fbe746957cfc_create_member_tables.py), never adds it — the alembic upgrade path is simply missing a constraint that model-based creation includes.
 - Constraint/index naming differs: `pk_jobs_job`/`pk_jobs_run`/`fk_jobs_run_started_by_id_accounts_user` (create) vs. `pk_job`/`pk_run`/`fk_run_started_by_id_accounts_user` (alembic). The tables were originally named `job`/`run`, with the `started_by` FK named `fk_run_started_by_id_accounts_user`, in [356496a01197_create_invenio_jobs_tables.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/alembic/356496a01197_create_invenio_jobs_tables.py). They were later renamed to `jobs_job`/`jobs_run` by [1f896f6990b8_update_jobs_module_table_names.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/alembic/1f896f6990b8_update_jobs_module_table_names.py), but that migration only recreates the constraints it explicitly touches (`fk_run_job_id_job` → `fk_jobs_run_job_id_jobs_job`) and leaves the primary keys and the `started_by` FK under their pre-rename names. `db create` instead builds straight from [models.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/models.py) (`Job`, `__tablename__ = "jobs_job"` at [line 50](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/models.py#L50); `Run`, `__tablename__ = "jobs_run"` at [line 135](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/models.py#L135)), producing PK/FK names consistent with the current table names.
 
 So: consistent within each install method, but the alembic-upgrade path and the fresh-create path leave the v14 database in different final states — worth investigating as a real discrepancy between the two migration routes rather than an export artifact.
+
+
+## Does `alembic_test_context()` catch constraint name and definition differences?
+
+== Claude analysis ==
+
+Checked `alembic_test_context()` in `v14-patches/invenio-db/invenio_db/utils.py:109-125` and traced what `ext.alembic.compare_metadata()` does with it, by reading Alembic's own autogenerate comparators in `t14/.venv/lib/python3.14/site-packages/alembic/autogenerate/compare/`. Short answer: **it's inconsistent — some constraint types are matched by name+definition, others aren't compared at all.**
+
+### What `alembic_test_context()` actually configures
+
+```python
+return {
+    "transaction_per_migration": True,
+    "include_object": include_object,       # only excludes one specific index
+    "compare_server_default": True,         # turns on server_default diffing
+}
+```
+
+It doesn't touch constraint comparison directly — that behavior comes from Alembic's built-in `compare/` comparators, which register themselves regardless of this context:
+
+| Constraint type | Comparator | Matched by | Detects name changes? | Detects definition changes? |
+|---|---|---|---|---|
+| Index / unique constraint | `_compare_indexes_and_uniques` (`compare/constraints.py:53`) | **name** (dict keyed on `metadata_names`/`conn_names`, lines 200-220) | **Yes** — a name mismatch alone is reported as drop+add | Yes, via `compare_to_reflected()` (line 413) once names match |
+| Foreign key | `_compare_foreign_keys` (`compare/constraints.py:626`) | **structural signature** (source cols + referred table/cols + on-delete/on-update; lines 671-689) | **No** — the code even says so explicitly: *"so far it appears we don't need to do this by name at all. SQLite doesn't preserve constraint names anyway"* (line 727-728) | Yes, since the signature itself encodes the referenced columns/behavior |
+| Primary key | — | — | **No comparator registered at all** (no `primary_key` hits anywhere in `alembic/autogenerate/compare/`) | **No** |
+| Check constraint | — | — | **No comparator registered at all** (no `CheckConstraint` references in `compare/`) | **No** |
+| Column server default | `_compare_server_default` (`compare/server_defaults.py`) | column name | n/a | Yes, and only because `compare_server_default=True` is set — otherwise off by default |
+
+### Why this matches what we found in the exports
+
+This directly explains the earlier `create` vs. `alembic` divergences:
+
+- **`pk_jobs_job` vs `pk_job`** (primary key rename) → invisible to `compare_metadata()`. Primary keys aren't compared, and Postgres's reflected `get_indexes()` excludes the PK-backing index, so it never even reaches the index comparator.
+- **`fk_jobs_run_started_by_id_accounts_user` vs `fk_run_started_by_id_accounts_user`** (FK rename, same columns/target) → invisible too, since FKs are matched by structural signature, not name.
+- **`ck_communities_members_user_or_group`** (check constraint present only in `create`) → invisible; check constraints have no comparator at all. This is why it never showed up as one of the "40"/"39" alembic diffs in the earlier table, even though it's a real schema difference.
+- **`oaiserver_set.system_created` server_default** (`null` vs `"false"`) → **is** caught, precisely because `compare_server_default=True` is explicitly set in `alembic_test_context()`.
+
+### Conclusion
+
+`test_alembic`, using this context, reliably tests **index/unique-constraint names and definitions**, and **FK/column definitions and server defaults**, but it is structurally blind to **primary key** and **check constraint** naming or presence/absence — those need a separate check (e.g. a `db_signature`/`db_structure_*.json` comparison) since Alembic's autogenerate simply doesn't look at them.

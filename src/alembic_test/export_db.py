@@ -6,6 +6,7 @@ from pathlib import Path
 import shlex
 import shutil
 import subprocess
+import sys
 from time import sleep
 
 import click
@@ -154,12 +155,13 @@ def run_single_export(
     install_via_alembic: bool,
     update_before_migration: bool,
 ) -> ExportResult:
+    result: subprocess.CompletedProcess | None = None
     for attempt in range(1, MAX_EXPORT_ATTEMPTS + 1):
         output_dir = get_output_dir(output_root, installation_date, install_via_alembic, update_before_migration)
         log_path = output_dir / "export_log.txt"
 
         cmd = [
-            "alembic-test", "export", "single",
+            str(Path(sys.executable).with_name("alembic-test")), "export", "single",
             "--installation-date", installation_date.isoformat(),
             "--install-via-alembic" if install_via_alembic else "--no-alembic",
             "--update-before-migration" if update_before_migration else "--no-update",
@@ -184,6 +186,8 @@ def run_single_export(
             shutil.rmtree(failure_dir)
         output_dir.rename(failure_dir)
 
+    if result is None:
+        raise RuntimeError("No export attempt was executed.")
     return ExportResult(exit_code=result.returncode)
 
 @click.command("matrix")

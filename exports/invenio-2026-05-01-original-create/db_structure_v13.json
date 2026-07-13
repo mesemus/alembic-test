@@ -1,0 +1,5011 @@
+{
+  "sequences": {
+    "access_actionsroles_id_seq": {
+      "cycle": false,
+      "data_type": "integer",
+      "increment_by": 1,
+      "max_value": 2147483647,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "access_actionssystemroles_id_seq": {
+      "cycle": false,
+      "data_type": "integer",
+      "increment_by": 1,
+      "max_value": 2147483647,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "access_actionsusers_id_seq": {
+      "cycle": false,
+      "data_type": "integer",
+      "increment_by": 1,
+      "max_value": 2147483647,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "accounts_domain_category_id_seq": {
+      "cycle": false,
+      "data_type": "integer",
+      "increment_by": 1,
+      "max_value": 2147483647,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "accounts_domain_org_id_seq": {
+      "cycle": false,
+      "data_type": "integer",
+      "increment_by": 1,
+      "max_value": 2147483647,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "accounts_domains_id_seq": {
+      "cycle": false,
+      "data_type": "integer",
+      "increment_by": 1,
+      "max_value": 2147483647,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "accounts_user_id_seq": {
+      "cycle": false,
+      "data_type": "integer",
+      "increment_by": 1,
+      "max_value": 2147483647,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "banners_id_seq": {
+      "cycle": false,
+      "data_type": "integer",
+      "increment_by": 1,
+      "max_value": 2147483647,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "collections_collection_id_seq": {
+      "cycle": false,
+      "data_type": "integer",
+      "increment_by": 1,
+      "max_value": 2147483647,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "collections_collection_tree_id_seq": {
+      "cycle": false,
+      "data_type": "integer",
+      "increment_by": 1,
+      "max_value": 2147483647,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "communities_featured_id_seq": {
+      "cycle": false,
+      "data_type": "integer",
+      "increment_by": 1,
+      "max_value": 2147483647,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "files_location_id_seq": {
+      "cycle": false,
+      "data_type": "integer",
+      "increment_by": 1,
+      "max_value": 2147483647,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "oaiserver_set_id_seq": {
+      "cycle": false,
+      "data_type": "integer",
+      "increment_by": 1,
+      "max_value": 2147483647,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "oauth2server_token_id_seq": {
+      "cycle": false,
+      "data_type": "integer",
+      "increment_by": 1,
+      "max_value": 2147483647,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "oauthclient_remoteaccount_id_seq": {
+      "cycle": false,
+      "data_type": "integer",
+      "increment_by": 1,
+      "max_value": 2147483647,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "pages_page_id_seq": {
+      "cycle": false,
+      "data_type": "integer",
+      "increment_by": 1,
+      "max_value": 2147483647,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "pages_pagelist_id_seq": {
+      "cycle": false,
+      "data_type": "integer",
+      "increment_by": 1,
+      "max_value": 2147483647,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "pidstore_pid_id_seq": {
+      "cycle": false,
+      "data_type": "integer",
+      "increment_by": 1,
+      "max_value": 2147483647,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "pidstore_recid_recid_seq": {
+      "cycle": false,
+      "data_type": "bigint",
+      "increment_by": 1,
+      "max_value": 9223372036854775807,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "request_number_seq_value_seq": {
+      "cycle": false,
+      "data_type": "bigint",
+      "increment_by": 1,
+      "max_value": 9223372036854775807,
+      "min_value": 1,
+      "start_value": 1
+    },
+    "transaction_id_seq": {
+      "cycle": false,
+      "data_type": "bigint",
+      "increment_by": 1,
+      "max_value": 9223372036854775807,
+      "min_value": 1,
+      "start_value": 1
+    }
+  },
+  "tables": {
+    "access_actionsroles": {
+      "columns": {
+        "action": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(80)"
+        },
+        "argument": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "exclude": {
+          "nullable": false,
+          "server_default": "false",
+          "type": "boolean"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": "nextval('access_actionsroles_id_seq'::regclass)",
+          "type": "integer"
+        },
+        "role_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(80)"
+        }
+      },
+      "constraints": {
+        "access_actionsroles_unique": {
+          "definition": "UNIQUE (action, exclude, argument, role_id)",
+          "type": "unique"
+        },
+        "fk_access_actionsroles_role_id_accounts_role": {
+          "definition": "FOREIGN KEY (role_id) REFERENCES accounts_role(id) ON DELETE CASCADE",
+          "type": "foreign_key"
+        },
+        "pk_access_actionsroles": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "access_actionsroles_unique": {
+          "definition": "CREATE UNIQUE INDEX access_actionsroles_unique ON public.access_actionsroles USING btree (action, exclude, argument, role_id)"
+        },
+        "ix_access_actionsroles_action": {
+          "definition": "CREATE INDEX ix_access_actionsroles_action ON public.access_actionsroles USING btree (action)"
+        },
+        "ix_access_actionsroles_argument": {
+          "definition": "CREATE INDEX ix_access_actionsroles_argument ON public.access_actionsroles USING btree (argument)"
+        },
+        "ix_access_actionsroles_role_id": {
+          "definition": "CREATE INDEX ix_access_actionsroles_role_id ON public.access_actionsroles USING btree (role_id)"
+        },
+        "pk_access_actionsroles": {
+          "definition": "CREATE UNIQUE INDEX pk_access_actionsroles ON public.access_actionsroles USING btree (id)"
+        }
+      }
+    },
+    "access_actionssystemroles": {
+      "columns": {
+        "action": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(80)"
+        },
+        "argument": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "exclude": {
+          "nullable": false,
+          "server_default": "false",
+          "type": "boolean"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": "nextval('access_actionssystemroles_id_seq'::regclass)",
+          "type": "integer"
+        },
+        "role_name": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(40)"
+        }
+      },
+      "constraints": {
+        "access_actionssystemroles_unique": {
+          "definition": "UNIQUE (action, exclude, argument, role_name)",
+          "type": "unique"
+        },
+        "pk_access_actionssystemroles": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "access_actionssystemroles_unique": {
+          "definition": "CREATE UNIQUE INDEX access_actionssystemroles_unique ON public.access_actionssystemroles USING btree (action, exclude, argument, role_name)"
+        },
+        "ix_access_actionssystemroles_action": {
+          "definition": "CREATE INDEX ix_access_actionssystemroles_action ON public.access_actionssystemroles USING btree (action)"
+        },
+        "ix_access_actionssystemroles_argument": {
+          "definition": "CREATE INDEX ix_access_actionssystemroles_argument ON public.access_actionssystemroles USING btree (argument)"
+        },
+        "ix_access_actionssystemroles_role_name": {
+          "definition": "CREATE INDEX ix_access_actionssystemroles_role_name ON public.access_actionssystemroles USING btree (role_name)"
+        },
+        "pk_access_actionssystemroles": {
+          "definition": "CREATE UNIQUE INDEX pk_access_actionssystemroles ON public.access_actionssystemroles USING btree (id)"
+        }
+      }
+    },
+    "access_actionsusers": {
+      "columns": {
+        "action": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(80)"
+        },
+        "argument": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "exclude": {
+          "nullable": false,
+          "server_default": "false",
+          "type": "boolean"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": "nextval('access_actionsusers_id_seq'::regclass)",
+          "type": "integer"
+        },
+        "user_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "access_actionsusers_unique": {
+          "definition": "UNIQUE (action, exclude, argument, user_id)",
+          "type": "unique"
+        },
+        "fk_access_actionsusers_user_id_accounts_user": {
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) ON DELETE CASCADE",
+          "type": "foreign_key"
+        },
+        "pk_access_actionsusers": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "access_actionsusers_unique": {
+          "definition": "CREATE UNIQUE INDEX access_actionsusers_unique ON public.access_actionsusers USING btree (action, exclude, argument, user_id)"
+        },
+        "ix_access_actionsusers_action": {
+          "definition": "CREATE INDEX ix_access_actionsusers_action ON public.access_actionsusers USING btree (action)"
+        },
+        "ix_access_actionsusers_argument": {
+          "definition": "CREATE INDEX ix_access_actionsusers_argument ON public.access_actionsusers USING btree (argument)"
+        },
+        "ix_access_actionsusers_user_id": {
+          "definition": "CREATE INDEX ix_access_actionsusers_user_id ON public.access_actionsusers USING btree (user_id)"
+        },
+        "pk_access_actionsusers": {
+          "definition": "CREATE UNIQUE INDEX pk_access_actionsusers ON public.access_actionsusers USING btree (id)"
+        }
+      }
+    },
+    "accounts_domain_category": {
+      "columns": {
+        "id": {
+          "nullable": false,
+          "server_default": "nextval('accounts_domain_category_id_seq'::regclass)",
+          "type": "integer"
+        },
+        "label": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        }
+      },
+      "constraints": {
+        "pk_accounts_domain_category": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_accounts_domain_category": {
+          "definition": "CREATE UNIQUE INDEX pk_accounts_domain_category ON public.accounts_domain_category USING btree (id)"
+        }
+      }
+    },
+    "accounts_domain_org": {
+      "columns": {
+        "id": {
+          "nullable": false,
+          "server_default": "nextval('accounts_domain_org_id_seq'::regclass)",
+          "type": "integer"
+        },
+        "json": {
+          "nullable": false,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "name": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "parent_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "pid": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        }
+      },
+      "constraints": {
+        "fk_accounts_domain_org_parent_id_accounts_domain_org": {
+          "definition": "FOREIGN KEY (parent_id) REFERENCES accounts_domain_org(id)",
+          "type": "foreign_key"
+        },
+        "pk_accounts_domain_org": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_accounts_domain_org_pid": {
+          "definition": "UNIQUE (pid)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "pk_accounts_domain_org": {
+          "definition": "CREATE UNIQUE INDEX pk_accounts_domain_org ON public.accounts_domain_org USING btree (id)"
+        },
+        "uq_accounts_domain_org_pid": {
+          "definition": "CREATE UNIQUE INDEX uq_accounts_domain_org_pid ON public.accounts_domain_org USING btree (pid)"
+        }
+      }
+    },
+    "accounts_domains": {
+      "columns": {
+        "category": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "domain": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "flagged": {
+          "nullable": false,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "flagged_source": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": "nextval('accounts_domains_id_seq'::regclass)",
+          "type": "integer"
+        },
+        "num_active": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "num_blocked": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "num_confirmed": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "num_inactive": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "num_users": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "num_verified": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "org_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "status": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "tld": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        }
+      },
+      "constraints": {
+        "fk_accounts_domains_category_accounts_domain_category": {
+          "definition": "FOREIGN KEY (category) REFERENCES accounts_domain_category(id)",
+          "type": "foreign_key"
+        },
+        "fk_accounts_domains_org_id_accounts_domain_org": {
+          "definition": "FOREIGN KEY (org_id) REFERENCES accounts_domain_org(id)",
+          "type": "foreign_key"
+        },
+        "pk_accounts_domains": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_accounts_domains_domain": {
+          "definition": "UNIQUE (domain)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "pk_accounts_domains": {
+          "definition": "CREATE UNIQUE INDEX pk_accounts_domains ON public.accounts_domains USING btree (id)"
+        },
+        "uq_accounts_domains_domain": {
+          "definition": "CREATE UNIQUE INDEX uq_accounts_domains_domain ON public.accounts_domains USING btree (domain)"
+        }
+      }
+    },
+    "accounts_role": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "description": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(80)"
+        },
+        "is_managed": {
+          "nullable": false,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "name": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(80)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "pk_accounts_role": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_accounts_role_name": {
+          "definition": "UNIQUE (name)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "pk_accounts_role": {
+          "definition": "CREATE UNIQUE INDEX pk_accounts_role ON public.accounts_role USING btree (id)"
+        },
+        "uq_accounts_role_name": {
+          "definition": "CREATE UNIQUE INDEX uq_accounts_role_name ON public.accounts_role USING btree (name)"
+        }
+      }
+    },
+    "accounts_user": {
+      "columns": {
+        "active": {
+          "nullable": true,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "blocked_at": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "confirmed_at": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "displayname": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "domain": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "email": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": "nextval('accounts_user_id_seq'::regclass)",
+          "type": "integer"
+        },
+        "password": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "preferences": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "profile": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "username": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "verified_at": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "pk_accounts_user": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_accounts_user_email": {
+          "definition": "UNIQUE (email)",
+          "type": "unique"
+        },
+        "uq_accounts_user_username": {
+          "definition": "UNIQUE (username)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "pk_accounts_user": {
+          "definition": "CREATE UNIQUE INDEX pk_accounts_user ON public.accounts_user USING btree (id)"
+        },
+        "uq_accounts_user_email": {
+          "definition": "CREATE UNIQUE INDEX uq_accounts_user_email ON public.accounts_user USING btree (email)"
+        },
+        "uq_accounts_user_username": {
+          "definition": "CREATE UNIQUE INDEX uq_accounts_user_username ON public.accounts_user USING btree (username)"
+        }
+      }
+    },
+    "accounts_user_login_information": {
+      "columns": {
+        "current_login_at": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "current_login_ip": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(50)"
+        },
+        "last_login_at": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "last_login_ip": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(50)"
+        },
+        "login_count": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "user_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "fk_accounts_login_information_user_id": {
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id)",
+          "type": "foreign_key"
+        },
+        "pk_accounts_user_login_information": {
+          "definition": "PRIMARY KEY (user_id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_accounts_user_login_information": {
+          "definition": "CREATE UNIQUE INDEX pk_accounts_user_login_information ON public.accounts_user_login_information USING btree (user_id)"
+        }
+      }
+    },
+    "accounts_user_session_activity": {
+      "columns": {
+        "browser": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(80)"
+        },
+        "browser_version": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(30)"
+        },
+        "country": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(3)"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "device": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(80)"
+        },
+        "ip": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(80)"
+        },
+        "os": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(80)"
+        },
+        "sid_s": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "user_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "fk_accounts_session_activity_user_id": {
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id)",
+          "type": "foreign_key"
+        },
+        "pk_accounts_user_session_activity": {
+          "definition": "PRIMARY KEY (sid_s)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_accounts_user_session_activity": {
+          "definition": "CREATE UNIQUE INDEX pk_accounts_user_session_activity ON public.accounts_user_session_activity USING btree (sid_s)"
+        }
+      }
+    },
+    "accounts_useridentity": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "id_user": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "method": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        }
+      },
+      "constraints": {
+        "fk_accounts_useridentity_id_user_accounts_user": {
+          "definition": "FOREIGN KEY (id_user) REFERENCES accounts_user(id)",
+          "type": "foreign_key"
+        },
+        "pk_accounts_useridentity": {
+          "definition": "PRIMARY KEY (id, method)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "accounts_useridentity_id_user_method": {
+          "definition": "CREATE UNIQUE INDEX accounts_useridentity_id_user_method ON public.accounts_useridentity USING btree (id_user, method)"
+        },
+        "pk_accounts_useridentity": {
+          "definition": "CREATE UNIQUE INDEX pk_accounts_useridentity ON public.accounts_useridentity USING btree (id, method)"
+        }
+      }
+    },
+    "accounts_userrole": {
+      "columns": {
+        "role_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(80)"
+        },
+        "user_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "fk_accounts_userrole_role_id": {
+          "definition": "FOREIGN KEY (role_id) REFERENCES accounts_role(id)",
+          "type": "foreign_key"
+        },
+        "fk_accounts_userrole_user_id": {
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id)",
+          "type": "foreign_key"
+        }
+      },
+      "indexes": {}
+    },
+    "affiliation_metadata": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "pid": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "pk_affiliation_metadata": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_affiliation_metadata_pid": {
+          "definition": "UNIQUE (pid)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "pk_affiliation_metadata": {
+          "definition": "CREATE UNIQUE INDEX pk_affiliation_metadata ON public.affiliation_metadata USING btree (id)"
+        },
+        "uq_affiliation_metadata_pid": {
+          "definition": "CREATE UNIQUE INDEX uq_affiliation_metadata_pid ON public.affiliation_metadata USING btree (pid)"
+        }
+      }
+    },
+    "alembic_version": {
+      "columns": {
+        "version_num": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(32)"
+        }
+      },
+      "constraints": {
+        "alembic_version_pkc": {
+          "definition": "PRIMARY KEY (version_num)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "alembic_version_pkc": {
+          "definition": "CREATE UNIQUE INDEX alembic_version_pkc ON public.alembic_version USING btree (version_num)"
+        }
+      }
+    },
+    "audit_logs_metadata": {
+      "columns": {
+        "action": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "resource_type": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "user_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "pk_audit_logs_metadata": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_audit_logs_metadata": {
+          "definition": "CREATE UNIQUE INDEX pk_audit_logs_metadata ON public.audit_logs_metadata USING btree (id)"
+        }
+      }
+    },
+    "award_metadata": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "pid": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "pk_award_metadata": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_award_metadata_pid": {
+          "definition": "UNIQUE (pid)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "pk_award_metadata": {
+          "definition": "CREATE UNIQUE INDEX pk_award_metadata ON public.award_metadata USING btree (id)"
+        },
+        "uq_award_metadata_pid": {
+          "definition": "CREATE UNIQUE INDEX uq_award_metadata_pid ON public.award_metadata USING btree (pid)"
+        }
+      }
+    },
+    "banners": {
+      "columns": {
+        "active": {
+          "nullable": false,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "category": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(20)"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "end_datetime": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": "nextval('banners_id_seq'::regclass)",
+          "type": "integer"
+        },
+        "message": {
+          "nullable": false,
+          "server_default": null,
+          "type": "text"
+        },
+        "start_datetime": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "url_path": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        }
+      },
+      "constraints": {
+        "pk_banners": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_banners": {
+          "definition": "CREATE UNIQUE INDEX pk_banners ON public.banners USING btree (id)"
+        }
+      }
+    },
+    "checks_config": {
+      "columns": {
+        "check_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "community_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "enabled": {
+          "nullable": false,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "params": {
+          "nullable": false,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "severity": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character(1)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        }
+      },
+      "constraints": {
+        "fk_checks_config_community_id_communities_metadata": {
+          "definition": "FOREIGN KEY (community_id) REFERENCES communities_metadata(id)",
+          "type": "foreign_key"
+        },
+        "pk_checks_config": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_checks_config": {
+          "definition": "CREATE UNIQUE INDEX pk_checks_config ON public.checks_config USING btree (id)"
+        }
+      }
+    },
+    "checks_run": {
+      "columns": {
+        "config_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "end_time": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "is_draft": {
+          "nullable": false,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "record_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "result": {
+          "nullable": false,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "revision_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "start_time": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "state": {
+          "nullable": false,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "status": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character(1)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        }
+      },
+      "constraints": {
+        "fk_checks_run_config_id_checks_config": {
+          "definition": "FOREIGN KEY (config_id) REFERENCES checks_config(id)",
+          "type": "foreign_key"
+        },
+        "pk_checks_run": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "idx_checks_run_config_id_record_id": {
+          "definition": "CREATE INDEX idx_checks_run_config_id_record_id ON public.checks_run USING btree (config_id, record_id)"
+        },
+        "ix_checks_run_record_id": {
+          "definition": "CREATE INDEX ix_checks_run_record_id ON public.checks_run USING btree (record_id)"
+        },
+        "pk_checks_run": {
+          "definition": "CREATE UNIQUE INDEX pk_checks_run ON public.checks_run USING btree (id)"
+        }
+      }
+    },
+    "collections_collection": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "depth": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": "nextval('collections_collection_id_seq'::regclass)",
+          "type": "integer"
+        },
+        "num_records": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "order": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "path": {
+          "nullable": false,
+          "server_default": null,
+          "type": "text"
+        },
+        "query": {
+          "nullable": false,
+          "server_default": null,
+          "type": "text"
+        },
+        "slug": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "title": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "tree_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        }
+      },
+      "constraints": {
+        "fk_collections_collection_tree_id_collections_collection_tree": {
+          "definition": "FOREIGN KEY (tree_id) REFERENCES collections_collection_tree(id)",
+          "type": "foreign_key"
+        },
+        "pk_collections_collection": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_collections_collection_slug_tree_id": {
+          "definition": "UNIQUE (slug, tree_id)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "ix_collections_collection_path": {
+          "definition": "CREATE INDEX ix_collections_collection_path ON public.collections_collection USING btree (path)"
+        },
+        "pk_collections_collection": {
+          "definition": "CREATE UNIQUE INDEX pk_collections_collection ON public.collections_collection USING btree (id)"
+        },
+        "uq_collections_collection_slug_tree_id": {
+          "definition": "CREATE UNIQUE INDEX uq_collections_collection_slug_tree_id ON public.collections_collection USING btree (slug, tree_id)"
+        }
+      }
+    },
+    "collections_collection_tree": {
+      "columns": {
+        "community_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": "nextval('collections_collection_tree_id_seq'::regclass)",
+          "type": "integer"
+        },
+        "order": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "slug": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "title": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        }
+      },
+      "constraints": {
+        "fk_collections_collection_tree_community_id_communities_1eb3": {
+          "definition": "FOREIGN KEY (community_id) REFERENCES communities_metadata(id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "pk_collections_collection_tree": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_collections_collection_tree_slug_community_id": {
+          "definition": "UNIQUE (slug, community_id)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "ix_collections_collection_tree_community_id": {
+          "definition": "CREATE INDEX ix_collections_collection_tree_community_id ON public.collections_collection_tree USING btree (community_id)"
+        },
+        "pk_collections_collection_tree": {
+          "definition": "CREATE UNIQUE INDEX pk_collections_collection_tree ON public.collections_collection_tree USING btree (id)"
+        },
+        "uq_collections_collection_tree_slug_community_id": {
+          "definition": "CREATE UNIQUE INDEX uq_collections_collection_tree_slug_community_id ON public.collections_collection_tree USING btree (slug, community_id)"
+        }
+      }
+    },
+    "communities_archivedinvitations": {
+      "columns": {
+        "active": {
+          "nullable": false,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "community_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "group_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(80)"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "request_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "role": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(50)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "user_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "visible": {
+          "nullable": false,
+          "server_default": null,
+          "type": "boolean"
+        }
+      },
+      "constraints": {
+        "fk_communities_archivedinvitations_community_id_communi_f209": {
+          "definition": "FOREIGN KEY (community_id) REFERENCES communities_metadata(id) ON DELETE CASCADE",
+          "type": "foreign_key"
+        },
+        "fk_communities_archivedinvitations_group_id_accounts_role": {
+          "definition": "FOREIGN KEY (group_id) REFERENCES accounts_role(id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "fk_communities_archivedinvitations_request_id_request_metadata": {
+          "definition": "FOREIGN KEY (request_id) REFERENCES request_metadata(id) ON DELETE SET NULL",
+          "type": "foreign_key"
+        },
+        "fk_communities_archivedinvitations_user_id_accounts_user": {
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "pk_communities_archivedinvitations": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_communities_archivedinvitations_request_id": {
+          "definition": "UNIQUE (request_id)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "ix_communities_archivedinvitations_active": {
+          "definition": "CREATE INDEX ix_communities_archivedinvitations_active ON public.communities_archivedinvitations USING btree (active)"
+        },
+        "pk_communities_archivedinvitations": {
+          "definition": "CREATE UNIQUE INDEX pk_communities_archivedinvitations ON public.communities_archivedinvitations USING btree (id)"
+        },
+        "uq_communities_archivedinvitations_request_id": {
+          "definition": "CREATE UNIQUE INDEX uq_communities_archivedinvitations_request_id ON public.communities_archivedinvitations USING btree (request_id)"
+        }
+      }
+    },
+    "communities_featured": {
+      "columns": {
+        "community_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": "nextval('communities_featured_id_seq'::regclass)",
+          "type": "integer"
+        },
+        "start_date": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        }
+      },
+      "constraints": {
+        "fk_communities_featured_community_id_communities_metadata": {
+          "definition": "FOREIGN KEY (community_id) REFERENCES communities_metadata(id)",
+          "type": "foreign_key"
+        },
+        "pk_communities_featured": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_communities_featured": {
+          "definition": "CREATE UNIQUE INDEX pk_communities_featured ON public.communities_featured USING btree (id)"
+        }
+      }
+    },
+    "communities_files": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "key": {
+          "nullable": false,
+          "server_default": null,
+          "type": "text"
+        },
+        "object_version_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "record_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "fk_communities_files_object_version_id_files_object": {
+          "definition": "FOREIGN KEY (object_version_id) REFERENCES files_object(version_id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "fk_communities_files_record_id_communities_metadata": {
+          "definition": "FOREIGN KEY (record_id) REFERENCES communities_metadata(id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "pk_communities_files": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_communities_files_object_version_id": {
+          "definition": "CREATE INDEX ix_communities_files_object_version_id ON public.communities_files USING btree (object_version_id)"
+        },
+        "ix_communities_files_record_id": {
+          "definition": "CREATE INDEX ix_communities_files_record_id ON public.communities_files USING btree (record_id)"
+        },
+        "pk_communities_files": {
+          "definition": "CREATE UNIQUE INDEX pk_communities_files ON public.communities_files USING btree (id)"
+        },
+        "uidx_communities_files_record_id_key": {
+          "definition": "CREATE UNIQUE INDEX uidx_communities_files_record_id_key ON public.communities_files USING btree (record_id, key)"
+        }
+      }
+    },
+    "communities_members": {
+      "columns": {
+        "active": {
+          "nullable": false,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "community_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "group_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(80)"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "request_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "role": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(50)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "user_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "visible": {
+          "nullable": false,
+          "server_default": null,
+          "type": "boolean"
+        }
+      },
+      "constraints": {
+        "ck_communities_members_user_or_group": {
+          "definition": "CHECK ((((user_id IS NULL) AND (group_id IS NOT NULL)) OR ((user_id IS NOT NULL) AND (group_id IS NULL))))",
+          "type": "check"
+        },
+        "fk_communities_members_community_id_communities_metadata": {
+          "definition": "FOREIGN KEY (community_id) REFERENCES communities_metadata(id) ON DELETE CASCADE",
+          "type": "foreign_key"
+        },
+        "fk_communities_members_group_id_accounts_role": {
+          "definition": "FOREIGN KEY (group_id) REFERENCES accounts_role(id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "fk_communities_members_request_id_request_metadata": {
+          "definition": "FOREIGN KEY (request_id) REFERENCES request_metadata(id) ON DELETE SET NULL",
+          "type": "foreign_key"
+        },
+        "fk_communities_members_user_id_accounts_user": {
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "pk_communities_members": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_communities_members_request_id": {
+          "definition": "UNIQUE (request_id)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "ix_communities_members_active": {
+          "definition": "CREATE INDEX ix_communities_members_active ON public.communities_members USING btree (active)"
+        },
+        "ix_community_group": {
+          "definition": "CREATE UNIQUE INDEX ix_community_group ON public.communities_members USING btree (community_id, group_id)"
+        },
+        "ix_community_user": {
+          "definition": "CREATE UNIQUE INDEX ix_community_user ON public.communities_members USING btree (community_id, user_id)"
+        },
+        "pk_communities_members": {
+          "definition": "CREATE UNIQUE INDEX pk_communities_members ON public.communities_members USING btree (id)"
+        },
+        "uq_communities_members_request_id": {
+          "definition": "CREATE UNIQUE INDEX uq_communities_members_request_id ON public.communities_members USING btree (request_id)"
+        }
+      }
+    },
+    "communities_metadata": {
+      "columns": {
+        "bucket_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "deletion_status": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(1)"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "slug": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "fk_communities_metadata_bucket_id_files_bucket": {
+          "definition": "FOREIGN KEY (bucket_id) REFERENCES files_bucket(id)",
+          "type": "foreign_key"
+        },
+        "pk_communities_metadata": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_communities_metadata_slug": {
+          "definition": "UNIQUE (slug)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "ix_communities_metadata_bucket_id": {
+          "definition": "CREATE INDEX ix_communities_metadata_bucket_id ON public.communities_metadata USING btree (bucket_id)"
+        },
+        "pk_communities_metadata": {
+          "definition": "CREATE UNIQUE INDEX pk_communities_metadata ON public.communities_metadata USING btree (id)"
+        },
+        "uq_communities_metadata_slug": {
+          "definition": "CREATE UNIQUE INDEX uq_communities_metadata_slug ON public.communities_metadata USING btree (slug)"
+        }
+      }
+    },
+    "files_bucket": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "default_location": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "default_storage_class": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(1)"
+        },
+        "deleted": {
+          "nullable": false,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "locked": {
+          "nullable": false,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "max_file_size": {
+          "nullable": true,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "quota_size": {
+          "nullable": true,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "size": {
+          "nullable": false,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        }
+      },
+      "constraints": {
+        "fk_files_bucket_default_location_files_location": {
+          "definition": "FOREIGN KEY (default_location) REFERENCES files_location(id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "pk_files_bucket": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_files_bucket": {
+          "definition": "CREATE UNIQUE INDEX pk_files_bucket ON public.files_bucket USING btree (id)"
+        }
+      }
+    },
+    "files_buckettags": {
+      "columns": {
+        "bucket_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "key": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "value": {
+          "nullable": false,
+          "server_default": null,
+          "type": "text"
+        }
+      },
+      "constraints": {
+        "fk_files_buckettags_bucket_id_files_bucket": {
+          "definition": "FOREIGN KEY (bucket_id) REFERENCES files_bucket(id) ON DELETE CASCADE",
+          "type": "foreign_key"
+        },
+        "pk_files_buckettags": {
+          "definition": "PRIMARY KEY (bucket_id, key)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_files_buckettags_bucket_id": {
+          "definition": "CREATE INDEX ix_files_buckettags_bucket_id ON public.files_buckettags USING btree (bucket_id)"
+        },
+        "pk_files_buckettags": {
+          "definition": "CREATE UNIQUE INDEX pk_files_buckettags ON public.files_buckettags USING btree (bucket_id, key)"
+        }
+      }
+    },
+    "files_files": {
+      "columns": {
+        "checksum": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "last_check": {
+          "nullable": true,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "last_check_at": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "readable": {
+          "nullable": false,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "size": {
+          "nullable": true,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "storage_class": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(1)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "uri": {
+          "nullable": true,
+          "server_default": null,
+          "type": "text"
+        },
+        "writable": {
+          "nullable": false,
+          "server_default": null,
+          "type": "boolean"
+        }
+      },
+      "constraints": {
+        "pk_files_files": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_files_files_uri": {
+          "definition": "UNIQUE (uri)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "pk_files_files": {
+          "definition": "CREATE UNIQUE INDEX pk_files_files ON public.files_files USING btree (id)"
+        },
+        "uq_files_files_uri": {
+          "definition": "CREATE UNIQUE INDEX uq_files_files_uri ON public.files_files USING btree (uri)"
+        }
+      }
+    },
+    "files_location": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "default": {
+          "nullable": false,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": "nextval('files_location_id_seq'::regclass)",
+          "type": "integer"
+        },
+        "name": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(20)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "uri": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        }
+      },
+      "constraints": {
+        "pk_files_location": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_files_location_name": {
+          "definition": "UNIQUE (name)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "pk_files_location": {
+          "definition": "CREATE UNIQUE INDEX pk_files_location ON public.files_location USING btree (id)"
+        },
+        "uq_files_location_name": {
+          "definition": "CREATE UNIQUE INDEX uq_files_location_name ON public.files_location USING btree (name)"
+        }
+      }
+    },
+    "files_multipartobject": {
+      "columns": {
+        "bucket_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "chunk_size": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "completed": {
+          "nullable": false,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "file_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "key": {
+          "nullable": true,
+          "server_default": null,
+          "type": "text"
+        },
+        "size": {
+          "nullable": true,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "upload_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        }
+      },
+      "constraints": {
+        "fk_files_multipartobject_bucket_id_files_bucket": {
+          "definition": "FOREIGN KEY (bucket_id) REFERENCES files_bucket(id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "fk_files_multipartobject_file_id_files_files": {
+          "definition": "FOREIGN KEY (file_id) REFERENCES files_files(id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "pk_files_multipartobject": {
+          "definition": "PRIMARY KEY (upload_id)",
+          "type": "primary_key"
+        },
+        "uix_item": {
+          "definition": "UNIQUE (upload_id, bucket_id, key)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "ix_files_multipartobject_bucket_id": {
+          "definition": "CREATE INDEX ix_files_multipartobject_bucket_id ON public.files_multipartobject USING btree (bucket_id)"
+        },
+        "pk_files_multipartobject": {
+          "definition": "CREATE UNIQUE INDEX pk_files_multipartobject ON public.files_multipartobject USING btree (upload_id)"
+        },
+        "uix_item": {
+          "definition": "CREATE UNIQUE INDEX uix_item ON public.files_multipartobject USING btree (upload_id, bucket_id, key)"
+        }
+      }
+    },
+    "files_multipartobject_part": {
+      "columns": {
+        "checksum": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "part_number": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "upload_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        }
+      },
+      "constraints": {
+        "fk_files_multipartobject_part_upload_id_files_multipartobject": {
+          "definition": "FOREIGN KEY (upload_id) REFERENCES files_multipartobject(upload_id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "pk_files_multipartobject_part": {
+          "definition": "PRIMARY KEY (upload_id, part_number)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_files_multipartobject_part": {
+          "definition": "CREATE UNIQUE INDEX pk_files_multipartobject_part ON public.files_multipartobject_part USING btree (upload_id, part_number)"
+        }
+      }
+    },
+    "files_object": {
+      "columns": {
+        "_mimetype": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "bucket_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "file_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "is_head": {
+          "nullable": false,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "key": {
+          "nullable": false,
+          "server_default": null,
+          "type": "text"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        }
+      },
+      "constraints": {
+        "fk_files_object_bucket_id_files_bucket": {
+          "definition": "FOREIGN KEY (bucket_id) REFERENCES files_bucket(id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "fk_files_object_file_id_files_files": {
+          "definition": "FOREIGN KEY (file_id) REFERENCES files_files(id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "pk_files_object": {
+          "definition": "PRIMARY KEY (version_id)",
+          "type": "primary_key"
+        },
+        "uq_files_object_bucket_id": {
+          "definition": "UNIQUE (bucket_id, version_id, key)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "ix_files_object__mimetype": {
+          "definition": "CREATE INDEX ix_files_object__mimetype ON public.files_object USING btree (_mimetype)"
+        },
+        "ix_files_object_bucket_id": {
+          "definition": "CREATE INDEX ix_files_object_bucket_id ON public.files_object USING btree (bucket_id)"
+        },
+        "ix_uq_partial_files_object_is_head": {
+          "definition": "CREATE UNIQUE INDEX ix_uq_partial_files_object_is_head ON public.files_object USING btree (bucket_id, key) WHERE is_head"
+        },
+        "pk_files_object": {
+          "definition": "CREATE UNIQUE INDEX pk_files_object ON public.files_object USING btree (version_id)"
+        },
+        "uq_files_object_bucket_id": {
+          "definition": "CREATE UNIQUE INDEX uq_files_object_bucket_id ON public.files_object USING btree (bucket_id, version_id, key)"
+        }
+      }
+    },
+    "files_objecttags": {
+      "columns": {
+        "key": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "value": {
+          "nullable": false,
+          "server_default": null,
+          "type": "text"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        }
+      },
+      "constraints": {
+        "fk_files_objecttags_version_id_files_object": {
+          "definition": "FOREIGN KEY (version_id) REFERENCES files_object(version_id) ON DELETE CASCADE",
+          "type": "foreign_key"
+        },
+        "pk_files_objecttags": {
+          "definition": "PRIMARY KEY (version_id, key)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_files_objecttags_version_id": {
+          "definition": "CREATE INDEX ix_files_objecttags_version_id ON public.files_objecttags USING btree (version_id)"
+        },
+        "pk_files_objecttags": {
+          "definition": "CREATE UNIQUE INDEX pk_files_objecttags ON public.files_objecttags USING btree (version_id, key)"
+        }
+      }
+    },
+    "funder_metadata": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "pid": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "pk_funder_metadata": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_funder_metadata_pid": {
+          "definition": "UNIQUE (pid)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "pk_funder_metadata": {
+          "definition": "CREATE UNIQUE INDEX pk_funder_metadata ON public.funder_metadata USING btree (id)"
+        },
+        "uq_funder_metadata_pid": {
+          "definition": "CREATE UNIQUE INDEX uq_funder_metadata_pid ON public.funder_metadata USING btree (pid)"
+        }
+      }
+    },
+    "github_releases": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "errors": {
+          "nullable": true,
+          "server_default": null,
+          "type": "json"
+        },
+        "event_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "record_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "release_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "repository_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "status": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character(1)"
+        },
+        "tag": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        }
+      },
+      "constraints": {
+        "fk_github_releases_event_id_webhooks_events": {
+          "definition": "FOREIGN KEY (event_id) REFERENCES webhooks_events(id)",
+          "type": "foreign_key"
+        },
+        "fk_github_releases_repository_id_github_repositories": {
+          "definition": "FOREIGN KEY (repository_id) REFERENCES github_repositories(id)",
+          "type": "foreign_key"
+        },
+        "pk_github_releases": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_github_releases_release_id": {
+          "definition": "UNIQUE (release_id)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "ix_github_releases_record_id": {
+          "definition": "CREATE INDEX ix_github_releases_record_id ON public.github_releases USING btree (record_id)"
+        },
+        "pk_github_releases": {
+          "definition": "CREATE UNIQUE INDEX pk_github_releases ON public.github_releases USING btree (id)"
+        },
+        "uq_github_releases_release_id": {
+          "definition": "CREATE UNIQUE INDEX uq_github_releases_release_id ON public.github_releases USING btree (release_id)"
+        }
+      }
+    },
+    "github_repositories": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "github_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "hook": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "name": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "user_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "fk_github_repositories_user_id_accounts_user": {
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id)",
+          "type": "foreign_key"
+        },
+        "pk_github_repositories": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_github_repositories_github_id": {
+          "definition": "CREATE UNIQUE INDEX ix_github_repositories_github_id ON public.github_repositories USING btree (github_id)"
+        },
+        "ix_github_repositories_name": {
+          "definition": "CREATE UNIQUE INDEX ix_github_repositories_name ON public.github_repositories USING btree (name)"
+        },
+        "pk_github_repositories": {
+          "definition": "CREATE UNIQUE INDEX pk_github_repositories ON public.github_repositories USING btree (id)"
+        }
+      }
+    },
+    "jobs_job": {
+      "columns": {
+        "active": {
+          "nullable": false,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "default_queue": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(64)"
+        },
+        "description": {
+          "nullable": true,
+          "server_default": null,
+          "type": "text"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "schedule": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "task": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "title": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        }
+      },
+      "constraints": {
+        "pk_jobs_job": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_jobs_job": {
+          "definition": "CREATE UNIQUE INDEX pk_jobs_job ON public.jobs_job USING btree (id)"
+        }
+      }
+    },
+    "jobs_run": {
+      "columns": {
+        "args": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "finished_at": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "job_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "message": {
+          "nullable": true,
+          "server_default": null,
+          "type": "text"
+        },
+        "queue": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(64)"
+        },
+        "started_at": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "started_by_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "status": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(1)"
+        },
+        "task_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "title": {
+          "nullable": true,
+          "server_default": null,
+          "type": "text"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        }
+      },
+      "constraints": {
+        "fk_jobs_run_job_id_jobs_job": {
+          "definition": "FOREIGN KEY (job_id) REFERENCES jobs_job(id)",
+          "type": "foreign_key"
+        },
+        "fk_jobs_run_started_by_id_accounts_user": {
+          "definition": "FOREIGN KEY (started_by_id) REFERENCES accounts_user(id)",
+          "type": "foreign_key"
+        },
+        "pk_jobs_run": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_jobs_run": {
+          "definition": "CREATE UNIQUE INDEX pk_jobs_run ON public.jobs_run USING btree (id)"
+        }
+      }
+    },
+    "name_metadata": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "internal_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "pid": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "pk_name_metadata": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_name_metadata_pid": {
+          "definition": "UNIQUE (pid)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "ix_name_metadata_internal_id": {
+          "definition": "CREATE INDEX ix_name_metadata_internal_id ON public.name_metadata USING btree (internal_id)"
+        },
+        "pk_name_metadata": {
+          "definition": "CREATE UNIQUE INDEX pk_name_metadata ON public.name_metadata USING btree (id)"
+        },
+        "uq_name_metadata_pid": {
+          "definition": "CREATE UNIQUE INDEX uq_name_metadata_pid ON public.name_metadata USING btree (pid)"
+        }
+      }
+    },
+    "oaiserver_set": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "description": {
+          "nullable": true,
+          "server_default": null,
+          "type": "text"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": "nextval('oaiserver_set_id_seq'::regclass)",
+          "type": "integer"
+        },
+        "name": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "search_pattern": {
+          "nullable": true,
+          "server_default": null,
+          "type": "text"
+        },
+        "spec": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "system_created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        }
+      },
+      "constraints": {
+        "pk_oaiserver_set": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_oaiserver_set_spec": {
+          "definition": "UNIQUE (spec)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "ix_oaiserver_set_name": {
+          "definition": "CREATE INDEX ix_oaiserver_set_name ON public.oaiserver_set USING btree (name)"
+        },
+        "pk_oaiserver_set": {
+          "definition": "CREATE UNIQUE INDEX pk_oaiserver_set ON public.oaiserver_set USING btree (id)"
+        },
+        "uq_oaiserver_set_spec": {
+          "definition": "CREATE UNIQUE INDEX uq_oaiserver_set_spec ON public.oaiserver_set USING btree (spec)"
+        }
+      }
+    },
+    "oauth2server_client": {
+      "columns": {
+        "_default_scopes": {
+          "nullable": true,
+          "server_default": null,
+          "type": "text"
+        },
+        "_redirect_uris": {
+          "nullable": true,
+          "server_default": null,
+          "type": "text"
+        },
+        "client_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "client_secret": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "description": {
+          "nullable": true,
+          "server_default": null,
+          "type": "text"
+        },
+        "is_confidential": {
+          "nullable": true,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "is_internal": {
+          "nullable": true,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "name": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(40)"
+        },
+        "user_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "website": {
+          "nullable": true,
+          "server_default": null,
+          "type": "text"
+        }
+      },
+      "constraints": {
+        "fk_oauth2server_client_user_id_accounts_user": {
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) ON DELETE CASCADE",
+          "type": "foreign_key"
+        },
+        "pk_oauth2server_client": {
+          "definition": "PRIMARY KEY (client_id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_oauth2server_client_client_secret": {
+          "definition": "CREATE UNIQUE INDEX ix_oauth2server_client_client_secret ON public.oauth2server_client USING btree (client_secret)"
+        },
+        "ix_oauth2server_client_user_id": {
+          "definition": "CREATE INDEX ix_oauth2server_client_user_id ON public.oauth2server_client USING btree (user_id)"
+        },
+        "pk_oauth2server_client": {
+          "definition": "CREATE UNIQUE INDEX pk_oauth2server_client ON public.oauth2server_client USING btree (client_id)"
+        }
+      }
+    },
+    "oauth2server_token": {
+      "columns": {
+        "_scopes": {
+          "nullable": true,
+          "server_default": null,
+          "type": "text"
+        },
+        "access_token": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying"
+        },
+        "client_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "expires": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": "nextval('oauth2server_token_id_seq'::regclass)",
+          "type": "integer"
+        },
+        "is_internal": {
+          "nullable": true,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "is_personal": {
+          "nullable": true,
+          "server_default": null,
+          "type": "boolean"
+        },
+        "refresh_token": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying"
+        },
+        "token_type": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "user_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "fk_oauth2server_token_client_id_oauth2server_client": {
+          "definition": "FOREIGN KEY (client_id) REFERENCES oauth2server_client(client_id) ON DELETE CASCADE",
+          "type": "foreign_key"
+        },
+        "fk_oauth2server_token_user_id_accounts_user": {
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) ON DELETE CASCADE",
+          "type": "foreign_key"
+        },
+        "pk_oauth2server_token": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_oauth2server_token_access_token": {
+          "definition": "CREATE UNIQUE INDEX ix_oauth2server_token_access_token ON public.oauth2server_token USING btree (access_token)"
+        },
+        "ix_oauth2server_token_client_id": {
+          "definition": "CREATE INDEX ix_oauth2server_token_client_id ON public.oauth2server_token USING btree (client_id)"
+        },
+        "ix_oauth2server_token_refresh_token": {
+          "definition": "CREATE UNIQUE INDEX ix_oauth2server_token_refresh_token ON public.oauth2server_token USING btree (refresh_token)"
+        },
+        "ix_oauth2server_token_user_id": {
+          "definition": "CREATE INDEX ix_oauth2server_token_user_id ON public.oauth2server_token USING btree (user_id)"
+        },
+        "pk_oauth2server_token": {
+          "definition": "CREATE UNIQUE INDEX pk_oauth2server_token ON public.oauth2server_token USING btree (id)"
+        }
+      }
+    },
+    "oauthclient_remoteaccount": {
+      "columns": {
+        "client_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "extra_data": {
+          "nullable": false,
+          "server_default": null,
+          "type": "json"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": "nextval('oauthclient_remoteaccount_id_seq'::regclass)",
+          "type": "integer"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "user_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "fk_oauthclient_remoteaccount_user_id_accounts_user": {
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id)",
+          "type": "foreign_key"
+        },
+        "pk_oauthclient_remoteaccount": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_oauthclient_remoteaccount_user_id": {
+          "definition": "UNIQUE (user_id, client_id)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "pk_oauthclient_remoteaccount": {
+          "definition": "CREATE UNIQUE INDEX pk_oauthclient_remoteaccount ON public.oauthclient_remoteaccount USING btree (id)"
+        },
+        "uq_oauthclient_remoteaccount_user_id": {
+          "definition": "CREATE UNIQUE INDEX uq_oauthclient_remoteaccount_user_id ON public.oauthclient_remoteaccount USING btree (user_id, client_id)"
+        }
+      }
+    },
+    "oauthclient_remotetoken": {
+      "columns": {
+        "access_token": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id_remote_account": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "secret": {
+          "nullable": false,
+          "server_default": null,
+          "type": "text"
+        },
+        "token_type": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(40)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        }
+      },
+      "constraints": {
+        "fk_oauthclient_remote_token_remote_account": {
+          "definition": "FOREIGN KEY (id_remote_account) REFERENCES oauthclient_remoteaccount(id)",
+          "type": "foreign_key"
+        },
+        "pk_oauthclient_remotetoken": {
+          "definition": "PRIMARY KEY (id_remote_account, token_type)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_oauthclient_remotetoken": {
+          "definition": "CREATE UNIQUE INDEX pk_oauthclient_remotetoken ON public.oauthclient_remotetoken USING btree (id_remote_account, token_type)"
+        }
+      }
+    },
+    "pages_page": {
+      "columns": {
+        "content": {
+          "nullable": false,
+          "server_default": null,
+          "type": "text"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "description": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(200)"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": "nextval('pages_page_id_seq'::regclass)",
+          "type": "integer"
+        },
+        "lang": {
+          "nullable": false,
+          "server_default": "'en'::bpchar",
+          "type": "character(2)"
+        },
+        "template_name": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(70)"
+        },
+        "title": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(200)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "url": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(100)"
+        }
+      },
+      "constraints": {
+        "pk_pages_page": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_pages_page_url_lang": {
+          "definition": "UNIQUE (url, lang)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "pk_pages_page": {
+          "definition": "CREATE UNIQUE INDEX pk_pages_page ON public.pages_page USING btree (id)"
+        },
+        "uq_pages_page_url_lang": {
+          "definition": "CREATE UNIQUE INDEX uq_pages_page_url_lang ON public.pages_page USING btree (url, lang)"
+        }
+      }
+    },
+    "pages_page_version": {
+      "columns": {
+        "content": {
+          "nullable": true,
+          "server_default": null,
+          "type": "text"
+        },
+        "created": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "description": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(200)"
+        },
+        "end_transaction_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "lang": {
+          "nullable": true,
+          "server_default": "'en'::bpchar",
+          "type": "character(2)"
+        },
+        "operation_type": {
+          "nullable": false,
+          "server_default": null,
+          "type": "smallint"
+        },
+        "template_name": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(70)"
+        },
+        "title": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(200)"
+        },
+        "transaction_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "updated": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "url": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(100)"
+        }
+      },
+      "constraints": {
+        "pk_pages_page_version": {
+          "definition": "PRIMARY KEY (id, transaction_id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_pages_page_version_end_transaction_id": {
+          "definition": "CREATE INDEX ix_pages_page_version_end_transaction_id ON public.pages_page_version USING btree (end_transaction_id)"
+        },
+        "ix_pages_page_version_operation_type": {
+          "definition": "CREATE INDEX ix_pages_page_version_operation_type ON public.pages_page_version USING btree (operation_type)"
+        },
+        "ix_pages_page_version_transaction_id": {
+          "definition": "CREATE INDEX ix_pages_page_version_transaction_id ON public.pages_page_version USING btree (transaction_id)"
+        },
+        "pk_pages_page_version": {
+          "definition": "CREATE UNIQUE INDEX pk_pages_page_version ON public.pages_page_version USING btree (id, transaction_id)"
+        }
+      }
+    },
+    "pages_pagelist": {
+      "columns": {
+        "id": {
+          "nullable": false,
+          "server_default": "nextval('pages_pagelist_id_seq'::regclass)",
+          "type": "integer"
+        },
+        "list_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "order": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "page_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "fk_pages_pagelist_list_id_pages_page": {
+          "definition": "FOREIGN KEY (list_id) REFERENCES pages_page(id)",
+          "type": "foreign_key"
+        },
+        "fk_pages_pagelist_page_id_pages_page": {
+          "definition": "FOREIGN KEY (page_id) REFERENCES pages_page(id)",
+          "type": "foreign_key"
+        },
+        "pk_pages_pagelist": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_pages_pagelist": {
+          "definition": "CREATE UNIQUE INDEX pk_pages_pagelist ON public.pages_pagelist USING btree (id)"
+        }
+      }
+    },
+    "pages_pagelist_version": {
+      "columns": {
+        "end_transaction_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "list_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "operation_type": {
+          "nullable": false,
+          "server_default": null,
+          "type": "smallint"
+        },
+        "order": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "page_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "transaction_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "bigint"
+        }
+      },
+      "constraints": {
+        "pk_pages_pagelist_version": {
+          "definition": "PRIMARY KEY (id, transaction_id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_pages_pagelist_version_end_transaction_id": {
+          "definition": "CREATE INDEX ix_pages_pagelist_version_end_transaction_id ON public.pages_pagelist_version USING btree (end_transaction_id)"
+        },
+        "ix_pages_pagelist_version_operation_type": {
+          "definition": "CREATE INDEX ix_pages_pagelist_version_operation_type ON public.pages_pagelist_version USING btree (operation_type)"
+        },
+        "ix_pages_pagelist_version_transaction_id": {
+          "definition": "CREATE INDEX ix_pages_pagelist_version_transaction_id ON public.pages_pagelist_version USING btree (transaction_id)"
+        },
+        "pk_pages_pagelist_version": {
+          "definition": "CREATE UNIQUE INDEX pk_pages_pagelist_version ON public.pages_pagelist_version USING btree (id, transaction_id)"
+        }
+      }
+    },
+    "pidstore_pid": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": "nextval('pidstore_pid_id_seq'::regclass)",
+          "type": "integer"
+        },
+        "object_type": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(3)"
+        },
+        "object_uuid": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "pid_provider": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(8)"
+        },
+        "pid_type": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(6)"
+        },
+        "pid_value": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "status": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character(1)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        }
+      },
+      "constraints": {
+        "pk_pidstore_pid": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "idx_object": {
+          "definition": "CREATE INDEX idx_object ON public.pidstore_pid USING btree (object_type, object_uuid)"
+        },
+        "idx_status": {
+          "definition": "CREATE INDEX idx_status ON public.pidstore_pid USING btree (status)"
+        },
+        "pk_pidstore_pid": {
+          "definition": "CREATE UNIQUE INDEX pk_pidstore_pid ON public.pidstore_pid USING btree (id)"
+        },
+        "uidx_type_pid": {
+          "definition": "CREATE UNIQUE INDEX uidx_type_pid ON public.pidstore_pid USING btree (pid_type, pid_value)"
+        }
+      }
+    },
+    "pidstore_recid": {
+      "columns": {
+        "recid": {
+          "nullable": false,
+          "server_default": "nextval('pidstore_recid_recid_seq'::regclass)",
+          "type": "bigint"
+        }
+      },
+      "constraints": {
+        "pk_pidstore_recid": {
+          "definition": "PRIMARY KEY (recid)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_pidstore_recid": {
+          "definition": "CREATE UNIQUE INDEX pk_pidstore_recid ON public.pidstore_recid USING btree (recid)"
+        }
+      }
+    },
+    "pidstore_redirect": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "pid_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        }
+      },
+      "constraints": {
+        "fk_pidstore_redirect_pid_id_pidstore_pid": {
+          "definition": "FOREIGN KEY (pid_id) REFERENCES pidstore_pid(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "pk_pidstore_redirect": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_pidstore_redirect": {
+          "definition": "CREATE UNIQUE INDEX pk_pidstore_redirect ON public.pidstore_redirect USING btree (id)"
+        }
+      }
+    },
+    "rdm_drafts_files": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "key": {
+          "nullable": false,
+          "server_default": null,
+          "type": "text"
+        },
+        "object_version_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "record_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "fk_rdm_drafts_files_object_version_id_files_object": {
+          "definition": "FOREIGN KEY (object_version_id) REFERENCES files_object(version_id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "fk_rdm_drafts_files_record_id_rdm_drafts_metadata": {
+          "definition": "FOREIGN KEY (record_id) REFERENCES rdm_drafts_metadata(id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "pk_rdm_drafts_files": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_rdm_drafts_files_object_version_id": {
+          "definition": "CREATE INDEX ix_rdm_drafts_files_object_version_id ON public.rdm_drafts_files USING btree (object_version_id)"
+        },
+        "ix_rdm_drafts_files_record_id": {
+          "definition": "CREATE INDEX ix_rdm_drafts_files_record_id ON public.rdm_drafts_files USING btree (record_id)"
+        },
+        "pk_rdm_drafts_files": {
+          "definition": "CREATE UNIQUE INDEX pk_rdm_drafts_files ON public.rdm_drafts_files USING btree (id)"
+        },
+        "uidx_rdm_drafts_files_record_id_key": {
+          "definition": "CREATE UNIQUE INDEX uidx_rdm_drafts_files_record_id_key ON public.rdm_drafts_files USING btree (record_id, key)"
+        }
+      }
+    },
+    "rdm_drafts_media_files": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "key": {
+          "nullable": false,
+          "server_default": null,
+          "type": "text"
+        },
+        "object_version_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "record_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "fk_rdm_drafts_media_files_object_version_id_files_object": {
+          "definition": "FOREIGN KEY (object_version_id) REFERENCES files_object(version_id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "fk_rdm_drafts_media_files_record_id_rdm_drafts_metadata": {
+          "definition": "FOREIGN KEY (record_id) REFERENCES rdm_drafts_metadata(id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "pk_rdm_drafts_media_files": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_rdm_drafts_media_files_object_version_id": {
+          "definition": "CREATE INDEX ix_rdm_drafts_media_files_object_version_id ON public.rdm_drafts_media_files USING btree (object_version_id)"
+        },
+        "ix_rdm_drafts_media_files_record_id": {
+          "definition": "CREATE INDEX ix_rdm_drafts_media_files_record_id ON public.rdm_drafts_media_files USING btree (record_id)"
+        },
+        "pk_rdm_drafts_media_files": {
+          "definition": "CREATE UNIQUE INDEX pk_rdm_drafts_media_files ON public.rdm_drafts_media_files USING btree (id)"
+        },
+        "uidx_rdm_drafts_media_files_record_id_key": {
+          "definition": "CREATE UNIQUE INDEX uidx_rdm_drafts_media_files_record_id_key ON public.rdm_drafts_media_files USING btree (record_id, key)"
+        }
+      }
+    },
+    "rdm_drafts_metadata": {
+      "columns": {
+        "bucket_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "expires_at": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "fork_version_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "index": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "media_bucket_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "parent_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "fk_rdm_drafts_metadata_bucket_id_files_bucket": {
+          "definition": "FOREIGN KEY (bucket_id) REFERENCES files_bucket(id)",
+          "type": "foreign_key"
+        },
+        "fk_rdm_drafts_metadata_media_bucket_id_files_bucket": {
+          "definition": "FOREIGN KEY (media_bucket_id) REFERENCES files_bucket(id)",
+          "type": "foreign_key"
+        },
+        "fk_rdm_drafts_metadata_parent_id_rdm_parents_metadata": {
+          "definition": "FOREIGN KEY (parent_id) REFERENCES rdm_parents_metadata(id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "pk_rdm_drafts_metadata": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_rdm_drafts_metadata_bucket_id": {
+          "definition": "CREATE INDEX ix_rdm_drafts_metadata_bucket_id ON public.rdm_drafts_metadata USING btree (bucket_id)"
+        },
+        "ix_rdm_drafts_metadata_media_bucket_id": {
+          "definition": "CREATE INDEX ix_rdm_drafts_metadata_media_bucket_id ON public.rdm_drafts_metadata USING btree (media_bucket_id)"
+        },
+        "pk_rdm_drafts_metadata": {
+          "definition": "CREATE UNIQUE INDEX pk_rdm_drafts_metadata ON public.rdm_drafts_metadata USING btree (id)"
+        }
+      }
+    },
+    "rdm_parents_community": {
+      "columns": {
+        "community_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "record_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "request_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        }
+      },
+      "constraints": {
+        "fk_rdm_parents_community_community_id_communities_metadata": {
+          "definition": "FOREIGN KEY (community_id) REFERENCES communities_metadata(id) ON DELETE CASCADE",
+          "type": "foreign_key"
+        },
+        "fk_rdm_parents_community_record_id_rdm_parents_metadata": {
+          "definition": "FOREIGN KEY (record_id) REFERENCES rdm_parents_metadata(id) ON DELETE CASCADE",
+          "type": "foreign_key"
+        },
+        "fk_rdm_parents_community_request_id_request_metadata": {
+          "definition": "FOREIGN KEY (request_id) REFERENCES request_metadata(id) ON DELETE SET NULL",
+          "type": "foreign_key"
+        },
+        "pk_rdm_parents_community": {
+          "definition": "PRIMARY KEY (community_id, record_id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_rdm_parents_community": {
+          "definition": "CREATE UNIQUE INDEX pk_rdm_parents_community ON public.rdm_parents_community USING btree (community_id, record_id)"
+        }
+      }
+    },
+    "rdm_parents_metadata": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "pk_rdm_parents_metadata": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_rdm_parents_metadata": {
+          "definition": "CREATE UNIQUE INDEX pk_rdm_parents_metadata ON public.rdm_parents_metadata USING btree (id)"
+        }
+      }
+    },
+    "rdm_records_access_request_tokens": {
+      "columns": {
+        "consent_to_share_personal_data": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "email": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "expires_at": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "full_name": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "message": {
+          "nullable": false,
+          "server_default": null,
+          "type": "text"
+        },
+        "record_pid": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "token": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(512)"
+        }
+      },
+      "constraints": {
+        "pk_rdm_records_access_request_tokens": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_rdm_records_access_request_tokens_created": {
+          "definition": "CREATE INDEX ix_rdm_records_access_request_tokens_created ON public.rdm_records_access_request_tokens USING btree (created)"
+        },
+        "pk_rdm_records_access_request_tokens": {
+          "definition": "CREATE UNIQUE INDEX pk_rdm_records_access_request_tokens ON public.rdm_records_access_request_tokens USING btree (id)"
+        }
+      }
+    },
+    "rdm_records_files": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "key": {
+          "nullable": false,
+          "server_default": null,
+          "type": "text"
+        },
+        "object_version_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "record_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "fk_rdm_records_files_object_version_id_files_object": {
+          "definition": "FOREIGN KEY (object_version_id) REFERENCES files_object(version_id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "fk_rdm_records_files_record_id_rdm_records_metadata": {
+          "definition": "FOREIGN KEY (record_id) REFERENCES rdm_records_metadata(id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "pk_rdm_records_files": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_rdm_records_files_object_version_id": {
+          "definition": "CREATE INDEX ix_rdm_records_files_object_version_id ON public.rdm_records_files USING btree (object_version_id)"
+        },
+        "ix_rdm_records_files_record_id": {
+          "definition": "CREATE INDEX ix_rdm_records_files_record_id ON public.rdm_records_files USING btree (record_id)"
+        },
+        "pk_rdm_records_files": {
+          "definition": "CREATE UNIQUE INDEX pk_rdm_records_files ON public.rdm_records_files USING btree (id)"
+        },
+        "uidx_rdm_records_files_record_id_key": {
+          "definition": "CREATE UNIQUE INDEX uidx_rdm_records_files_record_id_key ON public.rdm_records_files USING btree (record_id, key)"
+        }
+      }
+    },
+    "rdm_records_files_version": {
+      "columns": {
+        "created": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "end_transaction_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "key": {
+          "nullable": true,
+          "server_default": null,
+          "type": "text"
+        },
+        "object_version_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "operation_type": {
+          "nullable": false,
+          "server_default": null,
+          "type": "smallint"
+        },
+        "record_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "transaction_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "updated": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "pk_rdm_records_files_version": {
+          "definition": "PRIMARY KEY (id, transaction_id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_rdm_records_files_version_end_transaction_id": {
+          "definition": "CREATE INDEX ix_rdm_records_files_version_end_transaction_id ON public.rdm_records_files_version USING btree (end_transaction_id)"
+        },
+        "ix_rdm_records_files_version_object_version_id": {
+          "definition": "CREATE INDEX ix_rdm_records_files_version_object_version_id ON public.rdm_records_files_version USING btree (object_version_id)"
+        },
+        "ix_rdm_records_files_version_operation_type": {
+          "definition": "CREATE INDEX ix_rdm_records_files_version_operation_type ON public.rdm_records_files_version USING btree (operation_type)"
+        },
+        "ix_rdm_records_files_version_record_id": {
+          "definition": "CREATE INDEX ix_rdm_records_files_version_record_id ON public.rdm_records_files_version USING btree (record_id)"
+        },
+        "ix_rdm_records_files_version_transaction_id": {
+          "definition": "CREATE INDEX ix_rdm_records_files_version_transaction_id ON public.rdm_records_files_version USING btree (transaction_id)"
+        },
+        "pk_rdm_records_files_version": {
+          "definition": "CREATE UNIQUE INDEX pk_rdm_records_files_version ON public.rdm_records_files_version USING btree (id, transaction_id)"
+        }
+      }
+    },
+    "rdm_records_media_files": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "key": {
+          "nullable": false,
+          "server_default": null,
+          "type": "text"
+        },
+        "object_version_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "record_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "fk_rdm_records_media_files_object_version_id_files_object": {
+          "definition": "FOREIGN KEY (object_version_id) REFERENCES files_object(version_id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "fk_rdm_records_media_files_record_id_rdm_records_metadata": {
+          "definition": "FOREIGN KEY (record_id) REFERENCES rdm_records_metadata(id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "pk_rdm_records_media_files": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_rdm_records_media_files_object_version_id": {
+          "definition": "CREATE INDEX ix_rdm_records_media_files_object_version_id ON public.rdm_records_media_files USING btree (object_version_id)"
+        },
+        "ix_rdm_records_media_files_record_id": {
+          "definition": "CREATE INDEX ix_rdm_records_media_files_record_id ON public.rdm_records_media_files USING btree (record_id)"
+        },
+        "pk_rdm_records_media_files": {
+          "definition": "CREATE UNIQUE INDEX pk_rdm_records_media_files ON public.rdm_records_media_files USING btree (id)"
+        },
+        "uidx_rdm_records_media_files_record_id_key": {
+          "definition": "CREATE UNIQUE INDEX uidx_rdm_records_media_files_record_id_key ON public.rdm_records_media_files USING btree (record_id, key)"
+        }
+      }
+    },
+    "rdm_records_media_files_version": {
+      "columns": {
+        "created": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "end_transaction_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "key": {
+          "nullable": true,
+          "server_default": null,
+          "type": "text"
+        },
+        "object_version_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "operation_type": {
+          "nullable": false,
+          "server_default": null,
+          "type": "smallint"
+        },
+        "record_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "transaction_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "updated": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "pk_rdm_records_media_files_version": {
+          "definition": "PRIMARY KEY (id, transaction_id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_rdm_records_media_files_version_end_transaction_id": {
+          "definition": "CREATE INDEX ix_rdm_records_media_files_version_end_transaction_id ON public.rdm_records_media_files_version USING btree (end_transaction_id)"
+        },
+        "ix_rdm_records_media_files_version_object_version_id": {
+          "definition": "CREATE INDEX ix_rdm_records_media_files_version_object_version_id ON public.rdm_records_media_files_version USING btree (object_version_id)"
+        },
+        "ix_rdm_records_media_files_version_operation_type": {
+          "definition": "CREATE INDEX ix_rdm_records_media_files_version_operation_type ON public.rdm_records_media_files_version USING btree (operation_type)"
+        },
+        "ix_rdm_records_media_files_version_record_id": {
+          "definition": "CREATE INDEX ix_rdm_records_media_files_version_record_id ON public.rdm_records_media_files_version USING btree (record_id)"
+        },
+        "ix_rdm_records_media_files_version_transaction_id": {
+          "definition": "CREATE INDEX ix_rdm_records_media_files_version_transaction_id ON public.rdm_records_media_files_version USING btree (transaction_id)"
+        },
+        "pk_rdm_records_media_files_version": {
+          "definition": "CREATE UNIQUE INDEX pk_rdm_records_media_files_version ON public.rdm_records_media_files_version USING btree (id, transaction_id)"
+        }
+      }
+    },
+    "rdm_records_metadata": {
+      "columns": {
+        "bucket_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "deletion_status": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(1)"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "index": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "media_bucket_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "parent_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "fk_rdm_records_metadata_bucket_id_files_bucket": {
+          "definition": "FOREIGN KEY (bucket_id) REFERENCES files_bucket(id)",
+          "type": "foreign_key"
+        },
+        "fk_rdm_records_metadata_media_bucket_id_files_bucket": {
+          "definition": "FOREIGN KEY (media_bucket_id) REFERENCES files_bucket(id)",
+          "type": "foreign_key"
+        },
+        "fk_rdm_records_metadata_parent_id_rdm_parents_metadata": {
+          "definition": "FOREIGN KEY (parent_id) REFERENCES rdm_parents_metadata(id) ON DELETE RESTRICT",
+          "type": "foreign_key"
+        },
+        "pk_rdm_records_metadata": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_rdm_records_metadata_bucket_id": {
+          "definition": "CREATE INDEX ix_rdm_records_metadata_bucket_id ON public.rdm_records_metadata USING btree (bucket_id)"
+        },
+        "ix_rdm_records_metadata_media_bucket_id": {
+          "definition": "CREATE INDEX ix_rdm_records_metadata_media_bucket_id ON public.rdm_records_metadata USING btree (media_bucket_id)"
+        },
+        "pk_rdm_records_metadata": {
+          "definition": "CREATE UNIQUE INDEX pk_rdm_records_metadata ON public.rdm_records_metadata USING btree (id)"
+        }
+      }
+    },
+    "rdm_records_metadata_version": {
+      "columns": {
+        "bucket_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "created": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "deletion_status": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(1)"
+        },
+        "end_transaction_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "index": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "media_bucket_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "operation_type": {
+          "nullable": false,
+          "server_default": null,
+          "type": "smallint"
+        },
+        "parent_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "transaction_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "updated": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "pk_rdm_records_metadata_version": {
+          "definition": "PRIMARY KEY (id, transaction_id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_rdm_records_metadata_version_bucket_id": {
+          "definition": "CREATE INDEX ix_rdm_records_metadata_version_bucket_id ON public.rdm_records_metadata_version USING btree (bucket_id)"
+        },
+        "ix_rdm_records_metadata_version_end_transaction_id": {
+          "definition": "CREATE INDEX ix_rdm_records_metadata_version_end_transaction_id ON public.rdm_records_metadata_version USING btree (end_transaction_id)"
+        },
+        "ix_rdm_records_metadata_version_media_bucket_id": {
+          "definition": "CREATE INDEX ix_rdm_records_metadata_version_media_bucket_id ON public.rdm_records_metadata_version USING btree (media_bucket_id)"
+        },
+        "ix_rdm_records_metadata_version_operation_type": {
+          "definition": "CREATE INDEX ix_rdm_records_metadata_version_operation_type ON public.rdm_records_metadata_version USING btree (operation_type)"
+        },
+        "ix_rdm_records_metadata_version_transaction_id": {
+          "definition": "CREATE INDEX ix_rdm_records_metadata_version_transaction_id ON public.rdm_records_metadata_version USING btree (transaction_id)"
+        },
+        "pk_rdm_records_metadata_version": {
+          "definition": "CREATE UNIQUE INDEX pk_rdm_records_metadata_version ON public.rdm_records_metadata_version USING btree (id, transaction_id)"
+        }
+      }
+    },
+    "rdm_records_quota": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "max_file_size": {
+          "nullable": false,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "notes": {
+          "nullable": false,
+          "server_default": null,
+          "type": "text"
+        },
+        "parent_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "quota_size": {
+          "nullable": false,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "user_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "fk_rdm_records_quota_parent_id_rdm_parents_metadata": {
+          "definition": "FOREIGN KEY (parent_id) REFERENCES rdm_parents_metadata(id) ON DELETE CASCADE",
+          "type": "foreign_key"
+        },
+        "pk_rdm_records_quota": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_rdm_records_quota_parent_id": {
+          "definition": "UNIQUE (parent_id)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "pk_rdm_records_quota": {
+          "definition": "CREATE UNIQUE INDEX pk_rdm_records_quota ON public.rdm_records_quota USING btree (id)"
+        },
+        "uq_rdm_records_quota_parent_id": {
+          "definition": "CREATE UNIQUE INDEX uq_rdm_records_quota_parent_id ON public.rdm_records_quota USING btree (parent_id)"
+        }
+      }
+    },
+    "rdm_records_secret_links": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "description": {
+          "nullable": false,
+          "server_default": null,
+          "type": "text"
+        },
+        "expires_at": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "origin": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "permission_level": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying"
+        },
+        "token": {
+          "nullable": false,
+          "server_default": null,
+          "type": "text"
+        }
+      },
+      "constraints": {
+        "pk_rdm_records_secret_links": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_rdm_records_secret_links_created": {
+          "definition": "CREATE INDEX ix_rdm_records_secret_links_created ON public.rdm_records_secret_links USING btree (created)"
+        },
+        "pk_rdm_records_secret_links": {
+          "definition": "CREATE UNIQUE INDEX pk_rdm_records_secret_links ON public.rdm_records_secret_links USING btree (id)"
+        }
+      }
+    },
+    "rdm_users_quota": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "max_file_size": {
+          "nullable": false,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "notes": {
+          "nullable": false,
+          "server_default": null,
+          "type": "text"
+        },
+        "quota_size": {
+          "nullable": false,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "user_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "fk_rdm_users_quota_user_id_accounts_user": {
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id) ON DELETE CASCADE",
+          "type": "foreign_key"
+        },
+        "pk_rdm_users_quota": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_rdm_users_quota_user_id": {
+          "definition": "UNIQUE (user_id)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "pk_rdm_users_quota": {
+          "definition": "CREATE UNIQUE INDEX pk_rdm_users_quota ON public.rdm_users_quota USING btree (id)"
+        },
+        "uq_rdm_users_quota_user_id": {
+          "definition": "CREATE UNIQUE INDEX uq_rdm_users_quota_user_id ON public.rdm_users_quota USING btree (user_id)"
+        }
+      }
+    },
+    "rdm_versions_state": {
+      "columns": {
+        "latest_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "latest_index": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "next_draft_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "parent_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        }
+      },
+      "constraints": {
+        "fk_rdm_versions_state_latest_id_rdm_records_metadata": {
+          "definition": "FOREIGN KEY (latest_id) REFERENCES rdm_records_metadata(id)",
+          "type": "foreign_key"
+        },
+        "fk_rdm_versions_state_next_draft_id_rdm_drafts_metadata": {
+          "definition": "FOREIGN KEY (next_draft_id) REFERENCES rdm_drafts_metadata(id)",
+          "type": "foreign_key"
+        },
+        "fk_rdm_versions_state_parent_id_rdm_parents_metadata": {
+          "definition": "FOREIGN KEY (parent_id) REFERENCES rdm_parents_metadata(id) ON DELETE CASCADE",
+          "type": "foreign_key"
+        },
+        "pk_rdm_versions_state": {
+          "definition": "PRIMARY KEY (parent_id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_rdm_versions_state": {
+          "definition": "CREATE UNIQUE INDEX pk_rdm_versions_state ON public.rdm_versions_state USING btree (parent_id)"
+        }
+      }
+    },
+    "records_buckets": {
+      "columns": {
+        "bucket_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "record_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        }
+      },
+      "constraints": {
+        "fk_records_buckets_bucket_id_files_bucket": {
+          "definition": "FOREIGN KEY (bucket_id) REFERENCES files_bucket(id)",
+          "type": "foreign_key"
+        },
+        "fk_records_buckets_record_id_records_metadata": {
+          "definition": "FOREIGN KEY (record_id) REFERENCES records_metadata(id)",
+          "type": "foreign_key"
+        },
+        "pk_records_buckets": {
+          "definition": "PRIMARY KEY (record_id, bucket_id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_records_buckets": {
+          "definition": "CREATE UNIQUE INDEX pk_records_buckets ON public.records_buckets USING btree (record_id, bucket_id)"
+        }
+      }
+    },
+    "records_metadata": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "pk_records_metadata": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_records_metadata": {
+          "definition": "CREATE UNIQUE INDEX pk_records_metadata ON public.records_metadata USING btree (id)"
+        }
+      }
+    },
+    "records_metadata_version": {
+      "columns": {
+        "created": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "end_transaction_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "operation_type": {
+          "nullable": false,
+          "server_default": null,
+          "type": "smallint"
+        },
+        "transaction_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "updated": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "pk_records_metadata_version": {
+          "definition": "PRIMARY KEY (id, transaction_id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_records_metadata_version_end_transaction_id": {
+          "definition": "CREATE INDEX ix_records_metadata_version_end_transaction_id ON public.records_metadata_version USING btree (end_transaction_id)"
+        },
+        "ix_records_metadata_version_operation_type": {
+          "definition": "CREATE INDEX ix_records_metadata_version_operation_type ON public.records_metadata_version USING btree (operation_type)"
+        },
+        "ix_records_metadata_version_transaction_id": {
+          "definition": "CREATE INDEX ix_records_metadata_version_transaction_id ON public.records_metadata_version USING btree (transaction_id)"
+        },
+        "pk_records_metadata_version": {
+          "definition": "CREATE UNIQUE INDEX pk_records_metadata_version ON public.records_metadata_version USING btree (id, transaction_id)"
+        }
+      }
+    },
+    "request_events": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "request_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "type": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(1)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "fk_request_events_request_id_request_metadata": {
+          "definition": "FOREIGN KEY (request_id) REFERENCES request_metadata(id) ON DELETE CASCADE",
+          "type": "foreign_key"
+        },
+        "pk_request_events": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_request_events": {
+          "definition": "CREATE UNIQUE INDEX pk_request_events ON public.request_events USING btree (id)"
+        }
+      }
+    },
+    "request_metadata": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "expires_at": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "number": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(50)"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "pk_request_metadata": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_request_metadata_number": {
+          "definition": "CREATE UNIQUE INDEX ix_request_metadata_number ON public.request_metadata USING btree (number)"
+        },
+        "pk_request_metadata": {
+          "definition": "CREATE UNIQUE INDEX pk_request_metadata ON public.request_metadata USING btree (id)"
+        }
+      }
+    },
+    "request_number_seq": {
+      "columns": {
+        "value": {
+          "nullable": false,
+          "server_default": "nextval('request_number_seq_value_seq'::regclass)",
+          "type": "bigint"
+        }
+      },
+      "constraints": {
+        "pk_request_number_seq": {
+          "definition": "PRIMARY KEY (value)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_request_number_seq": {
+          "definition": "CREATE UNIQUE INDEX pk_request_number_seq ON public.request_number_seq USING btree (value)"
+        }
+      }
+    },
+    "subject_metadata": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "pk_subject_metadata": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_subject_metadata": {
+          "definition": "CREATE UNIQUE INDEX pk_subject_metadata ON public.subject_metadata USING btree (id)"
+        }
+      }
+    },
+    "transaction": {
+      "columns": {
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "bigint"
+        },
+        "issued_at": {
+          "nullable": true,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "remote_addr": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(50)"
+        }
+      },
+      "constraints": {
+        "pk_transaction": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_transaction": {
+          "definition": "CREATE UNIQUE INDEX pk_transaction ON public.transaction USING btree (id)"
+        }
+      }
+    },
+    "vocabularies_metadata": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "json": {
+          "nullable": true,
+          "server_default": null,
+          "type": "jsonb"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "version_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "pk_vocabularies_metadata": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_vocabularies_metadata": {
+          "definition": "CREATE UNIQUE INDEX pk_vocabularies_metadata ON public.vocabularies_metadata USING btree (id)"
+        }
+      }
+    },
+    "vocabularies_schemes": {
+      "columns": {
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "name": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "parent_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "uri": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        }
+      },
+      "constraints": {
+        "pk_vocabularies_schemes": {
+          "definition": "PRIMARY KEY (id, parent_id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "pk_vocabularies_schemes": {
+          "definition": "CREATE UNIQUE INDEX pk_vocabularies_schemes ON public.vocabularies_schemes USING btree (id, parent_id)"
+        }
+      }
+    },
+    "vocabularies_types": {
+      "columns": {
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "pid_type": {
+          "nullable": true,
+          "server_default": null,
+          "type": "character varying(255)"
+        }
+      },
+      "constraints": {
+        "pk_vocabularies_types": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        },
+        "uq_vocabularies_types_pid_type": {
+          "definition": "UNIQUE (pid_type)",
+          "type": "unique"
+        }
+      },
+      "indexes": {
+        "pk_vocabularies_types": {
+          "definition": "CREATE UNIQUE INDEX pk_vocabularies_types ON public.vocabularies_types USING btree (id)"
+        },
+        "uq_vocabularies_types_pid_type": {
+          "definition": "CREATE UNIQUE INDEX uq_vocabularies_types_pid_type ON public.vocabularies_types USING btree (pid_type)"
+        }
+      }
+    },
+    "webhooks_events": {
+      "columns": {
+        "created": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "uuid"
+        },
+        "payload": {
+          "nullable": true,
+          "server_default": null,
+          "type": "json"
+        },
+        "payload_headers": {
+          "nullable": true,
+          "server_default": null,
+          "type": "json"
+        },
+        "receiver_id": {
+          "nullable": false,
+          "server_default": null,
+          "type": "character varying(255)"
+        },
+        "response": {
+          "nullable": true,
+          "server_default": null,
+          "type": "json"
+        },
+        "response_code": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        },
+        "response_headers": {
+          "nullable": true,
+          "server_default": null,
+          "type": "json"
+        },
+        "updated": {
+          "nullable": false,
+          "server_default": null,
+          "type": "timestamp without time zone"
+        },
+        "user_id": {
+          "nullable": true,
+          "server_default": null,
+          "type": "integer"
+        }
+      },
+      "constraints": {
+        "fk_webhooks_events_user_id_accounts_user": {
+          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id)",
+          "type": "foreign_key"
+        },
+        "pk_webhooks_events": {
+          "definition": "PRIMARY KEY (id)",
+          "type": "primary_key"
+        }
+      },
+      "indexes": {
+        "ix_webhooks_events_receiver_id": {
+          "definition": "CREATE INDEX ix_webhooks_events_receiver_id ON public.webhooks_events USING btree (receiver_id)"
+        },
+        "pk_webhooks_events": {
+          "definition": "CREATE UNIQUE INDEX pk_webhooks_events ON public.webhooks_events USING btree (id)"
+        }
+      }
+    }
+  }
+}

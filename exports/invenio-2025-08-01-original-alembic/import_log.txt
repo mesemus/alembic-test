@@ -5,33 +5,43 @@ Importing from /Users/m/temp/test-migration/exports/invenio-2025-08-01-original-
 =============================================================================
 
 Dropping and re-creating docker compose services...
- Container tt-db-1 Stopping 
- Container tt-mq-1 Stopping 
- Container tt-pgadmin-1 Stopping 
- Container tt-cache-1 Stopping 
- Container tt-search-1 Stopping 
- Container tt-opensearch-dashboards-1 Stopping 
- Container tt-db-1 Stopped 
- Container tt-db-1 Removing 
- Container tt-search-1 Stopped 
- Container tt-search-1 Removing 
- Container tt-db-1 Removed 
- Container tt-cache-1 Stopped 
- Container tt-cache-1 Removing 
- Container tt-search-1 Removed 
- Container tt-cache-1 Removed 
- Container tt-opensearch-dashboards-1 Stopped 
- Container tt-opensearch-dashboards-1 Removing 
- Container tt-opensearch-dashboards-1 Removed 
- Container tt-mq-1 Stopped 
- Container tt-mq-1 Removing 
- Container tt-mq-1 Removed 
- Container tt-pgadmin-1 Stopped 
- Container tt-pgadmin-1 Removing 
- Container tt-pgadmin-1 Removed 
- Network tt_default Removing 
- Network tt_default Removed 
 Tearing down conflicting docker compose services in t14...
+ Container t14-cache-1 Stopping 
+ Container t14-db-1 Stopping 
+ Container t14-search-1 Stopping 
+ Container t14-pgadmin-1 Stopping 
+ Container t14-flower-1 Stopping 
+ Container t14-opensearch-dashboards-1 Stopping 
+ Container t14-cache-1 Stopped 
+ Container t14-cache-1 Removing 
+ Container t14-cache-1 Removed 
+ Container t14-flower-1 Stopped 
+ Container t14-flower-1 Removing 
+ Container t14-flower-1 Removed 
+ Container t14-mq-1 Stopping 
+ Container t14-search-1 Stopped 
+ Container t14-search-1 Removing 
+ Container t14-search-1 Removed 
+ Container t14-db-1 Stopped 
+ Container t14-db-1 Removing 
+ Container t14-db-1 Removed 
+ Container t14-opensearch-dashboards-1 Stopped 
+ Container t14-opensearch-dashboards-1 Removing 
+ Container t14-opensearch-dashboards-1 Removed 
+ Container t14-pgadmin-1 Stopped 
+ Container t14-pgadmin-1 Removing 
+ Container t14-mq-1 Stopped 
+ Container t14-mq-1 Removing 
+ Container t14-pgadmin-1 Removed 
+ Container t14-mq-1 Removed 
+ Volume t14_search_data Removing 
+ Network t14_default Removing 
+ Volume t14_mq_data Removing 
+ Volume t14_search_data Removed 
+ Volume t14_db_data Removing 
+ Volume t14_db_data Removed 
+ Volume t14_mq_data Removed 
+ Network t14_default Removed 
  Network t14_default Creating 
  Network t14_default Created 
  Volume t14_search_data Creating 
@@ -40,32 +50,32 @@ Tearing down conflicting docker compose services in t14...
  Volume t14_db_data Created 
  Volume t14_mq_data Creating 
  Volume t14_mq_data Created 
- Container t14-search-1 Creating 
+ Container t14-mq-1 Creating 
  Container t14-db-1 Creating 
  Container t14-pgadmin-1 Creating 
- Container t14-mq-1 Creating 
- Container t14-opensearch-dashboards-1 Creating 
  Container t14-cache-1 Creating 
- Container t14-search-1 Created 
+ Container t14-search-1 Creating 
+ Container t14-opensearch-dashboards-1 Creating 
  Container t14-opensearch-dashboards-1 Created 
+ Container t14-search-1 Created 
  Container t14-pgadmin-1 Created 
  Container t14-mq-1 Created 
  Container t14-flower-1 Creating 
  Container t14-cache-1 Created 
  Container t14-db-1 Created 
  Container t14-flower-1 Created 
- Container t14-mq-1 Starting 
- Container t14-opensearch-dashboards-1 Starting 
  Container t14-cache-1 Starting 
  Container t14-search-1 Starting 
- Container t14-db-1 Starting 
+ Container t14-mq-1 Starting 
+ Container t14-opensearch-dashboards-1 Starting 
  Container t14-pgadmin-1 Starting 
- Container t14-opensearch-dashboards-1 Started 
- Container t14-mq-1 Started 
- Container t14-flower-1 Starting 
- Container t14-db-1 Started 
+ Container t14-db-1 Starting 
  Container t14-pgadmin-1 Started 
  Container t14-cache-1 Started 
+ Container t14-mq-1 Started 
+ Container t14-flower-1 Starting 
+ Container t14-opensearch-dashboards-1 Started 
+ Container t14-db-1 Started 
  Container t14-search-1 Started 
  Container t14-flower-1 Started 
 
@@ -792,11 +802,11 @@ GRANT
 ============================================================
 
 Running pre-migration script...
-[2026-07-12 12:37:35,331] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 07:56:53,649] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
-[2026-07-12 12:37:35,545] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
+[2026-07-13 07:56:53,853] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
 Loading config for entry point invenio_app_rdm.config
-[2026-07-12 12:37:35,634] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 07:56:53,941] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 Package invenio-access found, adding its migration head f9843093f686
@@ -820,11 +830,11 @@ Package invenio-github not found, removing head b0eaee37b545
 ============================================================
 
 Running alembic upgrade heads in t14...
-[2026-07-12 12:37:37,495] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 07:56:55,842] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
-[2026-07-12 12:37:37,694] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
+[2026-07-13 07:56:56,046] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
 Loading config for entry point invenio_app_rdm.config
-[2026-07-12 12:37:37,778] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 07:56:56,135] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
@@ -866,4 +876,20 @@ INFO  [alembic.runtime.migration] Running upgrade 1753948224 -> 9732b5f7609a, Al
 INFO  [alembic.runtime.migration] Running upgrade 1753948224 -> 1757597048, Add run_args column to jobs_job table.
 INFO  [alembic.runtime.migration] Running upgrade 1757597048, 9732b5f7609a -> 1773910810, Merge invenio_jobs heads.
 INFO  [alembic.runtime.migration] Running upgrade 1773910810 -> 1764848648, Add notifications column to jobs_job.
+
+============================================================
+  6. Dump the Alembic version table after upgrade
+============================================================
+
+Dumping alembic_version table to /Users/m/temp/test-migration/exports/invenio-2025-08-01-original-alembic/alembic_v14_after_update.txt...
+
+=============================================================
+  7. Check alembic consistency between sources and database
+=============================================================
+
 Checking for outstanding alembic migrations...
+
+============================================================
+  8. Dump the database structure signature
+============================================================
+

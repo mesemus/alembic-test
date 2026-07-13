@@ -334,13 +334,15 @@ def dump_database(output_file_name: Path) -> None:
             check=True,
         )
 
-def dump_alembic_version_table(output_file_name: Path) -> None:
+def dump_alembic_version_table(
+    output_file_name: Path, *, user: str = "tt", password: str = "tt", database: str = "tt"
+) -> None:
     click.secho(f"Dumping alembic_version table to {output_file_name}...", fg="green")
     env = dict(os.environ)
-    env["PGPASSWORD"] = "tt"
+    env["PGPASSWORD"] = password
     with output_file_name.open("w") as f:
         subprocess.run(
-            ["psql", "-h", "localhost", "-p", "5432", "-U", "tt", "-d", "tt", "-t",
+            ["psql", "-h", "localhost", "-p", "5432", "-U", user, "-d", database, "-t",
              "-c", "SELECT version_num FROM alembic_version ORDER BY version_num"],
             env=env,
             stdout=f,
@@ -405,13 +407,7 @@ def parse_alembic_diff_count(stdout: str) -> int:
         raise click.ClickException(f"Could not determine alembic diff count from output:\n{stdout}")
     return int(match.group(1))
 
-def report_alembic_diff(result: subprocess.CompletedProcess, error_message: str) -> None:
-    if parse_alembic_diff_count(result.stdout) > 0:
-        click.secho("Outstanding alembic migrations found:", fg="red")
-        click.secho(result.stdout, fg="red")
-        raise click.ClickException(error_message)
-
-def check_for_outstanding_alembic_migrations() -> None:
+def check_for_outstanding_alembic_migrations(output_path: Path | None = None) -> int:
     click.secho("Checking for outstanding alembic migrations...", fg="green")
 
     with tempfile.NamedTemporaryFile("w", suffix=".py", delete=True) as f:
@@ -428,7 +424,17 @@ def check_for_outstanding_alembic_migrations() -> None:
             check=True,
         )
 
-    report_alembic_diff(result, "Outstanding alembic migrations found after import.")
+    if output_path is not None:
+        output_path.write_text(result.stdout)
+
+    diff_count = parse_alembic_diff_count(result.stdout)
+    if diff_count > 0:
+        click.secho(
+            f"{diff_count} outstanding alembic migration(s) found after import (not failing the import):",
+            fg="yellow",
+        )
+        click.secho(result.stdout, fg="yellow")
+    return diff_count
 
 def check_alembic_consistency(output_dir: Path) -> int:
     """Checks alembic metadata consistency. Returns the number of differences found."""

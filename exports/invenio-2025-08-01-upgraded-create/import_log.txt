@@ -7,20 +7,20 @@ Importing from /Users/m/temp/test-migration/exports/invenio-2025-08-01-upgraded-
 Dropping and re-creating docker compose services...
 Tearing down conflicting docker compose services in t14...
  Container t14-db-1 Stopping 
- Container t14-flower-1 Stopping 
- Container t14-pgadmin-1 Stopping 
- Container t14-opensearch-dashboards-1 Stopping 
- Container t14-cache-1 Stopping 
  Container t14-search-1 Stopping 
+ Container t14-pgadmin-1 Stopping 
+ Container t14-cache-1 Stopping 
+ Container t14-opensearch-dashboards-1 Stopping 
+ Container t14-flower-1 Stopping 
  Container t14-flower-1 Stopped 
  Container t14-flower-1 Removing 
  Container t14-flower-1 Removed 
  Container t14-mq-1 Stopping 
  Container t14-cache-1 Stopped 
  Container t14-cache-1 Removing 
+ Container t14-cache-1 Removed 
  Container t14-search-1 Stopped 
  Container t14-search-1 Removing 
- Container t14-cache-1 Removed 
  Container t14-search-1 Removed 
  Container t14-db-1 Stopped 
  Container t14-db-1 Removing 
@@ -28,55 +28,55 @@ Tearing down conflicting docker compose services in t14...
  Container t14-opensearch-dashboards-1 Stopped 
  Container t14-opensearch-dashboards-1 Removing 
  Container t14-opensearch-dashboards-1 Removed 
- Container t14-pgadmin-1 Stopped 
- Container t14-pgadmin-1 Removing 
- Container t14-pgadmin-1 Removed 
  Container t14-mq-1 Stopped 
  Container t14-mq-1 Removing 
  Container t14-mq-1 Removed 
- Volume t14_db_data Removing 
+ Container t14-pgadmin-1 Stopped 
+ Container t14-pgadmin-1 Removing 
+ Container t14-pgadmin-1 Removed 
  Volume t14_mq_data Removing 
- Volume t14_search_data Removing 
  Network t14_default Removing 
- Volume t14_db_data Removed 
+ Volume t14_search_data Removing 
+ Volume t14_db_data Removing 
  Volume t14_mq_data Removed 
  Volume t14_search_data Removed 
+ Volume t14_db_data Removed 
  Network t14_default Removed 
  Network t14_default Creating 
  Network t14_default Created 
+ Volume t14_db_data Creating 
+ Volume t14_db_data Created 
  Volume t14_mq_data Creating 
  Volume t14_mq_data Created 
  Volume t14_search_data Creating 
  Volume t14_search_data Created 
- Volume t14_db_data Creating 
- Volume t14_db_data Created 
- Container t14-pgadmin-1 Creating 
- Container t14-mq-1 Creating 
  Container t14-db-1 Creating 
  Container t14-search-1 Creating 
+ Container t14-mq-1 Creating 
+ Container t14-pgadmin-1 Creating 
  Container t14-opensearch-dashboards-1 Creating 
  Container t14-cache-1 Creating 
  Container t14-opensearch-dashboards-1 Created 
  Container t14-search-1 Created 
+ Container t14-pgadmin-1 Created 
  Container t14-mq-1 Created 
  Container t14-flower-1 Creating 
- Container t14-pgadmin-1 Created 
- Container t14-db-1 Created 
  Container t14-cache-1 Created 
+ Container t14-db-1 Created 
  Container t14-flower-1 Created 
- Container t14-db-1 Starting 
+ Container t14-pgadmin-1 Starting 
  Container t14-cache-1 Starting 
  Container t14-mq-1 Starting 
- Container t14-pgadmin-1 Starting 
- Container t14-search-1 Starting 
  Container t14-opensearch-dashboards-1 Starting 
- Container t14-cache-1 Started 
+ Container t14-db-1 Starting 
+ Container t14-search-1 Starting 
  Container t14-opensearch-dashboards-1 Started 
- Container t14-search-1 Started 
  Container t14-db-1 Started 
+ Container t14-cache-1 Started 
+ Container t14-pgadmin-1 Started 
  Container t14-mq-1 Started 
  Container t14-flower-1 Starting 
- Container t14-pgadmin-1 Started 
+ Container t14-search-1 Started 
  Container t14-flower-1 Started 
 
 ==================================================================================================================
@@ -802,11 +802,11 @@ GRANT
 ============================================================
 
 Running pre-migration script...
-[2026-07-12 12:38:44,853] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 07:58:06,551] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
-[2026-07-12 12:38:45,050] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
+[2026-07-13 07:58:06,750] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
 Loading config for entry point invenio_app_rdm.config
-[2026-07-12 12:38:45,135] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 07:58:06,835] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 Package invenio-access found, adding its migration head f9843093f686
@@ -830,11 +830,11 @@ Package invenio-github not found, removing head b0eaee37b545
 ============================================================
 
 Running alembic upgrade heads in t14...
-[2026-07-12 12:38:46,864] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 07:58:08,558] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
-[2026-07-12 12:38:47,061] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
+[2026-07-13 07:58:08,755] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
 Loading config for entry point invenio_app_rdm.config
-[2026-07-12 12:38:47,147] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 07:58:08,839] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
@@ -858,168 +858,54 @@ INFO  [alembic.runtime.migration] Running upgrade af2457652217 -> d00af88aac94, 
 INFO  [alembic.runtime.migration] Running upgrade 72b37bb4119c -> c3feb26c7041, Alter datetime columns to utc aware datetime columns.
 INFO  [alembic.runtime.migration] Running upgrade c3feb26c7041 -> dfbc96c5211f, Add group notification preference to community members.
 INFO  [alembic.runtime.migration] Running upgrade dfbc96c5211f -> 1777209602, Removed index by file id, added indices by community and community + file key.
-Traceback (most recent call last):
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
-    self.dialect.do_execute(
-    ~~~~~~~~~~~~~~~~~~~~~~~^
-        cursor, str_statement, effective_parameters, context
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
-    cursor.execute(statement, parameters)
-    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-psycopg2.errors.UndefinedObject: index "uidx_communities_files_id_key" does not exist
+INFO  [alembic.runtime.migration] Running upgrade 6ec5ce377ca3 -> 23e196599f9f, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 5d25c1981985 -> f9b1e3f7d3b1, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade e172c837b036 -> 08e4a71525b6, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 1743073720 -> 42fa8d3bbc0c, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade aaa265b0afa6 -> 1758275763, Extra Data JSONB.
+INFO  [alembic.runtime.migration] Running upgrade 1758275763 -> 7def990b852e, Add expires and refresh_token to remote token.
+INFO  [alembic.runtime.migration] Running upgrade 7def990b852e -> edf0c0907f40, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 428b919be0ea -> 66db9c49c699, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 1737449793 -> 08a5708005b7, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 1746626978 -> 912251a56a49, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 912251a56a49, a3957490361d -> 1777274324, Merge PIDRelations tables removal to single head.
+INFO  [alembic.runtime.migration] Running upgrade 1777274324 -> 1777278349, Column defaults and files indices.
+INFO  [alembic.runtime.migration] Running upgrade 1777278349 -> 1780576627, Create record_id index in rdm_parents_community.
+INFO  [alembic.runtime.migration] Running upgrade 1753948224 -> 9732b5f7609a, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 1753948224 -> 1757597048, Add run_args column to jobs_job table.
+INFO  [alembic.runtime.migration] Running upgrade 1757597048, 9732b5f7609a -> 1773910810, Merge invenio_jobs heads.
+INFO  [alembic.runtime.migration] Running upgrade 1773910810 -> 1764848648, Add notifications column to jobs_job.
+
+============================================================
+  6. Dump the Alembic version table after upgrade
+============================================================
+
+Dumping alembic_version table to /Users/m/temp/test-migration/exports/invenio-2025-08-01-upgraded-create/alembic_v14_after_update.txt...
+
+=============================================================
+  7. Check alembic consistency between sources and database
+=============================================================
+
+Checking for outstanding alembic migrations...
+4 outstanding alembic migration(s) found after import (not failing the import):
+ALEMBIC_DIFF_COUNT:4
+- [('modify_default',
+    None,
+    'oaiserver_set',
+    'system_created',
+    {'existing_comment': None, 'existing_nullable': False, 'existing_type': BOOLEAN()},
+    None,
+    DefaultClause(BindParameter('%(4565291360 param)s', False, type_=Boolean()), for_update=False))]
+- ('add_column',
+   None,
+   'transaction',
+   Column('user_id', Integer(), ForeignKey('accounts_user.id'), table=<transaction>))
+- ('add_index', Index('ix_transaction_user_id', Column('user_id', Integer(), table=<transaction>)))
+- ('add_fk',
+   ForeignKeyConstraint(<sqlalchemy.sql.base.ReadOnlyColumnCollection object at 0x115093010>, None, name='fk_transaction_user_id_accounts_user', table=Table('transaction', MetaData(), Column('user_id', NullType(), ForeignKey('accounts_user.id'), table=<transaction>), schema=None)))
 
 
-The above exception was the direct cause of the following exception:
+============================================================
+  8. Dump the database structure signature
+============================================================
 
-Traceback (most recent call last):
-  File "/Users/m/temp/test-migration/t14/.venv/bin/invenio", line 10, in <module>
-    sys.exit(cli())
-             ~~~^^
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/click/core.py", line 1569, in __call__
-    return self.main(*args, **kwargs)
-           ~~~~~~~~~^^^^^^^^^^^^^^^^^
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/click/core.py", line 1490, in main
-    rv = self.invoke(ctx)
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/click/core.py", line 1970, in invoke
-    return _process_result(sub_ctx.command.invoke(sub_ctx))
-                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/click/core.py", line 1970, in invoke
-    return _process_result(sub_ctx.command.invoke(sub_ctx))
-                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/click/core.py", line 1353, in invoke
-    return ctx.invoke(self.callback, **ctx.params)
-           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/click/core.py", line 907, in invoke
-    return callback(*args, **kwargs)
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/click/decorators.py", line 46, in new_func
-    return f(get_current_context().obj, *args, **kwargs)
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/flask_alembic/cli.py", line 103, in upgrade
-    alembic.upgrade(target)
-    ~~~~~~~~~~~~~~~^^^^^^^^
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/flask_alembic/extension.py", line 576, in upgrade
-    self.run_migrations(do_upgrade)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/invenio_db/ext.py", line 80, in run_migrations
-    super().run_migrations(fn, **kwargs)
-    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/flask_alembic/extension.py", line 443, in run_migrations
-    context.run_migrations(**kwargs)
-    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/alembic/runtime/migration.py", line 626, in run_migrations
-    step.migration_fn(**kw)
-    ~~~~~~~~~~~~~~~~~^^^^^^
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/invenio_communities/alembic/1777209602_removed_index_by_file_id_added_indices_.py", line 23, in upgrade
-    op.drop_index(op.f("uidx_communities_files_id_key"), table_name="communities_files")
-    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 8, in drop_index
-  File "<string>", line 3, in drop_index
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/alembic/operations/ops.py", line 1141, in drop_index
-    return operations.invoke(op)
-           ~~~~~~~~~~~~~~~~~^^^^
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/alembic/operations/base.py", line 452, in invoke
-    return fn(self, operation)
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/alembic/operations/toimpl.py", line 126, in drop_index
-    operations.impl.drop_index(
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
-        operation.to_index(operations.migration_context),
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        **kw,
-        ^^^^^
-    )
-    ^
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/alembic/ddl/impl.py", line 483, in drop_index
-    self._exec(schema.DropIndex(index, **kw))
-    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/alembic/ddl/impl.py", line 256, in _exec
-    return conn.execute(construct, params)
-           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1421, in execute
-    return meth(
-        self,
-        distilled_parameters,
-        execution_options or NO_OPTIONS,
-    )
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/sql/ddl.py", line 188, in _execute_on_connection
-    return connection._execute_ddl(
-           ~~~~~~~~~~~~~~~~~~~~~~~^
-        self, distilled_params, execution_options
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1532, in _execute_ddl
-    ret = self._execute_context(
-        dialect,
-    ...<4 lines>...
-        compiled,
-    )
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1848, in _execute_context
-    return self._exec_single_context(
-           ~~~~~~~~~~~~~~~~~~~~~~~~~^
-        dialect, context, statement, parameters
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1988, in _exec_single_context
-    self._handle_dbapi_exception(
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
-        e, str_statement, effective_parameters, cursor, context
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 2365, in _handle_dbapi_exception
-    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
-    self.dialect.do_execute(
-    ~~~~~~~~~~~~~~~~~~~~~~~^
-        cursor, str_statement, effective_parameters, context
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "/Users/m/temp/test-migration/t14/.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
-    cursor.execute(statement, parameters)
-    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedObject) index "uidx_communities_files_id_key" does not exist
-
-[SQL: 
-DROP INDEX uidx_communities_files_id_key]
-(Background on this error at: https://sqlalche.me/e/20/f405)
-Traceback (most recent call last):
-  File "/Users/m/temp/test-migration/.venv/bin/alembic-test", line 10, in <module>
-    sys.exit(cli())
-             ~~~^^
-  File "/Users/m/temp/test-migration/.venv/lib/python3.14/site-packages/click/core.py", line 1569, in __call__
-    return self.main(*args, **kwargs)
-           ~~~~~~~~~^^^^^^^^^^^^^^^^^
-  File "/Users/m/temp/test-migration/.venv/lib/python3.14/site-packages/click/core.py", line 1490, in main
-    rv = self.invoke(ctx)
-  File "/Users/m/temp/test-migration/.venv/lib/python3.14/site-packages/click/core.py", line 1970, in invoke
-    return _process_result(sub_ctx.command.invoke(sub_ctx))
-                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File "/Users/m/temp/test-migration/.venv/lib/python3.14/site-packages/click/core.py", line 1970, in invoke
-    return _process_result(sub_ctx.command.invoke(sub_ctx))
-                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File "/Users/m/temp/test-migration/.venv/lib/python3.14/site-packages/click/core.py", line 1353, in invoke
-    return ctx.invoke(self.callback, **ctx.params)
-           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/m/temp/test-migration/.venv/lib/python3.14/site-packages/click/core.py", line 907, in invoke
-    return callback(*args, **kwargs)
-  File "/Users/m/temp/test-migration/src/alembic_test/import_db.py", line 34, in single_import
-    run_upgrade_heads_in_t14()
-    ~~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/Users/m/temp/test-migration/src/alembic_test/shared.py", line 386, in run_upgrade_heads_in_t14
-    subprocess.run(
-    ~~~~~~~~~~~~~~^
-        [str(t14_repository_dir / ".venv" / "bin" / "invenio"), "alembic", "upgrade", "heads"],
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<2 lines>...
-        check=True,
-        ^^^^^^^^^^^
-    )
-    ^
-  File "/Users/m/.local/share/uv/python/cpython-3.14.4-macos-aarch64-none/lib/python3.14/subprocess.py", line 578, in run
-    raise CalledProcessError(retcode, process.args,
-                             output=stdout, stderr=stderr)
-subprocess.CalledProcessError: Command '['/Users/m/temp/test-migration/t14/.venv/bin/invenio', 'alembic', 'upgrade', 'heads']' returned non-zero exit status 1.

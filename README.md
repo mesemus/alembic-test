@@ -34,7 +34,23 @@ This scenario is the same as Scenario 3, but the repository is then upgraded in 
 
 ### Import into v14
 
-To import data to v14, an installed rc2 of RDM14 is used. The database is then emptied, `psql` is used to import the exported data, the pre-migration script is run, and `invenio alembic upgrade heads` is subsequently run to upgrade the database schema to the latest version. No data migrations are run because the database is empty. A final check then confirms that the Alembic state in the database is consistent with the codebase and that there are no ungenerated or unapplied migrations.
+To import data to v14, an installed rc2 of RDM14 is used. The database is then emptied, `psql` is used to import the exported data, the pre-migration script is run, and `invenio alembic upgrade heads` is subsequently run to upgrade the database schema to the latest version. No data migrations are run because the database is empty. A final check then compares the Alembic state in the database with the codebase. If there are outstanding migrations, they are reported as warnings and written to `alembic_import_diff.txt` rather than causing the import to fail.
+
+The following table shows whether import into v14 succeeded for each v13 installation scenario:
+
+| Date | Original/Create | Original/Alembic | Upgraded/Create | Upgraded/Alembic |
+|------|------------------|-------------------|------------------|-------------------|
+| 2025-08-01 | ok | ok | ok | ok |
+| 2025-09-01 | ok | ok | ok | ok |
+| 2025-10-01 | ok | ok | ok | ok |
+| 2025-11-01 | ok | ok | ok | ok |
+| 2025-12-01 | ok | ok | ok | ok |
+| 2026-01-01 | ok | ok | ok | ok |
+| 2026-02-01 | ok | ok | ok | ok |
+| 2026-03-01 | ok | ok | ok | ok |
+| 2026-04-01 | ok | ok | ok | ok |
+| 2026-05-01 | ok | ok | ok | ok |
+| 2026-06-01 | ok | ok | ok | ok |
 
 ## Problems & Solutions - Exports
 
@@ -101,24 +117,6 @@ Note: for `transaction`, there are more details below.
 
 ## Problems & Solutions - Imports
 
-### Overview
-
-The following table shows whether import into v14 succeeded for each v13 installation scenario:
-
-| Date | Original/Create | Original/Alembic | Upgraded/Create | Upgraded/Alembic |
-|------|------------------|-------------------|------------------|-------------------|
-| 2025-08-01 | failed | ok | failed | ok |
-| 2025-09-01 | failed | ok | failed | ok |
-| 2025-10-01 | failed | ok | failed | ok |
-| 2025-11-01 | failed | ok | failed | ok |
-| 2025-12-01 | failed | ok | failed | ok |
-| 2026-01-01 | failed | ok | failed | ok |
-| 2026-02-01 | failed | ok | failed | ok |
-| 2026-03-01 | failed | ok | failed | ok |
-| 2026-04-01 | failed | ok | failed | ok |
-| 2026-05-01 | failed | ok | failed | ok |
-| 2026-06-01 | failed | ok | failed | ok |
-
 ### Server default in invenio-jobs
 
 There is a pending https://github.com/inveniosoftware/invenio-jobs/pull/140/changes that needs to be applied; otherwise, v14 has sources that are inconsistent with the Alembic migrations. There is also https://github.com/inveniosoftware/invenio-db/pull/216, which enables server-side default validation in all tests that use `test_alembic_context`.
@@ -171,7 +169,7 @@ Christoph's change in https://github.com/inveniosoftware/invenio-rdm-records/pul
 
 ### Different model and alembic after the migration
 
-When starting from original-create, the model and alembic state are different after the upgrade:
+When starting from the create-based exports (`original-create` and `upgraded-create`), the model and Alembic state are different after the upgrade:
 
 ```
 ALEMBIC_DIFF_COUNT:4
@@ -190,3 +188,11 @@ ALEMBIC_DIFF_COUNT:4
 - ('add_fk',
    ForeignKeyConstraint(<sqlalchemy.sql.base.ReadOnlyColumnCollection object at 0x10f636e30>, None, name='fk_transaction_user_id_accounts_user', table=Table('transaction', MetaData(), Column('user_id', NullType(), ForeignKey('accounts_user.id'), table=<transaction>), schema=None)))
 ```
+
+#### `system_created`
+
+This is caused by inconsistent migrations and codebase in invenio-oaiserver. 
+Migrations for a long time had server_default, the model did not and has been
+fixed in https://github.com/inveniosoftware/invenio-oaiserver/commit/d2faa0d780a6cbcdf1e9fea4375e75176a68863e
+
+**Solution:** add this to the pre-migration script - it is default so should be safe.

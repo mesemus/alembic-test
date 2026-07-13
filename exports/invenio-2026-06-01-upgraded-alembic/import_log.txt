@@ -1,4 +1,897 @@
-Traceback (most recent call last):
-  File "/private/tmp/altest/.venv/bin/alembic-test", line 4, in <module>
-    from alembic_test import cli
-ModuleNotFoundError: No module named 'alembic_test'
+Importing from /Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic
+
+=============================================================================
+  1-2. Remove any running containers (tt or t14) and run the compose in t14
+=============================================================================
+
+Dropping and re-creating docker compose services...
+Tearing down conflicting docker compose services in t14...
+ Container t14-flower-1 Stopping 
+ Container t14-pgadmin-1 Stopping 
+ Container t14-cache-1 Stopping 
+ Container t14-opensearch-dashboards-1 Stopping 
+ Container t14-search-1 Stopping 
+ Container t14-db-1 Stopping 
+ Container t14-cache-1 Stopped 
+ Container t14-cache-1 Removing 
+ Container t14-cache-1 Removed 
+ Container t14-flower-1 Stopped 
+ Container t14-flower-1 Removing 
+ Container t14-flower-1 Removed 
+ Container t14-mq-1 Stopping 
+ Container t14-search-1 Stopped 
+ Container t14-search-1 Removing 
+ Container t14-search-1 Removed 
+ Container t14-db-1 Stopped 
+ Container t14-db-1 Removing 
+ Container t14-db-1 Removed 
+ Container t14-opensearch-dashboards-1 Stopped 
+ Container t14-opensearch-dashboards-1 Removing 
+ Container t14-opensearch-dashboards-1 Removed 
+ Container t14-pgadmin-1 Stopped 
+ Container t14-pgadmin-1 Removing 
+ Container t14-pgadmin-1 Removed 
+ Container t14-mq-1 Stopped 
+ Container t14-mq-1 Removing 
+ Container t14-mq-1 Removed 
+ Volume t14_mq_data Removing 
+ Volume t14_db_data Removing 
+ Volume t14_search_data Removing 
+ Network t14_default Removing 
+ Volume t14_mq_data Removed 
+ Volume t14_db_data Removed 
+ Volume t14_search_data Removed 
+ Network t14_default Removed 
+ Network t14_default Creating 
+ Network t14_default Created 
+ Volume t14_search_data Creating 
+ Volume t14_search_data Created 
+ Volume t14_db_data Creating 
+ Volume t14_db_data Created 
+ Volume t14_mq_data Creating 
+ Volume t14_mq_data Created 
+ Container t14-db-1 Creating 
+ Container t14-search-1 Creating 
+ Container t14-pgadmin-1 Creating 
+ Container t14-cache-1 Creating 
+ Container t14-opensearch-dashboards-1 Creating 
+ Container t14-mq-1 Creating 
+ Container t14-opensearch-dashboards-1 Created 
+ Container t14-search-1 Created 
+ Container t14-pgadmin-1 Created 
+ Container t14-mq-1 Created 
+ Container t14-flower-1 Creating 
+ Container t14-db-1 Created 
+ Container t14-cache-1 Created 
+ Container t14-flower-1 Created 
+ Container t14-opensearch-dashboards-1 Starting 
+ Container t14-pgadmin-1 Starting 
+ Container t14-db-1 Starting 
+ Container t14-search-1 Starting 
+ Container t14-mq-1 Starting 
+ Container t14-cache-1 Starting 
+ Container t14-cache-1 Started 
+ Container t14-search-1 Started 
+ Container t14-opensearch-dashboards-1 Started 
+ Container t14-mq-1 Started 
+ Container t14-flower-1 Starting 
+ Container t14-db-1 Started 
+ Container t14-pgadmin-1 Started 
+ Container t14-flower-1 Started 
+
+===================================================================================================================
+  3. Import the database from /Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic using psql
+===================================================================================================================
+
+Importing database from /Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql...
+SET
+SET
+SET
+SET
+SET
+SET
+ set_config 
+------------
+ 
+(1 row)
+
+SET
+SET
+SET
+SET
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:29: ERROR:  role "tt" does not exist
+SET
+SET
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:48: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:63: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:85: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:100: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:122: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:137: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:156: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:171: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:193: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:208: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:241: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:256: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:280: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:295: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:327: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:342: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:365: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:385: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:400: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:412: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:428: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:439: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:457: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:473: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:492: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:507: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:532: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:554: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:575: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:590: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:614: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:629: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:658: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:673: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:688: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:713: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:735: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:753: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:773: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:786: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:807: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:823: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:838: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:864: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:879: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:897: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:910: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:926: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:946: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:963: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:982: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1005: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1022: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1040: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1055: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1082: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1102: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1117: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1140: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1155: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1178: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1197: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1212: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1241: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1255: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1270: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1294: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1313: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1328: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1346: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1360: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1381: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1399: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1417: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1438: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1451: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1466: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1485: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1503: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1524: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1542: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1563: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1583: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1606: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1624: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1641: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1658: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1672: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1684: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1699: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1717: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1734: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1751: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1762: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1776: ERROR:  role "tt" does not exist
+ALTER SEQUENCE
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1798: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1812: ERROR:  role "tt" does not exist
+CREATE SEQUENCE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1826: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1841: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1855: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1867: ERROR:  role "tt" does not exist
+CREATE TABLE
+psql:/Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/dump_v13.sql:1887: ERROR:  role "tt" does not exist
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 18
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+REVOKE
+GRANT
+
+============================================================
+  4. Run the pre-migration script
+============================================================
+
+Running pre-migration script...
+[2026-07-13 08:13:53,287] DEBUG in ext: Flask-DebugToolbar extension not installed.
+Flask-DebugToolbar extension not installed.
+[2026-07-13 08:13:53,495] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
+Loading config for entry point invenio_app_rdm.config
+[2026-07-13 08:13:53,585] DEBUG in ext: Flask-DebugToolbar extension not installed.
+Flask-DebugToolbar extension not installed.
+Flask-DebugToolbar extension not installed.
+Package invenio-access found, adding its migration head f9843093f686
+Package invenio-webhooks not found, removing table webhooks_events
+Package invenio-webhooks not found, skipping head a095bd179f5c
+Package invenio-github not found, removing table github_releases
+Package invenio-github not found, removing table github_repositories
+Package invenio-github not found, removing head b0eaee37b545
+
+    v13 -> v14 database cleanup completed successfully.
+
+    Please run:
+
+        invenio alembic upgrade heads
+
+    to finish the database structure migration process. Then continue with the data migration script.
+    
+
+============================================================
+  5. Run the migrations
+============================================================
+
+Running alembic upgrade heads in t14...
+[2026-07-13 08:13:55,486] DEBUG in ext: Flask-DebugToolbar extension not installed.
+Flask-DebugToolbar extension not installed.
+[2026-07-13 08:13:55,692] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
+Loading config for entry point invenio_app_rdm.config
+[2026-07-13 08:13:55,784] DEBUG in ext: Flask-DebugToolbar extension not installed.
+Flask-DebugToolbar extension not installed.
+Flask-DebugToolbar extension not installed.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 1f896f6990b8 -> 1753948224, Add subtasks columns to jobs_run.
+INFO  [alembic.runtime.migration] Running upgrade 425b691f768b -> d2f434c0ac92, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade d2f434c0ac92 -> 3c1b8d0e7f52, Drop community FK and rename community_id to namespace_id in collection tree.
+INFO  [alembic.runtime.migration] Running upgrade 3c1b8d0e7f52 -> 1777139066, Make columns non-nullable.
+INFO  [alembic.runtime.migration] Running upgrade 1742549302 -> c39b06b59667, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade c39b06b59667 -> 1773672705, Allow empty community id.
+INFO  [alembic.runtime.migration] Running upgrade 1773672705 -> 1777225247, Severity and run status choice types migration.
+INFO  [alembic.runtime.migration] Running upgrade 5e02314da32e -> 3bfaeb3d8eff, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 4e57407b8e4a -> 3d7f57a61d67, Change expires_at type to utc aware datetime.
+INFO  [alembic.runtime.migration] Running upgrade 1ba76da94103 -> 4a5d5b4d4c2f, Create bucket id index.
+INFO  [alembic.runtime.migration] Running upgrade a14fa442680f -> 1759321170, Add index to `request_events.request_id` FK column.
+INFO  [alembic.runtime.migration] Running upgrade 1759321170 -> 1763728177, Create request files table.
+INFO  [alembic.runtime.migration] Running upgrade 1763728177 -> 74b23178bfbe, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 74b23178bfbe -> 3ca07f2ee12b, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 999c62899c20 -> 734dbec0f3f8, Create pidstore tables.
+INFO  [alembic.runtime.migration] Running upgrade af2457652217 -> d00af88aac94, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 72b37bb4119c -> c3feb26c7041, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade c3feb26c7041 -> dfbc96c5211f, Add group notification preference to community members.
+INFO  [alembic.runtime.migration] Running upgrade dfbc96c5211f -> 1777209602, Removed index by file id, added indices by community and community + file key.
+INFO  [alembic.runtime.migration] Running upgrade 6ec5ce377ca3 -> 23e196599f9f, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 5d25c1981985 -> f9b1e3f7d3b1, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade e172c837b036 -> 08e4a71525b6, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 1743073720 -> 42fa8d3bbc0c, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade aaa265b0afa6 -> 1758275763, Extra Data JSONB.
+INFO  [alembic.runtime.migration] Running upgrade 1758275763 -> 7def990b852e, Add expires and refresh_token to remote token.
+INFO  [alembic.runtime.migration] Running upgrade 7def990b852e -> edf0c0907f40, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 428b919be0ea -> 66db9c49c699, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 1737449793 -> 08a5708005b7, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 1746626978 -> 912251a56a49, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 912251a56a49, a3957490361d -> 1777274324, Merge PIDRelations tables removal to single head.
+INFO  [alembic.runtime.migration] Running upgrade 1777274324 -> 1777278349, Column defaults and files indices.
+INFO  [alembic.runtime.migration] Running upgrade 1777278349 -> 1780576627, Create record_id index in rdm_parents_community.
+INFO  [alembic.runtime.migration] Running upgrade 1753948224 -> 9732b5f7609a, Alter datetime columns to utc aware datetime columns.
+INFO  [alembic.runtime.migration] Running upgrade 1753948224 -> 1757597048, Add run_args column to jobs_job table.
+INFO  [alembic.runtime.migration] Running upgrade 1757597048, 9732b5f7609a -> 1773910810, Merge invenio_jobs heads.
+INFO  [alembic.runtime.migration] Running upgrade 1773910810 -> 1764848648, Add notifications column to jobs_job.
+
+============================================================
+  6. Dump the Alembic version table after upgrade
+============================================================
+
+Dumping alembic_version table to /Users/m/temp/test-migration/exports/invenio-2026-06-01-upgraded-alembic/alembic_v14_after_update.txt...
+
+=============================================================
+  7. Check alembic consistency between sources and database
+=============================================================
+
+Checking for outstanding alembic migrations...
+
+============================================================
+  8. Dump the database structure signature
+============================================================
+

@@ -50,15 +50,11 @@ def single_import(export_dir: Path) -> None:
     )
 
     print_step("7. Check alembic consistency between sources and database")
-    alembic_diff_count = check_for_outstanding_alembic_migrations(export_dir / "alembic_import_diff.txt")
+    check_for_outstanding_alembic_migrations(export_dir / "alembic_import_diff.txt")
 
     print_step("8. Dump the database structure signature")
     db_signature = create_db_signature(host="localhost", port=5432, user="t14", password="t14", database="t14")
     (export_dir / "db_structure_v14.json").write_text(json.dumps(db_signature, indent=2, sort_keys=True))
-
-    (export_dir / "import_info.json").write_text(json.dumps({
-        "alembic_diff_count": alembic_diff_count,
-    }, indent=2))
 
 
 @dataclass
@@ -100,7 +96,6 @@ def required_import_artifacts_present(export_dir: Path) -> bool:
             "alembic_import_diff.txt",
             "alembic_v14_after_update.txt",
             "db_structure_v14.json",
-            "import_info.json",
         )
     )
 

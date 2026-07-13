@@ -5,11 +5,11 @@ ALEMBIC_DIFF_COUNT:4
     'system_created',
     {'existing_comment': None, 'existing_nullable': False, 'existing_type': BOOLEAN()},
     None,
-    DefaultClause(BindParameter('%(4528509280 param)s', False, type_=Boolean()), for_update=False))]
+    DefaultClause(BindParameter('%(4538880352 param)s', False, type_=Boolean()), for_update=False))]
 - ('add_column',
    None,
    'transaction',
    Column('user_id', Integer(), ForeignKey('accounts_user.id'), table=<transaction>))
 - ('add_index', Index('ix_transaction_user_id', Column('user_id', Integer(), table=<transaction>)))
 - ('add_fk',
-   ForeignKeyConstraint(<sqlalchemy.sql.base.ReadOnlyColumnCollection object at 0x112c7d8f0>, None, name='fk_transaction_user_id_accounts_user', table=Table('transaction', MetaData(), Column('user_id', NullType(), ForeignKey('accounts_user.id'), table=<transaction>), schema=None)))
+   ForeignKeyConstraint(<sqlalchemy.sql.base.ReadOnlyColumnCollection object at 0x11468bce0>, None, name='fk_transaction_user_id_accounts_user', table=Table('transaction', MetaData(), Column('user_id', NullType(), ForeignKey('accounts_user.id'), table=<transaction>), schema=None)))

@@ -196,3 +196,37 @@ Migrations for a long time had server_default, the model did not and has been
 fixed in https://github.com/inveniosoftware/invenio-oaiserver/commit/d2faa0d780a6cbcdf1e9fea4375e75176a68863e
 
 **Solution:** add this to the pre-migration script - it is default so should be safe.
+
+
+
+## After import differences (to explore)
+
+```bash
+cd /Users/m/temp/test-migration/exports
+for d in invenio-*/; do
+  f="$d/db_structure_v14.json"
+  if [ -f "$f" ]; then
+    h=$(sha256sum "$f" | cut -d' ' -f1)
+    echo "$h  $d"
+  else
+    echo "MISSING  $d"
+  fi
+done | sort
+```
+
+All 44 export directories have a `db_structure_v14.json` present, but it is **not** identical across all of them — it splits cleanly into two groups by install method:
+
+- **`*-create` exports (22 dirs, `--no-alembic`)**: all byte-identical to each other
+- **`*-alembic` exports (22 dirs, `--install-via-alembic`)**: all byte-identical to each other
+
+Within each group the structure is perfectly stable across every installation date (Aug 2025 – Jun 2026) and both `original`/`upgraded` variants — so the date and update-before-migration flags don't affect the resulting v14 schema at all.
+
+But the two install methods produce genuinely different schemas. Notable differences (create vs. alembic):
+
+- `accounts_role_id_seq` sequence exists only in the `create` variant
+- A check constraint `ck_communities_members_user_or_group` exists only in `create`
+- Constraint/index naming differs: `pk_jobs_job`/`pk_jobs_run`/`fk_jobs_run_started_by_id_accounts_user` (create) vs. `pk_job`/`pk_run`/`fk_run_started_by_id_accounts_user` (alembic) — the `create` path applies a newer naming convention that the alembic upgrade chain hasn't caught up to
+- A `server_default` differs on one column (`null` vs `"false"`)
+- The `transaction` table gets an extra `user_id` column, FK, and index only in the `alembic` variant
+
+So: consistent within each install method, but the alembic-upgrade path and the fresh-create path leave the v14 database in different final states — worth investigating as a real discrepancy between the two migration routes rather than an export artifact.

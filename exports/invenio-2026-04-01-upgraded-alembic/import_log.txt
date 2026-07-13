@@ -6,75 +6,75 @@ Importing from /Users/m/temp/test-migration/exports/invenio-2026-04-01-upgraded-
 
 Dropping and re-creating docker compose services...
 Tearing down conflicting docker compose services in t14...
- Container t14-cache-1 Stopping 
- Container t14-search-1 Stopping 
- Container t14-flower-1 Stopping 
- Container t14-pgadmin-1 Stopping 
- Container t14-opensearch-dashboards-1 Stopping 
  Container t14-db-1 Stopping 
+ Container t14-flower-1 Stopping 
+ Container t14-opensearch-dashboards-1 Stopping 
+ Container t14-cache-1 Stopping 
+ Container t14-pgadmin-1 Stopping 
+ Container t14-search-1 Stopping 
+ Container t14-cache-1 Stopped 
+ Container t14-cache-1 Removing 
+ Container t14-cache-1 Removed 
  Container t14-flower-1 Stopped 
  Container t14-flower-1 Removing 
  Container t14-flower-1 Removed 
  Container t14-mq-1 Stopping 
- Container t14-cache-1 Stopped 
- Container t14-cache-1 Removing 
- Container t14-cache-1 Removed 
  Container t14-search-1 Stopped 
  Container t14-search-1 Removing 
  Container t14-search-1 Removed 
- Container t14-db-1 Stopped 
- Container t14-db-1 Removing 
- Container t14-db-1 Removed 
  Container t14-opensearch-dashboards-1 Stopped 
  Container t14-opensearch-dashboards-1 Removing 
  Container t14-opensearch-dashboards-1 Removed 
+ Container t14-db-1 Stopped 
+ Container t14-db-1 Removing 
+ Container t14-db-1 Removed 
  Container t14-pgadmin-1 Stopped 
  Container t14-pgadmin-1 Removing 
  Container t14-pgadmin-1 Removed 
  Container t14-mq-1 Stopped 
  Container t14-mq-1 Removing 
  Container t14-mq-1 Removed 
- Volume t14_db_data Removing 
- Volume t14_search_data Removing 
- Network t14_default Removing 
- Volume t14_search_data Removed 
  Volume t14_mq_data Removing 
- Volume t14_db_data Removed 
+ Network t14_default Removing 
+ Volume t14_search_data Removing 
  Volume t14_mq_data Removed 
+ Volume t14_db_data Removing 
+ Volume t14_search_data Removed 
+ Volume t14_db_data Removed 
  Network t14_default Removed 
  Network t14_default Creating 
  Network t14_default Created 
+ Volume t14_search_data Creating 
+ Volume t14_search_data Created 
  Volume t14_db_data Creating 
  Volume t14_db_data Created 
  Volume t14_mq_data Creating 
  Volume t14_mq_data Created 
- Volume t14_search_data Creating 
- Volume t14_search_data Created 
  Container t14-mq-1 Creating 
+ Container t14-opensearch-dashboards-1 Creating 
+ Container t14-cache-1 Creating 
  Container t14-db-1 Creating 
  Container t14-search-1 Creating 
  Container t14-pgadmin-1 Creating 
- Container t14-opensearch-dashboards-1 Creating 
- Container t14-cache-1 Creating 
  Container t14-opensearch-dashboards-1 Created 
  Container t14-search-1 Created 
+ Container t14-cache-1 Created 
+ Container t14-pgadmin-1 Created 
  Container t14-mq-1 Created 
  Container t14-flower-1 Creating 
- Container t14-pgadmin-1 Created 
- Container t14-cache-1 Created 
  Container t14-db-1 Created 
  Container t14-flower-1 Created 
- Container t14-pgadmin-1 Starting 
  Container t14-search-1 Starting 
  Container t14-cache-1 Starting 
  Container t14-db-1 Starting 
- Container t14-opensearch-dashboards-1 Starting 
  Container t14-mq-1 Starting 
- Container t14-pgadmin-1 Started 
- Container t14-search-1 Started 
- Container t14-db-1 Started 
+ Container t14-pgadmin-1 Starting 
+ Container t14-opensearch-dashboards-1 Starting 
  Container t14-opensearch-dashboards-1 Started 
+ Container t14-pgadmin-1 Started 
+ Container t14-db-1 Started 
  Container t14-cache-1 Started 
+ Container t14-search-1 Started 
  Container t14-mq-1 Started 
  Container t14-flower-1 Starting 
  Container t14-flower-1 Started 
@@ -805,11 +805,11 @@ GRANT
 ============================================================
 
 Running pre-migration script...
-[2026-07-13 08:10:38,955] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 08:40:44,199] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
-[2026-07-13 08:10:39,154] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
+[2026-07-13 08:40:44,399] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
 Loading config for entry point invenio_app_rdm.config
-[2026-07-13 08:10:39,241] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 08:40:44,487] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 Package invenio-access found, adding its migration head f9843093f686
@@ -833,11 +833,11 @@ Package invenio-github not found, removing head b0eaee37b545
 ============================================================
 
 Running alembic upgrade heads in t14...
-[2026-07-13 08:10:40,996] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 08:40:46,260] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
-[2026-07-13 08:10:41,195] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
+[2026-07-13 08:40:46,461] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
 Loading config for entry point invenio_app_rdm.config
-[2026-07-13 08:10:41,280] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 08:40:46,548] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
@@ -895,3 +895,9 @@ Checking for outstanding alembic migrations...
   8. Dump the database structure signature
 ============================================================
 
+
+=================================================================================================================
+  9. Dump the database to /Users/m/temp/test-migration/exports/invenio-2026-04-01-upgraded-alembic/dump_v14.sql
+=================================================================================================================
+
+Dumping database to /Users/m/temp/test-migration/exports/invenio-2026-04-01-upgraded-alembic/dump_v14.sql...

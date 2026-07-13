@@ -216,7 +216,13 @@ The check constraint `ck_communities_members_user_or_group` exists only in `crea
 
 **Suggestion:** Add a new alembic migration to v14 that adds the `ck_communities_members_user_or_group` constraint if it does not already exist. Check if constraints are correctly tested in alembic test context - seems that this constraint is not tested in the test suite.
 
-## After import differences (to explore)
+#### Bad constraint/index naming in jobs
+
+Constraint/index naming differs: `pk_jobs_job`/`pk_jobs_run`/`fk_jobs_run_started_by_id_accounts_user` (create) vs. `pk_job`/`pk_run`/`fk_run_started_by_id_accounts_user` (alembic). The tables were originally named `job`/`run`, with the `started_by` FK named `fk_run_started_by_id_accounts_user`, in [356496a01197_create_invenio_jobs_tables.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/alembic/356496a01197_create_invenio_jobs_tables.py). They were later renamed to `jobs_job`/`jobs_run` by [1f896f6990b8_update_jobs_module_table_names.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/alembic/1f896f6990b8_update_jobs_module_table_names.py), but that migration only recreates the constraints it explicitly touches (`fk_run_job_id_job` → `fk_jobs_run_job_id_jobs_job`) and leaves the primary keys and the `started_by` FK under their pre-rename names. `db create` instead builds straight from [models.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/models.py) (`Job`, `__tablename__ = "jobs_job"` at [line 50](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/models.py#L50); `Run`, `__tablename__ = "jobs_run"` at [line 135](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/models.py#L135)), producing PK/FK names consistent with the current table names.
+
+**Suggestion:** add `ALTER TABLE RENAME INDEX`/`ALTER TABLE RENAME CONSTRAINT` both to the [1f896f6990b8_update_jobs_module_table_names.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/alembic/1f896f6990b8_update_jobs_module_table_names.py) and to the pre-migration script.
+
+## After import differences script
 
 ```bash
 cd /Users/m/temp/test-migration/exports
@@ -230,20 +236,6 @@ for d in invenio-*/; do
   fi
 done | sort
 ```
-
-All 44 export directories have a `db_structure_v14.json` present, but it is **not** identical across all of them — it splits cleanly into two groups by install method:
-
-- **`*-create` exports (22 dirs, `--no-alembic`)**: all byte-identical to each other
-- **`*-alembic` exports (22 dirs, `--install-via-alembic`)**: all byte-identical to each other
-
-Within each group the structure is perfectly stable across every installation date (Aug 2025 – Jun 2026) and both `original`/`upgraded` variants — so the date and update-before-migration flags don't affect the resulting v14 schema at all.
-
-But the two install methods produce genuinely different schemas. Notable differences (create vs. alembic), with links to the relevant Invenio source on GitHub:
-
-- Constraint/index naming differs: `pk_jobs_job`/`pk_jobs_run`/`fk_jobs_run_started_by_id_accounts_user` (create) vs. `pk_job`/`pk_run`/`fk_run_started_by_id_accounts_user` (alembic). The tables were originally named `job`/`run`, with the `started_by` FK named `fk_run_started_by_id_accounts_user`, in [356496a01197_create_invenio_jobs_tables.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/alembic/356496a01197_create_invenio_jobs_tables.py). They were later renamed to `jobs_job`/`jobs_run` by [1f896f6990b8_update_jobs_module_table_names.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/alembic/1f896f6990b8_update_jobs_module_table_names.py), but that migration only recreates the constraints it explicitly touches (`fk_run_job_id_job` → `fk_jobs_run_job_id_jobs_job`) and leaves the primary keys and the `started_by` FK under their pre-rename names. `db create` instead builds straight from [models.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/models.py) (`Job`, `__tablename__ = "jobs_job"` at [line 50](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/models.py#L50); `Run`, `__tablename__ = "jobs_run"` at [line 135](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/models.py#L135)), producing PK/FK names consistent with the current table names.
-
-So: consistent within each install method, but the alembic-upgrade path and the fresh-create path leave the v14 database in different final states — worth investigating as a real discrepancy between the two migration routes rather than an export artifact.
-
 
 ## Does `alembic_test_context()` catch constraint name and definition differences?
 

@@ -9,4 +9,3 @@ wheels/
 # Virtual environments
 .venv
 Pipfile.lock
-v14-patches

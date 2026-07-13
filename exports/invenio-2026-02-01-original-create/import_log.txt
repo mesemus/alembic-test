@@ -7,27 +7,27 @@ Importing from /Users/m/temp/test-migration/exports/invenio-2026-02-01-original-
 Dropping and re-creating docker compose services...
 Tearing down conflicting docker compose services in t14...
  Container t14-search-1 Stopping 
- Container t14-cache-1 Stopping 
  Container t14-flower-1 Stopping 
  Container t14-pgadmin-1 Stopping 
  Container t14-db-1 Stopping 
+ Container t14-cache-1 Stopping 
  Container t14-opensearch-dashboards-1 Stopping 
  Container t14-flower-1 Stopped 
  Container t14-flower-1 Removing 
- Container t14-flower-1 Removed 
- Container t14-mq-1 Stopping 
  Container t14-cache-1 Stopped 
  Container t14-cache-1 Removing 
+ Container t14-flower-1 Removed 
+ Container t14-mq-1 Stopping 
  Container t14-cache-1 Removed 
  Container t14-search-1 Stopped 
  Container t14-search-1 Removing 
  Container t14-search-1 Removed 
- Container t14-opensearch-dashboards-1 Stopped 
- Container t14-opensearch-dashboards-1 Removing 
- Container t14-opensearch-dashboards-1 Removed 
  Container t14-db-1 Stopped 
  Container t14-db-1 Removing 
  Container t14-db-1 Removed 
+ Container t14-opensearch-dashboards-1 Stopped 
+ Container t14-opensearch-dashboards-1 Removing 
+ Container t14-opensearch-dashboards-1 Removed 
  Container t14-pgadmin-1 Stopped 
  Container t14-pgadmin-1 Removing 
  Container t14-pgadmin-1 Removed 
@@ -35,12 +35,12 @@ Tearing down conflicting docker compose services in t14...
  Container t14-mq-1 Removing 
  Container t14-mq-1 Removed 
  Volume t14_search_data Removing 
- Volume t14_db_data Removing 
- Volume t14_mq_data Removing 
  Network t14_default Removing 
+ Volume t14_mq_data Removing 
  Volume t14_search_data Removed 
- Volume t14_mq_data Removed 
+ Volume t14_db_data Removing 
  Volume t14_db_data Removed 
+ Volume t14_mq_data Removed 
  Network t14_default Removed 
  Network t14_default Creating 
  Network t14_default Created 
@@ -50,12 +50,12 @@ Tearing down conflicting docker compose services in t14...
  Volume t14_mq_data Created 
  Volume t14_search_data Creating 
  Volume t14_search_data Created 
- Container t14-pgadmin-1 Creating 
+ Container t14-opensearch-dashboards-1 Creating 
  Container t14-db-1 Creating 
- Container t14-search-1 Creating 
+ Container t14-pgadmin-1 Creating 
  Container t14-mq-1 Creating 
  Container t14-cache-1 Creating 
- Container t14-opensearch-dashboards-1 Creating 
+ Container t14-search-1 Creating 
  Container t14-opensearch-dashboards-1 Created 
  Container t14-search-1 Created 
  Container t14-pgadmin-1 Created 
@@ -65,18 +65,18 @@ Tearing down conflicting docker compose services in t14...
  Container t14-db-1 Created 
  Container t14-flower-1 Created 
  Container t14-cache-1 Starting 
+ Container t14-search-1 Starting 
+ Container t14-db-1 Starting 
  Container t14-opensearch-dashboards-1 Starting 
  Container t14-pgadmin-1 Starting 
  Container t14-mq-1 Starting 
- Container t14-db-1 Starting 
- Container t14-search-1 Starting 
- Container t14-opensearch-dashboards-1 Started 
  Container t14-search-1 Started 
+ Container t14-opensearch-dashboards-1 Started 
  Container t14-cache-1 Started 
  Container t14-pgadmin-1 Started 
+ Container t14-db-1 Started 
  Container t14-mq-1 Started 
  Container t14-flower-1 Starting 
- Container t14-db-1 Started 
  Container t14-flower-1 Started 
 
 ==================================================================================================================
@@ -803,11 +803,11 @@ GRANT
 ============================================================
 
 Running pre-migration script...
-[2026-07-13 09:10:48,839] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 15:13:30,581] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
-[2026-07-13 09:10:49,040] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
+[2026-07-13 15:13:30,789] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
 Loading config for entry point invenio_app_rdm.config
-[2026-07-13 09:10:49,126] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 15:13:30,877] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 Package invenio-access found, adding its migration head f9843093f686
@@ -816,6 +816,9 @@ Package invenio-webhooks not found, skipping head a095bd179f5c
 Package invenio-github not found, removing table github_releases
 Package invenio-github not found, removing table github_repositories
 Package invenio-github not found, removing head b0eaee37b545
+Checking whether the transaction table should be migrated...
+The transaction table has no user_id column, nothing to do.
+Setting the server default for oaiserver_set.system_created
 
     v13 -> v14 database cleanup completed successfully.
 
@@ -831,11 +834,11 @@ Package invenio-github not found, removing head b0eaee37b545
 ============================================================
 
 Running alembic upgrade heads in t14...
-[2026-07-13 09:10:50,898] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 15:13:32,658] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
-[2026-07-13 09:10:51,098] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
+[2026-07-13 15:13:32,860] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
 Loading config for entry point invenio_app_rdm.config
-[2026-07-13 09:10:51,185] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 15:13:32,947] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
@@ -888,16 +891,6 @@ Dumping alembic_version table to /Users/m/temp/test-migration/exports/invenio-20
 =============================================================
 
 Checking for outstanding alembic migrations...
-1 outstanding alembic migration(s) found after import (not failing the import):
-ALEMBIC_DIFF_COUNT:1
-- [('modify_default',
-    None,
-    'oaiserver_set',
-    'system_created',
-    {'existing_comment': None, 'existing_nullable': False, 'existing_type': BOOLEAN()},
-    None,
-    DefaultClause(BindParameter('%(4592046432 param)s', False, type_=Boolean()), for_update=False))]
-
 
 ============================================================
   8. Dump the database structure signature

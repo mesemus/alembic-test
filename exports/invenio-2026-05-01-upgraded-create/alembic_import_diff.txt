@@ -1,8 +1,1 @@
-ALEMBIC_DIFF_COUNT:1
-- [('modify_default',
-    None,
-    'oaiserver_set',
-    'system_created',
-    {'existing_comment': None, 'existing_nullable': False, 'existing_type': BOOLEAN()},
-    None,
-    DefaultClause(BindParameter('%(4539060576 param)s', False, type_=Boolean()), for_update=False))]
+ALEMBIC_DIFF_COUNT:0

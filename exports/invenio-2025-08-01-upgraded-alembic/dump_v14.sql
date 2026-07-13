@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict XXRk9erzm2ekHIqCTyVt28hwTj2HYbWoyqAIKbHmxHqORyhBjMgYRDTZWor482U
+\restrict Ky6dT1jfJcWVCNCxXZggd3NeSmnn85cItf4sf8BdLdHNEDocn1JeCco3Nx2TDCc
 
 -- Dumped from database version 17.10 (Debian 17.10-1.pgdg13+1)
 -- Dumped by pg_dump version 18.4
@@ -1792,8 +1792,7 @@ ALTER TABLE public.subject_metadata OWNER TO t14;
 CREATE TABLE public.transaction (
     id bigint NOT NULL,
     remote_addr character varying(50),
-    issued_at timestamp without time zone,
-    user_id integer
+    issued_at timestamp without time zone
 );
 
 
@@ -2610,7 +2609,7 @@ COPY public.subject_metadata (created, updated, id, "json", version_id) FROM std
 -- Data for Name: transaction; Type: TABLE DATA; Schema: public; Owner: t14
 --
 
-COPY public.transaction (id, remote_addr, issued_at, user_id) FROM stdin;
+COPY public.transaction (id, remote_addr, issued_at) FROM stdin;
 \.
 
 
@@ -4206,13 +4205,6 @@ CREATE UNIQUE INDEX ix_request_metadata_number ON public.request_metadata USING 
 
 
 --
--- Name: ix_transaction_user_id; Type: INDEX; Schema: public; Owner: t14
---
-
-CREATE INDEX ix_transaction_user_id ON public.transaction USING btree (user_id);
-
-
---
 -- Name: uidx_communities_files_record_id_key; Type: INDEX; Schema: public; Owner: t14
 --
 
@@ -4838,14 +4830,6 @@ ALTER TABLE ONLY public.jobs_run
 
 
 --
--- Name: transaction fk_transaction_user_id_accounts_user; Type: FK CONSTRAINT; Schema: public; Owner: t14
---
-
-ALTER TABLE ONLY public.transaction
-    ADD CONSTRAINT fk_transaction_user_id_accounts_user FOREIGN KEY (user_id) REFERENCES public.accounts_user(id);
-
-
---
 -- Name: SCHEMA public; Type: ACL; Schema: -; Owner: pg_database_owner
 --
 
@@ -4857,5 +4841,5 @@ GRANT ALL ON SCHEMA public TO PUBLIC;
 -- PostgreSQL database dump complete
 --
 
-\unrestrict XXRk9erzm2ekHIqCTyVt28hwTj2HYbWoyqAIKbHmxHqORyhBjMgYRDTZWor482U
+\unrestrict Ky6dT1jfJcWVCNCxXZggd3NeSmnn85cItf4sf8BdLdHNEDocn1JeCco3Nx2TDCc
 

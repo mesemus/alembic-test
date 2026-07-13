@@ -2643,7 +2643,7 @@
         },
         "system_created": {
           "nullable": false,
-          "server_default": null,
+          "server_default": "false",
           "type": "boolean"
         },
         "updated": {

@@ -6,19 +6,19 @@ Importing from /Users/m/temp/test-migration/exports/invenio-2025-11-01-original-
 
 Dropping and re-creating docker compose services...
 Tearing down conflicting docker compose services in t14...
- Container t14-db-1 Stopping 
- Container t14-pgadmin-1 Stopping 
  Container t14-cache-1 Stopping 
- Container t14-flower-1 Stopping 
  Container t14-search-1 Stopping 
+ Container t14-db-1 Stopping 
+ Container t14-flower-1 Stopping 
  Container t14-opensearch-dashboards-1 Stopping 
- Container t14-cache-1 Stopped 
- Container t14-cache-1 Removing 
- Container t14-cache-1 Removed 
+ Container t14-pgadmin-1 Stopping 
  Container t14-flower-1 Stopped 
  Container t14-flower-1 Removing 
  Container t14-flower-1 Removed 
  Container t14-mq-1 Stopping 
+ Container t14-cache-1 Stopped 
+ Container t14-cache-1 Removing 
+ Container t14-cache-1 Removed 
  Container t14-search-1 Stopped 
  Container t14-search-1 Removing 
  Container t14-search-1 Removed 
@@ -34,49 +34,49 @@ Tearing down conflicting docker compose services in t14...
  Container t14-mq-1 Stopped 
  Container t14-mq-1 Removing 
  Container t14-mq-1 Removed 
+ Network t14_default Removing 
+ Volume t14_db_data Removing 
  Volume t14_search_data Removing 
  Volume t14_mq_data Removing 
- Volume t14_db_data Removing 
- Network t14_default Removing 
+ Volume t14_db_data Removed 
  Volume t14_search_data Removed 
  Volume t14_mq_data Removed 
- Volume t14_db_data Removed 
  Network t14_default Removed 
  Network t14_default Creating 
  Network t14_default Created 
+ Volume t14_mq_data Creating 
+ Volume t14_mq_data Created 
  Volume t14_search_data Creating 
  Volume t14_search_data Created 
  Volume t14_db_data Creating 
  Volume t14_db_data Created 
- Volume t14_mq_data Creating 
- Volume t14_mq_data Created 
- Container t14-cache-1 Creating 
- Container t14-opensearch-dashboards-1 Creating 
  Container t14-mq-1 Creating 
- Container t14-db-1 Creating 
+ Container t14-opensearch-dashboards-1 Creating 
  Container t14-search-1 Creating 
+ Container t14-cache-1 Creating 
  Container t14-pgadmin-1 Creating 
+ Container t14-db-1 Creating 
  Container t14-opensearch-dashboards-1 Created 
- Container t14-search-1 Created 
  Container t14-pgadmin-1 Created 
- Container t14-cache-1 Created 
+ Container t14-search-1 Created 
  Container t14-mq-1 Created 
  Container t14-flower-1 Creating 
+ Container t14-cache-1 Created 
  Container t14-db-1 Created 
  Container t14-flower-1 Created 
- Container t14-pgadmin-1 Starting 
  Container t14-mq-1 Starting 
  Container t14-cache-1 Starting 
- Container t14-search-1 Starting 
- Container t14-opensearch-dashboards-1 Starting 
  Container t14-db-1 Starting 
+ Container t14-opensearch-dashboards-1 Starting 
+ Container t14-pgadmin-1 Starting 
+ Container t14-search-1 Starting 
  Container t14-mq-1 Started 
  Container t14-flower-1 Starting 
- Container t14-opensearch-dashboards-1 Started 
+ Container t14-db-1 Started 
+ Container t14-cache-1 Started 
  Container t14-search-1 Started 
  Container t14-pgadmin-1 Started 
- Container t14-cache-1 Started 
- Container t14-db-1 Started 
+ Container t14-opensearch-dashboards-1 Started 
  Container t14-flower-1 Started 
 
 ===================================================================================================================
@@ -805,11 +805,11 @@ GRANT
 ============================================================
 
 Running pre-migration script...
-[2026-07-13 09:05:32,672] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 15:08:15,726] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
-[2026-07-13 09:05:32,869] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
+[2026-07-13 15:08:15,925] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
 Loading config for entry point invenio_app_rdm.config
-[2026-07-13 09:05:32,956] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 15:08:16,011] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 Package invenio-access found, adding its migration head f9843093f686
@@ -818,6 +818,9 @@ Package invenio-webhooks not found, skipping head a095bd179f5c
 Package invenio-github not found, removing table github_releases
 Package invenio-github not found, removing table github_repositories
 Package invenio-github not found, removing head b0eaee37b545
+Checking whether the transaction table should be migrated...
+Dropping the empty transaction.user_id column
+Setting the server default for oaiserver_set.system_created
 
     v13 -> v14 database cleanup completed successfully.
 
@@ -833,11 +836,11 @@ Package invenio-github not found, removing head b0eaee37b545
 ============================================================
 
 Running alembic upgrade heads in t14...
-[2026-07-13 09:05:34,697] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 15:08:17,787] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
-[2026-07-13 09:05:34,896] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
+[2026-07-13 15:08:17,984] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm.config
 Loading config for entry point invenio_app_rdm.config
-[2026-07-13 09:05:34,982] DEBUG in ext: Flask-DebugToolbar extension not installed.
+[2026-07-13 15:08:18,069] DEBUG in ext: Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 Flask-DebugToolbar extension not installed.
 INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
@@ -890,16 +893,6 @@ Dumping alembic_version table to /Users/m/temp/test-migration/exports/invenio-20
 =============================================================
 
 Checking for outstanding alembic migrations...
-3 outstanding alembic migration(s) found after import (not failing the import):
-ALEMBIC_DIFF_COUNT:3
-- ('remove_index', Index('ix_transaction_user_id', Column('user_id', INTEGER(), table=<transaction>)))
-- ('remove_fk',
-   ForeignKeyConstraint(<sqlalchemy.sql.base.ReadOnlyColumnCollection object at 0x113256b10>, None, name='fk_transaction_user_id_accounts_user', table=Table('transaction', MetaData(), Column('user_id', NullType(), ForeignKey('accounts_user.id'), table=<transaction>), schema=None)))
-- ('remove_column',
-   None,
-   'transaction',
-   Column('user_id', INTEGER(), ForeignKey('accounts_user.id'), ForeignKey('accounts_user.id'), table=<transaction>))
-
 
 ============================================================
   8. Dump the database structure signature

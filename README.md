@@ -189,7 +189,8 @@ https://github.com/inveniosoftware/invenio-oaiserver/commit/d2faa0d780a6cbcdf1e9
 
 **Suggestion:** add the server default to the pre-migration script - it is default so should be safe.
 
-**Priority B:** we could create a "fixup" manual migration in invenio-jobs, should be done soon
+**Priority B:** we could create a "fixup" manual migration in invenio-jobs, should be done soon.
+**Edit** Done in [https://github.com/inveniosoftware/invenio-app-rdm/pull/3511](https://github.com/inveniosoftware/invenio-app-rdm/pull/3511)
 
 #### `transaction`
 
@@ -210,7 +211,7 @@ ALEMBIC_DIFF_COUNT:3
 **Suggestion:** remove the `user_id` column inside the pre-migration script, if the values in the column are all nulls. 
 If not, emit a warning.
 
-**Priority A:** do it in the pre-migration script to clean things up. This is too awkward to do it in synthetic migration step (where to put it so that it is called in the right order)
+**Priority A:** do it in the pre-migration script to clean things up. This is too awkward to do it in synthetic migration step (where to put it so that it is called in the right order). Done in [https://github.com/inveniosoftware/invenio-app-rdm/pull/3511](https://github.com/inveniosoftware/invenio-app-rdm/pull/3511)
 
 
 ### Differences between repositories created in a different way

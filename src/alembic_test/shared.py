@@ -377,12 +377,12 @@ def run_script_in_t14_shell(script_path: Path) -> None:
 
 def run_pre_migration_script() -> None:
     click.secho("Running pre-migration script...", fg="green")
-    script_path = Path.cwd() / "invenio-app-rdm/invenio_app_rdm" / "upgrade_scripts" / "prepare_migration_13_0_to_14_0.py"
+    script_path = Path.cwd() / "v14-patches/invenio-app-rdm/invenio_app_rdm" / "upgrade_scripts" / "prepare_migration_13_0_to_14_0.py"
     run_script_in_t14_shell(script_path)
 
 def run_data_migration_script() -> None:
     click.secho("Running data migration script...", fg="green")
-    script_path = Path.cwd() / "invenio-app-rdm/invenio_app_rdm" / "upgrade_scripts" / "migrate_13_0_to_14_0.py"
+    script_path = Path.cwd() / "v14-patches/invenio-app-rdm/invenio_app_rdm" / "upgrade_scripts" / "migrate_13_0_to_14_0.py"
     run_script_in_t14_shell(script_path)
 
 def run_upgrade_heads_in_t14() -> None:

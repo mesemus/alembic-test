@@ -4846,27 +4846,15 @@
           "nullable": true,
           "server_default": null,
           "type": "character varying(50)"
-        },
-        "user_id": {
-          "nullable": true,
-          "server_default": null,
-          "type": "integer"
         }
       },
       "constraints": {
-        "fk_transaction_user_id_accounts_user": {
-          "definition": "FOREIGN KEY (user_id) REFERENCES accounts_user(id)",
-          "type": "foreign_key"
-        },
         "pk_transaction": {
           "definition": "PRIMARY KEY (id)",
           "type": "primary_key"
         }
       },
       "indexes": {
-        "ix_transaction_user_id": {
-          "definition": "CREATE INDEX ix_transaction_user_id ON public.transaction USING btree (user_id)"
-        },
         "pk_transaction": {
           "definition": "CREATE UNIQUE INDEX pk_transaction ON public.transaction USING btree (id)"
         }

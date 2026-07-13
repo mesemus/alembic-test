@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict qkztcvp4IlggogNnhg5xbfbwt9Hrx3Cf2dKlelKNBkgSGClmzOJbWum5sX17i37
+\restrict 2lFIIbc1avIcdtyfackSaQQ3HH528NLwRy4CAaPkCqVyi8CWjgQZifaBT9bbVTW
 
 -- Dumped from database version 17.10 (Debian 17.10-1.pgdg13+1)
 -- Dumped by pg_dump version 18.4
@@ -977,7 +977,7 @@ CREATE TABLE public.oaiserver_set (
     name character varying(255),
     description text,
     search_pattern text,
-    system_created boolean NOT NULL,
+    system_created boolean DEFAULT false NOT NULL,
     created timestamp with time zone NOT NULL,
     updated timestamp with time zone NOT NULL
 );
@@ -4813,5 +4813,5 @@ GRANT ALL ON SCHEMA public TO PUBLIC;
 -- PostgreSQL database dump complete
 --
 
-\unrestrict qkztcvp4IlggogNnhg5xbfbwt9Hrx3Cf2dKlelKNBkgSGClmzOJbWum5sX17i37
+\unrestrict 2lFIIbc1avIcdtyfackSaQQ3HH528NLwRy4CAaPkCqVyi8CWjgQZifaBT9bbVTW
 

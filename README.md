@@ -16,6 +16,8 @@ Different scenarios are then simulated to reflect how the v13 repository might h
 
 At the end of each scenario, a check is performed to confirm that the source models are consistent with the Alembic state.
 
+Results are persisted into the exports/invenio-<installation-date>-<scenario> folder.
+
 #### Scenario 1: Regular installation
 
 This scenario simulates a regular installation of the v13 repository, that is, `invenio db init create` as if it were called from `invenio-cli`. The repository is kept as-is, without any modifications — that is, the user has not upgraded the repository to a newer set of v13 libraries.
@@ -157,47 +159,45 @@ The following table shows the number of Alembic diffs after import into v14 for 
 
 | Date | Original/Create | Original/Alembic | Upgraded/Create | Upgraded/Alembic |
 |------|------------------|-------------------|------------------|-------------------|
-| 2025-08-01 | 4 | 0 | 4 | 0 |
-| 2025-09-01 | 4 | 0 | 4 | 0 |
-| 2025-10-01 | 4 | 0 | 4 | 0 |
-| 2025-11-01 | 4 | 0 | 4 | 0 |
-| 2025-12-01 | 4 | 0 | 4 | 0 |
-| 2026-01-01 | 4 | 0 | 4 | 0 |
-| 2026-02-01 | 4 | 0 | 4 | 0 |
-| 2026-03-01 | 4 | 0 | 4 | 0 |
-| 2026-04-01 | 4 | 0 | 4 | 0 |
-| 2026-05-01 | 4 | 0 | 4 | 0 |
-| 2026-06-01 | 4 | 0 | 4 | 0 |
-
-When starting from the create-based exports (`original-create` and `upgraded-create`), the model and Alembic state are different after the upgrade:
-
-```
-ALEMBIC_DIFF_COUNT:4
-- [('modify_default',
-    None,
-    'oaiserver_set',
-    'system_created',
-    {'existing_comment': None, 'existing_nullable': False, 'existing_type': BOOLEAN()},
-    None,
-    DefaultClause(BindParameter('%(4569977184 param)s', False, type_=Boolean()), for_update=False))]
-- ('add_column',
-   None,
-   'transaction',
-   Column('user_id', Integer(), ForeignKey('accounts_user.id'), table=<transaction>))
-- ('add_index', Index('ix_transaction_user_id', Column('user_id', Integer(), table=<transaction>)))
-- ('add_fk',
-   ForeignKeyConstraint(<sqlalchemy.sql.base.ReadOnlyColumnCollection object at 0x10f636e30>, None, name='fk_transaction_user_id_accounts_user', table=Table('transaction', MetaData(), Column('user_id', NullType(), ForeignKey('accounts_user.id'), table=<transaction>), schema=None)))
-```
+| 2025-08-01 | 1 | 3 | 1 | 3 |
+| 2025-09-01 | 1 | 3 | 1 | 3 |
+| 2025-10-01 | 1 | 3 | 1 | 3 |
+| 2025-11-01 | 1 | 3 | 1 | 3 |
+| 2025-12-01 | 1 | 3 | 1 | 3 |
+| 2026-01-01 | 1 | 3 | 1 | 3 |
+| 2026-02-01 | 1 | 3 | 1 | 3 |
+| 2026-03-01 | 1 | 3 | 1 | 3 |
+| 2026-04-01 | 1 | 3 | 1 | 3 |
+| 2026-05-01 | 1 | 3 | 1 | 3 |
+| 2026-06-01 | 1 | 3 | 1 | 3 |
 
 #### `system_created`
 
 This is caused by inconsistent migrations and codebase in invenio-oaiserver. 
-Migrations for a long time had server_default, the model did not and has been
-fixed in https://github.com/inveniosoftware/invenio-oaiserver/commit/d2faa0d780a6cbcdf1e9fea4375e75176a68863e
+Migrations for a long time had server_default, the model did not. It was
+fixed 2 month ago in 
+https://github.com/inveniosoftware/invenio-oaiserver/commit/d2faa0d780a6cbcdf1e9fea4375e75176a68863e
 
-**Solution:** add this to the pre-migration script - it is default so should be safe.
+**Solution:** add the server default to the pre-migration script - it is default so should be safe.
 
+#### `transaction`
 
+If the repository was started with a migration-based export (`original-alembic`), 
+the `transaction` table has a `user_id` column that is not used. See the following diff:
+
+```
+ALEMBIC_DIFF_COUNT:3
+- ('remove_index', Index('ix_transaction_user_id', Column('user_id', INTEGER(), table=<transaction>)))
+- ('remove_fk',
+   ForeignKeyConstraint(<sqlalchemy.sql.base.ReadOnlyColumnCollection object at 0x1162cae30>, None, name='fk_transaction_user_id_accounts_user', table=Table('transaction', MetaData(), Column('user_id', NullType(), ForeignKey('accounts_user.id'), table=<transaction>), schema=None)))
+- ('remove_column',
+   None,
+   'transaction',
+   Column('user_id', INTEGER(), ForeignKey('accounts_user.id'), ForeignKey('accounts_user.id'), table=<transaction>))
+```
+
+**Solution:** remove the `user_id` column inside the pre-migration script, if the values in the column are all nulls. 
+If not, emit a warning.
 
 ## After import differences (to explore)
 
@@ -221,12 +221,12 @@ All 44 export directories have a `db_structure_v14.json` present, but it is **no
 
 Within each group the structure is perfectly stable across every installation date (Aug 2025 – Jun 2026) and both `original`/`upgraded` variants — so the date and update-before-migration flags don't affect the resulting v14 schema at all.
 
-But the two install methods produce genuinely different schemas. Notable differences (create vs. alembic):
+But the two install methods produce genuinely different schemas. Notable differences (create vs. alembic), with links to the relevant Invenio source on GitHub:
 
-- `accounts_role_id_seq` sequence exists only in the `create` variant
-- A check constraint `ck_communities_members_user_or_group` exists only in `create`
-- Constraint/index naming differs: `pk_jobs_job`/`pk_jobs_run`/`fk_jobs_run_started_by_id_accounts_user` (create) vs. `pk_job`/`pk_run`/`fk_run_started_by_id_accounts_user` (alembic) — the `create` path applies a newer naming convention that the alembic upgrade chain hasn't caught up to
-- A `server_default` differs on one column (`null` vs `"false"`)
-- The `transaction` table gets an extra `user_id` column, FK, and index only in the `alembic` variant
+- `accounts_role_id_seq` sequence exists only in the **alembic** variant. [f2522cdd5fcd_change_accountsrole_primary_key_to_string.py](https://github.com/inveniosoftware/invenio-accounts/blob/master/invenio_accounts/alembic/f2522cdd5fcd_change_accountsrole_primary_key_to_string.py) changes `accounts_role.id` from Integer to String and clears its `server_default`, but never drops the now-orphaned sequence — so instances that ran this migration keep `accounts_role_id_seq` around. A fresh `db create` build from the current model ([models.py](https://github.com/inveniosoftware/invenio-accounts/blob/master/invenio_accounts/models.py#L79), `Role.id = db.Column(db.String(80), ...)`) never creates the sequence in the first place, since the column has always been a plain string there.
+- The check constraint `ck_communities_members_user_or_group` exists only in `create`. It's declared on `MemberModel.__table_args__` in [models.py](https://github.com/inveniosoftware/invenio-communities/blob/master/invenio_communities/members/records/models.py#L139-L143), but the migration that creates the table, [fbe746957cfc_create_member_tables.py](https://github.com/inveniosoftware/invenio-communities/blob/master/invenio_communities/alembic/fbe746957cfc_create_member_tables.py), never adds it — the alembic upgrade path is simply missing a constraint that model-based creation includes.
+- Constraint/index naming differs: `pk_jobs_job`/`pk_jobs_run`/`fk_jobs_run_started_by_id_accounts_user` (create) vs. `pk_job`/`pk_run`/`fk_run_started_by_id_accounts_user` (alembic). The tables were originally named `job`/`run`, with the `started_by` FK named `fk_run_started_by_id_accounts_user`, in [356496a01197_create_invenio_jobs_tables.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/alembic/356496a01197_create_invenio_jobs_tables.py). They were later renamed to `jobs_job`/`jobs_run` by [1f896f6990b8_update_jobs_module_table_names.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/alembic/1f896f6990b8_update_jobs_module_table_names.py), but that migration only recreates the constraints it explicitly touches (`fk_run_job_id_job` → `fk_jobs_run_job_id_jobs_job`) and leaves the primary keys and the `started_by` FK under their pre-rename names. `db create` instead builds straight from [models.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/models.py) (`Job`, `__tablename__ = "jobs_job"` at [line 50](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/models.py#L50); `Run`, `__tablename__ = "jobs_run"` at [line 135](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/models.py#L135)), producing PK/FK names consistent with the current table names.
+- A `server_default` differs on `oaiserver_set.system_created` (`null` in create vs. `"false"` in alembic). Both the current model ([models.py](https://github.com/inveniosoftware/invenio-oaiserver/blob/master/invenio_oaiserver/models.py#L70)) and its migration ([5d25c1981985_add_system_created_field.py](https://github.com/inveniosoftware/invenio-oaiserver/blob/master/invenio_oaiserver/alembic/5d25c1981985_add_system_created_field.py)) set `server_default=sa.sql.expression.literal(False)`, so the two are consistent today — the divergence must date back to whichever older v13 dependency version was pinned for the `create` install, where `models.py` apparently didn't set a server-side default the way the migration always did.
+- The `transaction` table gets an extra `user_id` column, FK, and index only in the `alembic` variant. This comes from SQLAlchemy-Continuum's versioning setup in [ext.py](https://github.com/inveniosoftware/invenio-db/blob/master/invenio_db/ext.py#L228) (the `make_versioned(user_cls=...)` call, see the `DB_VERSIONING_USER_MODEL` handling) — already covered in detail below under "user_id missing on `transaction` table".
 
 So: consistent within each install method, but the alembic-upgrade path and the fresh-create path leave the v14 database in different final states — worth investigating as a real discrepancy between the two migration routes rather than an export artifact.

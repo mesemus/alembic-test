@@ -1,1 +1,8 @@
-ALEMBIC_DIFF_COUNT:0
+ALEMBIC_DIFF_COUNT:3
+- ('remove_index', Index('ix_transaction_user_id', Column('user_id', INTEGER(), table=<transaction>)))
+- ('remove_fk',
+   ForeignKeyConstraint(<sqlalchemy.sql.base.ReadOnlyColumnCollection object at 0x113256b10>, None, name='fk_transaction_user_id_accounts_user', table=Table('transaction', MetaData(), Column('user_id', NullType(), ForeignKey('accounts_user.id'), table=<transaction>), schema=None)))
+- ('remove_column',
+   None,
+   'transaction',
+   Column('user_id', INTEGER(), ForeignKey('accounts_user.id'), ForeignKey('accounts_user.id'), table=<transaction>))

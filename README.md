@@ -213,6 +213,7 @@ If not, emit a warning.
 
 **Priority A:** do it in the pre-migration script to clean things up. This is too awkward to do it in synthetic migration step (where to put it so that it is called in the right order). Done in [https://github.com/inveniosoftware/invenio-app-rdm/pull/3511](https://github.com/inveniosoftware/invenio-app-rdm/pull/3511)
 
+No issues identified with PR 3511 - alembic clean afterwards.
 
 ### Differences between repositories created in a different way
 
@@ -241,7 +242,7 @@ Constraint/index naming differs: `pk_jobs_job`/`pk_jobs_run`/`fk_jobs_run_starte
 
 **Suggestion:** add `ALTER TABLE RENAME INDEX`/`ALTER TABLE RENAME CONSTRAINT` both to the [1f896f6990b8_update_jobs_module_table_names.py](https://github.com/inveniosoftware/invenio-jobs/blob/master/invenio_jobs/alembic/1f896f6990b8_update_jobs_module_table_names.py) and to the pre-migration script.
 
-**Priority B:** we could create a "fixup" manual migration in invenio-communities. 
+**Priority B:** we could create a "fixup" manual migration in invenio-jobs. 
 
 
 ## After import differences script
